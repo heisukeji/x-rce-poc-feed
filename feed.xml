@@ -1,0 +1,990 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+<title>X 上 RCE 与 PoC 新发现</title>
+<description>每天复查 X 上新出现的远程代码执行（RCE）漏洞和公开 PoC，只收新出现、有来源可核的条目；已报过的不重复，除非有野外利用、新 PoC 等重大进展。PoC 只给链接和适用条件，不含完整利用代码。</description>
+<language>zh-CN</language>
+<lastBuildDate>Wed, 23 Dec 2026 18:04:40 +0800</lastBuildDate>
+<generator>Muse x-rce-poc-watch</generator>
+<ttl>1440</ttl>
+<item>
+<title>ServiceNow CVE-2026-138442 入 KEV</title>
+<link>https://labs.beazley.security/advisories/BSL-A1276</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-23:1:a2d786ad22</guid>
+<pubDate>Wed, 23 Dec 2026 12:28:59 +0800</pubDate>
+<category>CVE-2026-138442</category>
+<description>ServiceNow CVE-2026-138442 入 KEV（重大进展，12-18 报时未入 KEV、利用说法未调和）：CISA 2026-12-22 入 KEV（目录 2026.12.22、1,863 条），联邦期限 12-25、需 forensic triage；CVSS 4.0 9.3，未授权沙箱逃逸任意代码执行；修复 KB3241765 的 W46+ build（Zurich Patch 12/12a/12m/13 W46+、Australia Patch 5a/5b/6/6m/7/8 W46+ 及 5c/9、Brazil Patch 2 W46+/2m；Yokohama Patch 13 Hot Fix 5a 仅 CVE 记录列、KB 表未列，需向厂商确认）；托管实例已更新，自托管须自升；无公开 PoC。来源：https://labs.beazley.security/advisories/BSL-A1276</description>
+<content:encoded><![CDATA[<p>ServiceNow CVE-2026-138442 入 KEV（重大进展，12-18 报时未入 KEV、利用说法未调和）：CISA 2026-12-22 入 KEV（目录 2026.12.22、1,863 条），联邦期限 12-25、需 forensic triage；CVSS 4.0 9.3，未授权沙箱逃逸任意代码执行；修复 KB3241765 的 W46+ build（Zurich Patch 12/12a/12m/13 W46+、Australia Patch 5a/5b/6/6m/7/8 W46+ 及 5c/9、Brazil Patch 2 W46+/2m；Yokohama Patch 13 Hot Fix 5a 仅 CVE 记录列、KB 表未列，需向厂商确认）；托管实例已更新，自托管须自升；无公开 PoC。来源：<a href="https://labs.beazley.security/advisories/BSL-A1276">https://labs.beazley.security/advisories/BSL-A1276</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Apple CVE-2026-145459</title>
+<link>https://thebreach.news/posts/apple-ios-and-ipados-cve-2026-145459-kev</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-23:2:d38d9abbb1</guid>
+<pubDate>Wed, 23 Dec 2026 12:28:58 +0800</pubDate>
+<category>CVE-2026-145459</category>
+<description>Apple CVE-2026-145459（7.0，补报+入 KEV）：iOS/iPadOS MobileBackup 处理特制 SQLite 数据库可致任意代码执行，Apple 称可能已被用于针对特定个人的极复杂攻击（iOS 27.3 之前）；修复 iOS/iPadOS 27.3.1（12-21），旧分支 18.7.13/26.7.5 等未提此修复；CISA 12-22 入 KEV、期限 12-25、需 forensic triage；无公开 PoC。来源：https://thebreach.news/posts/apple-ios-and-ipados-cve-2026-145459-kev</description>
+<content:encoded><![CDATA[<p>Apple CVE-2026-145459（7.0，补报+入 KEV）：iOS/iPadOS MobileBackup 处理特制 SQLite 数据库可致任意代码执行，Apple 称可能已被用于针对特定个人的极复杂攻击（iOS 27.3 之前）；修复 iOS/iPadOS 27.3.1（12-21），旧分支 18.7.13/26.7.5 等未提此修复；CISA 12-22 入 KEV、期限 12-25、需 forensic triage；无公开 PoC。来源：<a href="https://thebreach.news/posts/apple-ios-and-ipados-cve-2026-145459-kev">https://thebreach.news/posts/apple-ios-and-ipados-cve-2026-145459-kev</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Nu HTML Checker RCE</title>
+<link>https://forethreat.com/news/w3c-nu-html-checker-rce-breach-dec-2026/</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-23:3:2bd9eb3486</guid>
+<pubDate>Wed, 23 Dec 2026 12:28:57 +0800</pubDate>
+<description>Nu HTML Checker RCE（GHSA-h42g-x9f9-rgvr，9.8，无 CVE，已在野利用）：以 Web 服务运行的 vnu（vnu.jar/vnu.war/npm vnu-jar/Docker）&lt;26.12.22 接受请求指定的 schema/preset URL（含 data:），Schematron 经捆绑 Saxon 9.1 反射 Java 方法，未授权单请求执行命令/读文件；攻击者 12-19 用它攻入 W3C、横向约 32 小时，账号密码哈希、邮箱、源码等被读，W3C 已重置全部账号密码、验证服务下线；修复 26.12.22（12-22 发布），CLI 本身不受影响（除非把不可信 schema URL 传给它）；无公开 PoC。来源：https://forethreat.com/news/w3c-nu-html-checker-rce-breach-dec-2026/</description>
+<content:encoded><![CDATA[<p>Nu HTML Checker RCE（GHSA-h42g-x9f9-rgvr，9.8，无 CVE，已在野利用）：以 Web 服务运行的 vnu（vnu.jar/vnu.war/npm vnu-jar/Docker）&lt;26.12.22 接受请求指定的 schema/preset URL（含 data:），Schematron 经捆绑 Saxon 9.1 反射 Java 方法，未授权单请求执行命令/读文件；攻击者 12-19 用它攻入 W3C、横向约 32 小时，账号密码哈希、邮箱、源码等被读，W3C 已重置全部账号密码、验证服务下线；修复 26.12.22（12-22 发布），CLI 本身不受影响（除非把不可信 schema URL 传给它）；无公开 PoC。来源：<a href="https://forethreat.com/news/w3c-nu-html-checker-rce-breach-dec-2026/">https://forethreat.com/news/w3c-nu-html-checker-rce-breach-dec-2026/</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Proxmox VE 控制台逃逸集群</title>
+<link>https://blog.ostorlab.co/proxmox-ve-console-escape-host-root-cve-2026-157312.html</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-23:4:54be80888f</guid>
+<pubDate>Wed, 23 Dec 2026 12:28:56 +0800</pubDate>
+<category>CVE-2026-157312</category>
+<category>CVE-2026-157866</category>
+<category>CVE-2026-157310</category>
+<category>CVE-2026-157313</category>
+<description>Proxmox VE 控制台逃逸集群（12-22 公布）：CVE-2026-157312（9.9/9.4，spiceterm &lt;3.4.3 整数溢出）、CVE-2026-157866（9.8，vncterm 内嵌 LibVNCServer ≤0.9.15 Tight 编码器堆溢出）、CVE-2026-157310/157311（9.1，vncterm/spiceterm 终端转义越界写）、CVE-2026-157313（6.4）；持 VM.Console/Sys.Console（内置 PVEVMUser 含 VM.Console）的低权账号可经 SPICE/noVNC 控制台以宿主机 root 执行命令；修复 spiceterm 3.4.3 + vncterm 1.9.3（VE 9 已发，VE 8 截至 12-22 无修复包）；研究员 John Jean 公开技术细节与演示、未发布完整接管 exploit，CISA ADP 标 157312 为 poc；无在野利用、未入 KEV。来源：https://blog.ostorlab.co/proxmox-ve-console-escape-host-root-cve-2026-157312.html ；PoC 索引：https://sploitus.com/exploit?id=CVE-2026-157312</description>
+<content:encoded><![CDATA[<p>Proxmox VE 控制台逃逸集群（12-22 公布）：CVE-2026-157312（9.9/9.4，spiceterm &lt;3.4.3 整数溢出）、CVE-2026-157866（9.8，vncterm 内嵌 LibVNCServer ≤0.9.15 Tight 编码器堆溢出）、CVE-2026-157310/157311（9.1，vncterm/spiceterm 终端转义越界写）、CVE-2026-157313（6.4）；持 VM.Console/Sys.Console（内置 PVEVMUser 含 VM.Console）的低权账号可经 SPICE/noVNC 控制台以宿主机 root 执行命令；修复 spiceterm 3.4.3 + vncterm 1.9.3（VE 9 已发，VE 8 截至 12-22 无修复包）；研究员 John Jean 公开技术细节与演示、未发布完整接管 exploit，CISA ADP 标 157312 为 poc；无在野利用、未入 KEV。来源：<a href="https://blog.ostorlab.co/proxmox-ve-console-escape-host-root-cve-2026-157312.html">https://blog.ostorlab.co/proxmox-ve-console-escape-host-root-cve-2026-157312.html</a> ；PoC 索引：<a href="https://sploitus.com/exploit?id=CVE-2026-157312">https://sploitus.com/exploit?id=CVE-2026-157312</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Google Messages RCS 零点击 RCE 链</title>
+<link>https://www.darkreading.com/mobile-security/zero-click-rce-chain-devices-takeover-google-messages</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-23:5:5b0730786c</guid>
+<pubDate>Wed, 23 Dec 2026 12:28:55 +0800</pubDate>
+<description>Google Messages RCS 零点击 RCE 链（无 CVE，补报：研究员 Gabriele Digregorio 12-21 公开）：RCS 附件自动后台下载时 file-name 路径穿越把文件植入应用私有目录，再借陌生号码短信触发的垃圾过滤组件加载植入的 TinyScheme/TensorFlow Lite 文件，最终在 Messages 进程内原生代码执行，无需用户交互、需可用 RCS 账号；入口已在 versionCode 328483063 无条件修复，329290063 另拒绝两类文件格式，更新 Messages 应用即可（非系统补丁）；PoC 暂未公开（研究员称数周后放出）、CVE 编号待 Google 回复、无在野利用报告。来源：https://www.darkreading.com/mobile-security/zero-click-rce-chain-devices-takeover-google-messages</description>
+<content:encoded><![CDATA[<p>Google Messages RCS 零点击 RCE 链（无 CVE，补报：研究员 Gabriele Digregorio 12-21 公开）：RCS 附件自动后台下载时 file-name 路径穿越把文件植入应用私有目录，再借陌生号码短信触发的垃圾过滤组件加载植入的 TinyScheme/TensorFlow Lite 文件，最终在 Messages 进程内原生代码执行，无需用户交互、需可用 RCS 账号；入口已在 versionCode 328483063 无条件修复，329290063 另拒绝两类文件格式，更新 Messages 应用即可（非系统补丁）；PoC 暂未公开（研究员称数周后放出）、CVE 编号待 Google 回复、无在野利用报告。来源：<a href="https://www.darkreading.com/mobile-security/zero-click-rce-chain-devices-takeover-google-messages">https://www.darkreading.com/mobile-security/zero-click-rce-chain-devices-takeover-google-messages</a></p>]]></content:encoded>
+</item>
+<item>
+<title>OpenProject GHSA-7wvp-cx57-29xp</title>
+<link>https://upheron.com/blog/ghsa-7wvp-cx57-29xp-remote-code-execution-openproject</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-23:6:a31f4cfba4</guid>
+<pubDate>Wed, 23 Dec 2026 12:28:54 +0800</pubDate>
+<description>OpenProject GHSA-7wvp-cx57-29xp（9.1，12-22 公布，无 CVE 编号见报）：&lt;17.9.12，可创建项目的非管理员用户借 Git gitfile 附件作本地仓库路径，绕过路径校验使 git log 加载攻击者仓库配置并执行其程序，致服务器 RCE（需有人打开该仓库页触发）；修复 17.9.12（12-21 发布，同批 8 个安全修复）；无在野利用报告。来源：https://upheron.com/blog/ghsa-7wvp-cx57-29xp-remote-code-execution-openproject</description>
+<content:encoded><![CDATA[<p>OpenProject GHSA-7wvp-cx57-29xp（9.1，12-22 公布，无 CVE 编号见报）：&lt;17.9.12，可创建项目的非管理员用户借 Git gitfile 附件作本地仓库路径，绕过路径校验使 git log 加载攻击者仓库配置并执行其程序，致服务器 RCE（需有人打开该仓库页触发）；修复 17.9.12（12-21 发布，同批 8 个安全修复）；无在野利用报告。来源：<a href="https://upheron.com/blog/ghsa-7wvp-cx57-29xp-remote-code-execution-openproject">https://upheron.com/blog/ghsa-7wvp-cx57-29xp-remote-code-execution-openproject</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Bricksforge CVE-2026-147724 已出现攻击尝试</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-23:7:d87d34b746</guid>
+<pubDate>Wed, 23 Dec 2026 12:28:53 +0800</pubDate>
+<category>CVE-2026-147724</category>
+<category>CVE-2026-87751</category>
+<description>Bricksforge CVE-2026-147724 已出现攻击尝试（进展更新，12-22 报时称无在野利用）：Wordfence 12-22 称过去 24 小时拦截 33–39 次针对该漏洞的攻击（各转述数字不一）；≤4.1.0 未授权上传 RCE，修复 4.1.1，未入 KEV。同批简报：WooCommerce Live Preview CVE-2026-87751（9.8，12-21 公布，&lt;3.0.0 未授权任意文件上传致 RCE，修复 3.0.0）。</description>
+<content:encoded><![CDATA[<p>Bricksforge CVE-2026-147724 已出现攻击尝试（进展更新，12-22 报时称无在野利用）：Wordfence 12-22 称过去 24 小时拦截 33–39 次针对该漏洞的攻击（各转述数字不一）；≤4.1.0 未授权上传 RCE，修复 4.1.1，未入 KEV。同批简报：WooCommerce Live Preview CVE-2026-87751（9.8，12-21 公布，&lt;3.0.0 未授权任意文件上传致 RCE，修复 3.0.0）。</p>]]></content:encoded>
+</item>
+<item>
+<title>简报组</title>
+<link>https://www.hitachi.com/products/it/software/security/info/vuls/hitachi-sec-2026-1151/index.html</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-23:8:4267f3b630</guid>
+<pubDate>Wed, 23 Dec 2026 12:28:52 +0800</pubDate>
+<category>CVE-2026-140449</category>
+<category>CVE-2026-113805</category>
+<description>简报组：Hitachi Replication Manager（Windows）hitachi-sec-2026-1151（12-22 公布 9 个未授权漏洞 CVE-2026-140449~140457，其中六个 9.8 含 OS 命令注入/内存损坏 RCE，影响 &lt;9.0.3-00，修复 9.0.3-00，无 PoC/在野利用/KEV，官方：https://www.hitachi.com/products/it/software/security/info/vuls/hitachi-sec-2026-1151/index.html ）；Nextworld ScanWorkX CVE-2026-113805（Rapid7 12-22 披露，CVSS 4.0 9.3，Windows ≤7.13.0.1 网络监听开启且可达时未授权反序列化以服务账号执行代码，厂商已发补丁但公开文章未具名修复版，无在野利用报告）。</description>
+<content:encoded><![CDATA[<p>简报组：Hitachi Replication Manager（Windows）hitachi-sec-2026-1151（12-22 公布 9 个未授权漏洞 CVE-2026-140449~140457，其中六个 9.8 含 OS 命令注入/内存损坏 RCE，影响 &lt;9.0.3-00，修复 9.0.3-00，无 PoC/在野利用/KEV，官方：<a href="https://www.hitachi.com/products/it/software/security/info/vuls/hitachi-sec-2026-1151/index.html">https://www.hitachi.com/products/it/software/security/info/vuls/hitachi-sec-2026-1151/index.html</a> ）；Nextworld ScanWorkX CVE-2026-113805（Rapid7 12-22 披露，CVSS 4.0 9.3，Windows ≤7.13.0.1 网络监听开启且可达时未授权反序列化以服务账号执行代码，厂商已发补丁但公开文章未具名修复版，无在野利用报告）。</p>]]></content:encoded>
+</item>
+<item>
+<title>Apache Roller CVE-2026-134176</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-22:1:1e0e6e1402</guid>
+<pubDate>Tue, 22 Dec 2026 12:28:59 +0800</pubDate>
+<category>CVE-2026-134176</category>
+<description>Apache Roller CVE-2026-134176（CVSS 9.8，2026-12-21 公布）：6.1.6–6.1.7 安装页标题经 Struts OGNL 表达式注入，未授权单请求在已完成配置的站点执行命令；修复 6.1.8（同批修 22 个漏洞）；无公开 PoC、无在野利用、未入 KEV。</description>
+<content:encoded><![CDATA[<p>Apache Roller CVE-2026-134176（CVSS 9.8，2026-12-21 公布）：6.1.6–6.1.7 安装页标题经 Struts OGNL 表达式注入，未授权单请求在已完成配置的站点执行命令；修复 6.1.8（同批修 22 个漏洞）；无公开 PoC、无在野利用、未入 KEV。</p>]]></content:encoded>
+</item>
+<item>
+<title>OpenWrt uhttpd 预认证 root RCE</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-22:2:ee9dbb7091</guid>
+<pubDate>Tue, 22 Dec 2026 12:28:58 +0800</pubDate>
+<description>OpenWrt uhttpd 预认证 root RCE（GHSA-788h-w5m4-j5xv，CVSS 9.8，无 CVE，补报：公告 12-13、25.12.7 于 12-21 发布）：/ubus list 堆损坏，凡能触达 LuCI 者无需登录以 root 执行命令，报告者在 25.12.6 演示；代码源自 2013 年、所有带 uhttpd-mod-ubus 的版本受影响；默认防火墙挡 WAN，需 LAN/可达管理网；修复 25.12.7 或 2026-11-06 后 snapshot（uhttpd 2026.11.05~93b05e0b），24.10 无修复版；无公开 PoC、无在野利用报告。</description>
+<content:encoded><![CDATA[<p>OpenWrt uhttpd 预认证 root RCE（GHSA-788h-w5m4-j5xv，CVSS 9.8，无 CVE，补报：公告 12-13、25.12.7 于 12-21 发布）：/ubus list 堆损坏，凡能触达 LuCI 者无需登录以 root 执行命令，报告者在 25.12.6 演示；代码源自 2013 年、所有带 uhttpd-mod-ubus 的版本受影响；默认防火墙挡 WAN，需 LAN/可达管理网；修复 25.12.7 或 2026-11-06 后 snapshot（uhttpd 2026.11.05~93b05e0b），24.10 无修复版；无公开 PoC、无在野利用报告。</p>]]></content:encoded>
+</item>
+<item>
+<title>Google Cloud Dataproc Metastore CVE-2026-85269</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-22:3:b461d2af43</guid>
+<pubDate>Tue, 22 Dec 2026 12:28:57 +0800</pubDate>
+<category>CVE-2026-85269</category>
+<description>Google Cloud Dataproc Metastore CVE-2026-85269（CVSS 4.0 9.3，2026-12-21 公布）：Thrift metastore Kryo 反序列化，未授权网络攻击者执行任意代码；托管版 2026-11-26 已修、无需客户操作，Dataproc 2.3 镜像 &lt;2.3.42 须升 2.3.42+（写全 subminor，如 2.3.42-debian12），公开 hive-metastore 镜像已下架停用；无公开 PoC、无在野利用、未入 KEV。</description>
+<content:encoded><![CDATA[<p>Google Cloud Dataproc Metastore CVE-2026-85269（CVSS 4.0 9.3，2026-12-21 公布）：Thrift metastore Kryo 反序列化，未授权网络攻击者执行任意代码；托管版 2026-11-26 已修、无需客户操作，Dataproc 2.3 镜像 &lt;2.3.42 须升 2.3.42+（写全 subminor，如 2.3.42-debian12），公开 hive-metastore 镜像已下架停用；无公开 PoC、无在野利用、未入 KEV。</p>]]></content:encoded>
+</item>
+<item>
+<title>Apache Syncope CVE-2026-152231</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-22:4:e5a19fdddc</guid>
+<pubDate>Tue, 22 Dec 2026 12:28:56 +0800</pubDate>
+<category>CVE-2026-152231</category>
+<category>CVE-2026-135064</category>
+<description>Apache Syncope CVE-2026-152231（CVSS 9.6，2026-12-21 公布，同批 24 个 CVE）：3.0.0-M0–3.0.16、4.0.0-M0–4.0.9、4.1.0-M0–4.1.4，有足够权限的委托管理员借 Groovy 注解绕沙箱以 Syncope 进程权限执行 OS 命令/读配置；修复 4.1.5/4.2.0；同批另有 Flowable UEL RCE CVE-2026-135064（7.2，需管理员权限）等；无在野利用、未入 KEV。</description>
+<content:encoded><![CDATA[<p>Apache Syncope CVE-2026-152231（CVSS 9.6，2026-12-21 公布，同批 24 个 CVE）：3.0.0-M0–3.0.16、4.0.0-M0–4.0.9、4.1.0-M0–4.1.4，有足够权限的委托管理员借 Groovy 注解绕沙箱以 Syncope 进程权限执行 OS 命令/读配置；修复 4.1.5/4.2.0；同批另有 Flowable UEL RCE CVE-2026-135064（7.2，需管理员权限）等；无在野利用、未入 KEV。</p>]]></content:encoded>
+</item>
+<item>
+<title>Cursor CVE-2026-156671</title>
+<link>https://aisle.com/cve-discoveries/cve-2026-156671</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-22:5:6f81b1ecad</guid>
+<pubDate>Tue, 22 Dec 2026 12:28:55 +0800</pubDate>
+<category>CVE-2026-156671</category>
+<description>Cursor CVE-2026-156671（CVSS 3.1 8.8 / 4.0 8.6，AISLE 2026-12-21 公布）：≤3.35.11 把 Git 提交元数据渲染进 isTrusted Markdown hover，恶意仓库提交作者字段含 command: URI，受害者打开仓库并点击即无确认执行编辑器命令（1-click RCE，AI agent 展示提交内容时更易触达）；AISLE 称厂商已修复但修复版本号待厂商确认，上游 VS Code 1.106 已加命令白名单；无确认公开 PoC（Sploitus 条目为公告索引）、无在野利用、未入 KEV。来源：https://aisle.com/cve-discoveries/cve-2026-156671</description>
+<content:encoded><![CDATA[<p>Cursor CVE-2026-156671（CVSS 3.1 8.8 / 4.0 8.6，AISLE 2026-12-21 公布）：≤3.35.11 把 Git 提交元数据渲染进 isTrusted Markdown hover，恶意仓库提交作者字段含 command: URI，受害者打开仓库并点击即无确认执行编辑器命令（1-click RCE，AI agent 展示提交内容时更易触达）；AISLE 称厂商已修复但修复版本号待厂商确认，上游 VS Code 1.106 已加命令白名单；无确认公开 PoC（Sploitus 条目为公告索引）、无在野利用、未入 KEV。来源：<a href="https://aisle.com/cve-discoveries/cve-2026-156671">https://aisle.com/cve-discoveries/cve-2026-156671</a></p>]]></content:encoded>
+</item>
+<item>
+<title>AI IDE 下游未跟进 VS Code CVE-2026-70094</title>
+<link>https://pluto.security/blog/ai-ides-zero-click-rce/</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-22:6:ae230408a5</guid>
+<pubDate>Tue, 22 Dec 2026 12:28:54 +0800</pubDate>
+<category>CVE-2026-70094</category>
+<description>AI IDE 下游未跟进 VS Code CVE-2026-70094（Pluto Security 2026-12-21 发布，CVSS 8.8）：VS Code &lt;1.145.3 打开恶意文件夹在 Workspace Trust 生效前零点击执行代码，微软 11-10 已修 1.145.3；Pluto 实测 Antigravity 2.8.0、Grok Build 3.34.14、Positron 2026.11.1-4 仍可触发（Devin Desktop 3.17.16 已修）；Pluto 称发现武器化 PoC、但无公开追踪的在野利用、未入 KEV；修复以各厂商跟进版为准，未修前不要用这些 IDE 打开不可信仓库。来源：https://pluto.security/blog/ai-ides-zero-click-rce/ ；社交交叉验证：Threads 12-22 转发。</description>
+<content:encoded><![CDATA[<p>AI IDE 下游未跟进 VS Code CVE-2026-70094（Pluto Security 2026-12-21 发布，CVSS 8.8）：VS Code &lt;1.145.3 打开恶意文件夹在 Workspace Trust 生效前零点击执行代码，微软 11-10 已修 1.145.3；Pluto 实测 Antigravity 2.8.0、Grok Build 3.34.14、Positron 2026.11.1-4 仍可触发（Devin Desktop 3.17.16 已修）；Pluto 称发现武器化 PoC、但无公开追踪的在野利用、未入 KEV；修复以各厂商跟进版为准，未修前不要用这些 IDE 打开不可信仓库。来源：<a href="https://pluto.security/blog/ai-ides-zero-click-rce/">https://pluto.security/blog/ai-ides-zero-click-rce/</a> ；社交交叉验证：Threads 12-22 转发。</p>]]></content:encoded>
+</item>
+<item>
+<title>Node.js CVE-2026-143945 进展更新</title>
+<link>https://www.reversinglabs.com/blog/threat-bulletin-attack-script-and-poc-exploit-implementations-for-nodejs-v8-jsonparse-vulnerability?utm_source=feedly</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-22:7:078a33ebf3</guid>
+<pubDate>Tue, 22 Dec 2026 12:28:53 +0800</pubDate>
+<category>CVE-2026-143945</category>
+<description>Node.js CVE-2026-143945 进展更新（ReversingLabs 2026-12-21 报告）：12-18 已报时称真利用未公开、12-19 警告假仓库；现确认披露后一天内出现 3 个 PoC 仓库（badrelhouari 仅崩溃，dringrayson、scriptssniper 声称完整代码执行链，ReversingLabs 未实测验证），12-20 其情报库出现把 scriptssniper 链做成远程启动器的 Python 攻击脚本（针对运行用户 JS 的 custom-logic/沙箱端点）；仍无在野利用确认、未入 KEV；修复不变 26.15.1 / 27.0.0-alpha.0.4.0，22/24 不受影响。PoC 仓库见报告：https://www.reversinglabs.com/blog/threat-bulletin-attack-script-and-poc-exploit-implementations-for-nodejs-v8-jsonparse-vulnerability?utm_source=feedly</description>
+<content:encoded><![CDATA[<p>Node.js CVE-2026-143945 进展更新（ReversingLabs 2026-12-21 报告）：12-18 已报时称真利用未公开、12-19 警告假仓库；现确认披露后一天内出现 3 个 PoC 仓库（badrelhouari 仅崩溃，dringrayson、scriptssniper 声称完整代码执行链，ReversingLabs 未实测验证），12-20 其情报库出现把 scriptssniper 链做成远程启动器的 Python 攻击脚本（针对运行用户 JS 的 custom-logic/沙箱端点）；仍无在野利用确认、未入 KEV；修复不变 26.15.1 / 27.0.0-alpha.0.4.0，22/24 不受影响。PoC 仓库见报告：<a href="https://www.reversinglabs.com/blog/threat-bulletin-attack-script-and-poc-exploit-implementations-for-nodejs-v8-jsonparse-vulnerability?utm_source=feedly">https://www.reversinglabs.com/blog/threat-bulletin-attack-script-and-poc-exploit-implementations-for-nodejs-v8-jsonparse-vulnerability?utm_source=feedly</a></p>]]></content:encoded>
+</item>
+<item>
+<title>简报</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-22:8:c62f90fd66</guid>
+<pubDate>Tue, 22 Dec 2026 12:28:52 +0800</pubDate>
+<category>CVE-2026-147724</category>
+<description>简报：Bricksforge CVE-2026-147724（CVSS 9.8，Wordfence 2026-12-21 公布）：WordPress 插件 ≤4.1.0，Pro Forms 公开上传 + 3D Model ZIP 不安全解压链至未授权 RCE，修复 4.1.1（12-16 已发）；无在野利用报告。</description>
+<content:encoded><![CDATA[<p>简报：Bricksforge CVE-2026-147724（CVSS 9.8，Wordfence 2026-12-21 公布）：WordPress 插件 ≤4.1.0，Pro Forms 公开上传 + 3D Model ZIP 不安全解压链至未授权 RCE，修复 4.1.1（12-16 已发）；无在野利用报告。</p>]]></content:encoded>
+</item>
+<item>
+<title>Mitel MiCollab 新公开 PoC 两项</title>
+<link>https://github.com/dinosn/CVE-2026-146888</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-21:1:d92488a979</guid>
+<pubDate>Mon, 21 Dec 2026 12:28:59 +0800</pubDate>
+<category>CVE-2026-146888</category>
+<category>CVE-2026-155121</category>
+<category>CVE-2026-155120</category>
+<category>CVE-2026-155119</category>
+<description>Mitel MiCollab 新公开 PoC 两项（进展更新，12-19 报时称无公开 PoC）：CVE-2026-146888（9.0，AWV 未授权命令注入、需活跃会议 ID，已在野利用、12-18 入 KEV、期限今日 12-21）dinosn/CVE-2026-146888 于 12-20 发布，time-based sleep 检测、在 MiCollab 9.8 SP2 验证；同批 NuPoint CVE-2026-155121（10.0，未授权命令注入，12-19 未单独报）dinosn/CVE-2026-155121 亦于 12-20 发布（DWR 路径、time-based）。NuPoint 同批另有 CVE-2026-155120（10.0）与 CVE-2026-155119（9.8 级）未授权命令注入；155119/155120/155121 均未确认在野利用、未入 KEV（dev.to 一条称 155121 已被利用、无其他来源佐证）；影响 MiCollab ≤10.3.0.18，修复 10.3 HF1 (10.3.0.105)。PoC：https://github.com/dinosn/CVE-2026-146888 、https://github.com/dinosn/CVE-2026-155121</description>
+<content:encoded><![CDATA[<p>Mitel MiCollab 新公开 PoC 两项（进展更新，12-19 报时称无公开 PoC）：CVE-2026-146888（9.0，AWV 未授权命令注入、需活跃会议 ID，已在野利用、12-18 入 KEV、期限今日 12-21）dinosn/CVE-2026-146888 于 12-20 发布，time-based sleep 检测、在 MiCollab 9.8 SP2 验证；同批 NuPoint CVE-2026-155121（10.0，未授权命令注入，12-19 未单独报）dinosn/CVE-2026-155121 亦于 12-20 发布（DWR 路径、time-based）。NuPoint 同批另有 CVE-2026-155120（10.0）与 CVE-2026-155119（9.8 级）未授权命令注入；155119/155120/155121 均未确认在野利用、未入 KEV（dev.to 一条称 155121 已被利用、无其他来源佐证）；影响 MiCollab ≤10.3.0.18，修复 10.3 HF1 (10.3.0.105)。PoC：<a href="https://github.com/dinosn/CVE-2026-146888">https://github.com/dinosn/CVE-2026-146888</a> 、<a href="https://github.com/dinosn/CVE-2026-155121">https://github.com/dinosn/CVE-2026-155121</a></p>]]></content:encoded>
+</item>
+<item>
+<title>IBM Langflow OSS CVE-2026-79724 出现公开 PoC</title>
+<link>https://github.com/zenniskayy2k4/CVE-2026-79724</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-21:2:b683462397</guid>
+<pubDate>Mon, 21 Dec 2026 12:28:58 +0800</pubDate>
+<category>CVE-2026-79724</category>
+<description>IBM Langflow OSS CVE-2026-79724 出现公开 PoC（新 PoC，12-20）：9.8，1.0.0–1.11.5 OS 命令注入（MCP Tools 公开 flow 绕过代码执行限制等），修复 1.11.6（9 月已发）；仓库 zenniskayy2k4/CVE-2026-79724，研究员自述 PoC、机制归属未经厂商确认；无在野利用、未入 KEV。PoC：https://github.com/zenniskayy2k4/CVE-2026-79724</description>
+<content:encoded><![CDATA[<p>IBM Langflow OSS CVE-2026-79724 出现公开 PoC（新 PoC，12-20）：9.8，1.0.0–1.11.5 OS 命令注入（MCP Tools 公开 flow 绕过代码执行限制等），修复 1.11.6（9 月已发）；仓库 zenniskayy2k4/CVE-2026-79724，研究员自述 PoC、机制归属未经厂商确认；无在野利用、未入 KEV。PoC：<a href="https://github.com/zenniskayy2k4/CVE-2026-79724">https://github.com/zenniskayy2k4/CVE-2026-79724</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Oracle OpenGrok CVE-2026-127465</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-21:3:13380f36ce</guid>
+<pubDate>Mon, 21 Dec 2026 12:28:57 +0800</pubDate>
+<category>CVE-2026-127465</category>
+<description>Oracle OpenGrok CVE-2026-127465（9.8，补报：12-18 披露）：1.15.0 未授权经 HTTP 完全接管，Oracle 公告将其关联 Mercurial 命令参数分离修复、修复版 1.15.1（12-03 已发；CVE 记录本身未列修复版）；更早不受支持版本是否受影响未说明；无公开 PoC、无在野利用、未入 KEV。</description>
+<content:encoded><![CDATA[<p>Oracle OpenGrok CVE-2026-127465（9.8，补报：12-18 披露）：1.15.0 未授权经 HTTP 完全接管，Oracle 公告将其关联 Mercurial 命令参数分离修复、修复版 1.15.1（12-03 已发；CVE 记录本身未列修复版）；更早不受支持版本是否受影响未说明；无公开 PoC、无在野利用、未入 KEV。</p>]]></content:encoded>
+</item>
+<item>
+<title>Gravity Forms 两项未授权上传 RCE</title>
+<link>https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-plugins/gravityforms/gravity-forms-322-unauthenticated-arbitrary-file-upload-to-remote-code-execution-via-default-api-key-and-extension-bypass</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-21:4:001ea39558</guid>
+<pubDate>Mon, 21 Dec 2026 12:28:56 +0800</pubDate>
+<category>CVE-2026-121566</category>
+<category>CVE-2026-118130</category>
+<description>Gravity Forms 两项未授权上传 RCE（补报）：CVE-2026-121566（9.8，12-15 公布，≤3.2.2，需开启旧版 REST API v1 且保留自动生成默认密钥、站点有公开表单）与 CVE-2026-118130（8.1，12-18 公布，需文件上传字段扩展名列表含空段等非默认条件）；修复 3.2.3（11-17 已发）/3.3.0；无在野利用报告。来源：https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-plugins/gravityforms/gravity-forms-322-unauthenticated-arbitrary-file-upload-to-remote-code-execution-via-default-api-key-and-extension-bypass</description>
+<content:encoded><![CDATA[<p>Gravity Forms 两项未授权上传 RCE（补报）：CVE-2026-121566（9.8，12-15 公布，≤3.2.2，需开启旧版 REST API v1 且保留自动生成默认密钥、站点有公开表单）与 CVE-2026-118130（8.1，12-18 公布，需文件上传字段扩展名列表含空段等非默认条件）；修复 3.2.3（11-17 已发）/3.3.0；无在野利用报告。来源：<a href="https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-plugins/gravityforms/gravity-forms-322-unauthenticated-arbitrary-file-upload-to-remote-code-execution-via-default-api-key-and-extension-bypass">https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-plugins/gravityforms/gravity-forms-322-unauthenticated-arbitrary-file-upload-to-remote-code-execution-via-default-api-key-and-extension-bypass</a></p>]]></content:encoded>
+</item>
+<item>
+<title>HPE iLO 7 十三漏洞</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-21:5:081111cd85</guid>
+<pubDate>Mon, 21 Dec 2026 12:28:55 +0800</pubDate>
+<category>CVE-2026-155716</category>
+<category>CVE-2026-155706</category>
+<category>CVE-2026-155714</category>
+<description>HPE iLO 7 十三漏洞（简报，12-18 公告 HPESBHF05210）：最高 CVE-2026-155716（CVSS 3.1 9.1 / 4.0 8.6，需高权限、特制固件包致 BMC 代码执行，1.19.00–1.25.02）、CVE-2026-155706（9.0，网络认证绕过、攻击复杂度高）、CVE-2026-155714/155715（8.8 提权代码执行）；HPE 称部分可串联在 iLO 本身执行代码；修复固件 1.27、升级后不可回滚；无已知在野利用、未入 KEV。</description>
+<content:encoded><![CDATA[<p>HPE iLO 7 十三漏洞（简报，12-18 公告 HPESBHF05210）：最高 CVE-2026-155716（CVSS 3.1 9.1 / 4.0 8.6，需高权限、特制固件包致 BMC 代码执行，1.19.00–1.25.02）、CVE-2026-155706（9.0，网络认证绕过、攻击复杂度高）、CVE-2026-155714/155715（8.8 提权代码执行）；HPE 称部分可串联在 iLO 本身执行代码；修复固件 1.27、升级后不可回滚；无已知在野利用、未入 KEV。</p>]]></content:encoded>
+</item>
+<item>
+<title>PLC2Shell CVE-2026-127148 进展附注</title>
+<link>https://www.christbowel.com/blog/plc2shell-cve-2026-127148/</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-21:6:d334332b6a</guid>
+<pubDate>Mon, 21 Dec 2026 12:28:54 +0800</pubDate>
+<category>CVE-2026-127148</category>
+<description>PLC2Shell CVE-2026-127148 进展附注：christbowel 近日发文称首版公开 PoC 的 RCE 阶段实际从未把控制权交给 shellcode，现给出可运行链，但仅限 CODESYS Control for Linux SL 3.5.19.10 x86-64 且假设 ASLR 关闭、不可跨构建移植；修复口径不变（Windows 类 3.5.22.50、Linux 类 4.24.0.0）。来源：https://www.christbowel.com/blog/plc2shell-cve-2026-127148/</description>
+<content:encoded><![CDATA[<p>PLC2Shell CVE-2026-127148 进展附注：christbowel 近日发文称首版公开 PoC 的 RCE 阶段实际从未把控制权交给 shellcode，现给出可运行链，但仅限 CODESYS Control for Linux SL 3.5.19.10 x86-64 且假设 ASLR 关闭、不可跨构建移植；修复口径不变（Windows 类 3.5.22.50、Linux 类 4.24.0.0）。来源：<a href="https://www.christbowel.com/blog/plc2shell-cve-2026-127148/">https://www.christbowel.com/blog/plc2shell-cve-2026-127148/</a></p>]]></content:encoded>
+</item>
+<item>
+<title>简报</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-21:7:c62f90fd66</guid>
+<pubDate>Mon, 21 Dec 2026 12:28:53 +0800</pubDate>
+<category>CVE-2026-124640</category>
+<description>简报：WP Time Capsule CVE-2026-124640（8.1，12-20 公布）：&lt;1.22.30，未授权 RCE 需站点曾执行过恢复（restore helper 留在 web 根）且能让站点连攻击者控制的数据库；修复 1.22.30；有 1 个公开 PoC 索引、无在野利用确认。</description>
+<content:encoded><![CDATA[<p>简报：WP Time Capsule CVE-2026-124640（8.1，12-20 公布）：&lt;1.22.30，未授权 RCE 需站点曾执行过恢复（restore helper 留在 web 根）且能让站点连攻击者控制的数据库；修复 1.22.30；有 1 个公开 PoC 索引、无在野利用确认。</p>]]></content:encoded>
+</item>
+<item>
+<title>Komodo Periphery CVE-2026-110631</title>
+<link>https://ravindulakmina.pages.dev/advisories/cve-2026-110631-komodo-periphery-fail-open-rce/</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-20:1:0ce999ffe0</guid>
+<pubDate>Sun, 20 Dec 2026 12:28:59 +0800</pubDate>
+<category>CVE-2026-110631</category>
+<description>Komodo Periphery CVE-2026-110631（9.8，新在野利用尝试）：≤2.3.4 默认 core_public_keys/passkeys 均空时 fail-open，未授权连 TCP 8120 冒充 Core 以 root 执行命令/终端/容器操作；漏洞 10 月已公开、PoC 已有，VulnCheck 2026-12-19 蜜罐记录利用尝试并入其 known-exploited 目录（非 CISA KEV）；无确认修复版（2.4.0 未声明修复），须填 core_public_keys/passkeys 并防火墙限制 8120 仅 Core 可达。PoC/公告：https://ravindulakmina.pages.dev/advisories/cve-2026-110631-komodo-periphery-fail-open-rce/</description>
+<content:encoded><![CDATA[<p>Komodo Periphery CVE-2026-110631（9.8，新在野利用尝试）：≤2.3.4 默认 core_public_keys/passkeys 均空时 fail-open，未授权连 TCP 8120 冒充 Core 以 root 执行命令/终端/容器操作；漏洞 10 月已公开、PoC 已有，VulnCheck 2026-12-19 蜜罐记录利用尝试并入其 known-exploited 目录（非 CISA KEV）；无确认修复版（2.4.0 未声明修复），须填 core_public_keys/passkeys 并防火墙限制 8120 仅 Core 可达。PoC/公告：<a href="https://ravindulakmina.pages.dev/advisories/cve-2026-110631-komodo-periphery-fail-open-rce/">https://ravindulakmina.pages.dev/advisories/cve-2026-110631-komodo-periphery-fail-open-rce/</a></p>]]></content:encoded>
+</item>
+<item>
+<title>ConnectWise R1Soft/Continuity Backup CVE-2026-155756</title>
+<link>https://www.connectwise.com/company/trust/security-bulletins/2026-12-18-r1soft-vulnerability-bulletin</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-20:2:2fbcb6ee0e</guid>
+<pubDate>Sun, 20 Dec 2026 12:28:58 +0800</pubDate>
+<category>CVE-2026-155756</category>
+<description>ConnectWise R1Soft/Continuity Backup CVE-2026-155756（9.8，12-18 公告、12-19 CVE 公布）：Server Backup Agent 认证 PRNG 可预测种子，未授权冒充 Backup Manager 经 TCP 1167 以 agent 权限执行命令；影响 &lt;6.18.8，修复 Manager 6.18.8.275 后 Linux agent 6.18.8.275 / Windows 6.18.8.274，临时限制 1167 入站；无公开 PoC、无确认在野利用、未入 KEV。官方：https://www.connectwise.com/company/trust/security-bulletins/2026-12-18-r1soft-vulnerability-bulletin</description>
+<content:encoded><![CDATA[<p>ConnectWise R1Soft/Continuity Backup CVE-2026-155756（9.8，12-18 公告、12-19 CVE 公布）：Server Backup Agent 认证 PRNG 可预测种子，未授权冒充 Backup Manager 经 TCP 1167 以 agent 权限执行命令；影响 &lt;6.18.8，修复 Manager 6.18.8.275 后 Linux agent 6.18.8.275 / Windows 6.18.8.274，临时限制 1167 入站；无公开 PoC、无确认在野利用、未入 KEV。官方：<a href="https://www.connectwise.com/company/trust/security-bulletins/2026-12-18-r1soft-vulnerability-bulletin">https://www.connectwise.com/company/trust/security-bulletins/2026-12-18-r1soft-vulnerability-bulletin</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Xen Orchestra CVE-2026-91974</title>
+<link>https://github.com/vatesfr/xen-orchestra/security/advisories/GHSA-49m6-wr7w-2vch</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-20:3:61740ac019</guid>
+<pubDate>Sun, 20 Dec 2026 12:28:57 +0800</pubDate>
+<category>CVE-2026-91974</category>
+<category>CVE-2026-91976</category>
+<description>Xen Orchestra CVE-2026-91974（9.8/9.3，CVE 12-19 公布、厂商公告 11-30）：xoa-updater &lt;0.53.0 的 /api/updater WebSocket 未验 session，未授权让 updater 拉攻击者 npm 包以 root 安装执行；修复 xoa-updater 0.53.0 / Appliance 6.11.0 / Xen Orchestra 6.10.2；同批 LDAP 绕过 CVE-2026-91976 修复 xo-server-auth-ldap 0.10.14；无公开 PoC、无在野利用、未入 KEV。公告：https://github.com/vatesfr/xen-orchestra/security/advisories/GHSA-49m6-wr7w-2vch</description>
+<content:encoded><![CDATA[<p>Xen Orchestra CVE-2026-91974（9.8/9.3，CVE 12-19 公布、厂商公告 11-30）：xoa-updater &lt;0.53.0 的 /api/updater WebSocket 未验 session，未授权让 updater 拉攻击者 npm 包以 root 安装执行；修复 xoa-updater 0.53.0 / Appliance 6.11.0 / Xen Orchestra 6.10.2；同批 LDAP 绕过 CVE-2026-91976 修复 xo-server-auth-ldap 0.10.14；无公开 PoC、无在野利用、未入 KEV。公告：<a href="https://github.com/vatesfr/xen-orchestra/security/advisories/GHSA-49m6-wr7w-2vch">https://github.com/vatesfr/xen-orchestra/security/advisories/GHSA-49m6-wr7w-2vch</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Linux 内核 TCP CVE-2026-98432 进展</title>
+<link>https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-20:4:7b3fb2c1be</guid>
+<pubDate>Sun, 20 Dec 2026 12:28:56 +0800</pubDate>
+<category>CVE-2026-98432</category>
+<description>Linux 内核 TCP CVE-2026-98432 进展（9.8，10 月已披露/已修复）：Project Zero Jann Horn 12-18 证明普通 IPv4 TCP 连接（分片重复 SYN、多队列 RSS）即可触发 UAF，不需 MPTCP；仅实验室改宽竞态窗口+KASAN 记录读已释放内存，未演示代码执行、未评估实战可行性；影响 4.4 起至修复前，修复 stable 5.10.272/5.15.223/6.1.190/6.6.159/6.12.113/6.18.56/7.2.10 及发行版 10 月后内核；无在野利用、未入 KEV。来源：https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html</description>
+<content:encoded><![CDATA[<p>Linux 内核 TCP CVE-2026-98432 进展（9.8，10 月已披露/已修复）：Project Zero Jann Horn 12-18 证明普通 IPv4 TCP 连接（分片重复 SYN、多队列 RSS）即可触发 UAF，不需 MPTCP；仅实验室改宽竞态窗口+KASAN 记录读已释放内存，未演示代码执行、未评估实战可行性；影响 4.4 起至修复前，修复 stable 5.10.272/5.15.223/6.1.190/6.6.159/6.12.113/6.18.56/7.2.10 及发行版 10 月后内核；无在野利用、未入 KEV。来源：<a href="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html">https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html</a></p>]]></content:encoded>
+</item>
+<item>
+<title>XWiki 三项 guest RCE 补报</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-20:5:7f40163cef</guid>
+<pubDate>Sun, 20 Dec 2026 12:28:55 +0800</pubDate>
+<category>CVE-2026-154961</category>
+<category>CVE-2026-152762</category>
+<category>CVE-2026-152679</category>
+<description>XWiki 三项 guest RCE 补报（均 CVSS 4.0 9.3，12-15~17 公告、此前漏报）：CVE-2026-154961（AttachmentSelector cssClass 注入 Groovy，Standard 默认带 Attachment 应用，访客有 view 权即可，公开 PoC 在 XWIKI-24395，修复 16.10.18/17.10.9/18.4.0）、CVE-2026-152762、CVE-2026-152679；13 项公告修复已于 5-7 月随版本发布、公告 embargo 后公开，升 17.10.11+/18.4.3+/18.10.0+ 全覆盖；无在野利用、未入 KEV。</description>
+<content:encoded><![CDATA[<p>XWiki 三项 guest RCE 补报（均 CVSS 4.0 9.3，12-15~17 公告、此前漏报）：CVE-2026-154961（AttachmentSelector cssClass 注入 Groovy，Standard 默认带 Attachment 应用，访客有 view 权即可，公开 PoC 在 XWIKI-24395，修复 16.10.18/17.10.9/18.4.0）、CVE-2026-152762、CVE-2026-152679；13 项公告修复已于 5-7 月随版本发布、公告 embargo 后公开，升 17.10.11+/18.4.3+/18.10.0+ 全覆盖；无在野利用、未入 KEV。</p>]]></content:encoded>
+</item>
+<item>
+<title>简报组</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-20:6:4267f3b630</guid>
+<pubDate>Sun, 20 Dec 2026 12:28:54 +0800</pubDate>
+<category>CVE-2026-155441</category>
+<category>CVE-2026-132171</category>
+<category>CVE-2026-144287</category>
+<category>CVE-2026-127227</category>
+<description>简报组：MIT Kerberos CVE-2026-155441（9.9，CVE 12-19 公布）仅 1.22.4 kadmind 已认证 invalid free，修复 1.22.5（12-18），RCE 未演示、无 PoC/在野利用；IBM Langflow OSS 12-17 批量十余项多为已认证 RCE 8.8（如 CVE-2026-132171 AST 沙箱绕过，1.0.0-1.13.1，修复 1.13.2），无公开 PoC；FreeRTOS-Plus-TCP 12-18 四项（CVE-2026-144287 9.2 UAF、154233/154234/154235，4.0.0-4.4.2，修复 V4.4.3 需重编固件），多为 DoS/堆损坏、无 PoC/在野利用。Keycloak CVE-2026-127227 认证绕过附注（9.6，12-15 披露，非 RCE 本体）：broker 账号可冒充任意本地用户含 realm 管理员、无需密码/MFA，公开 PoC dinosn/CVE-2026-127227（12-16），修复 26.8.3 / RHBK 26.4.19、26.6.10，无在野利用、未入 KEV，Censys 计约 94,906 个 web 属性。</description>
+<content:encoded><![CDATA[<p>简报组：MIT Kerberos CVE-2026-155441（9.9，CVE 12-19 公布）仅 1.22.4 kadmind 已认证 invalid free，修复 1.22.5（12-18），RCE 未演示、无 PoC/在野利用；IBM Langflow OSS 12-17 批量十余项多为已认证 RCE 8.8（如 CVE-2026-132171 AST 沙箱绕过，1.0.0-1.13.1，修复 1.13.2），无公开 PoC；FreeRTOS-Plus-TCP 12-18 四项（CVE-2026-144287 9.2 UAF、154233/154234/154235，4.0.0-4.4.2，修复 V4.4.3 需重编固件），多为 DoS/堆损坏、无 PoC/在野利用。Keycloak CVE-2026-127227 认证绕过附注（9.6，12-15 披露，非 RCE 本体）：broker 账号可冒充任意本地用户含 realm 管理员、无需密码/MFA，公开 PoC dinosn/CVE-2026-127227（12-16），修复 26.8.3 / RHBK 26.4.19、26.6.10，无在野利用、未入 KEV，Censys 计约 94,906 个 web 属性。</p>]]></content:encoded>
+</item>
+<item>
+<title>ServiceNow AI Platform CVE-2026-138442</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-19:1:b2c3d66f2e</guid>
+<pubDate>Sat, 19 Dec 2026 12:28:59 +0800</pubDate>
+<category>CVE-2026-138442</category>
+<category>CVE-2026-129922</category>
+<category>CVE-2026-133518</category>
+<description>ServiceNow AI Platform CVE-2026-138442（CVSS 4.0 9.3，12-17 披露）：未授权脚本沙箱逃逸（CWE-470）致任意代码执行；ServiceNow CVE 记录称修复前已检测到有限在野利用并已直接通知受影响客户，但 KB3241765 称未发现恶意利用证据，两说法未调和；托管实例已更新，自托管/合作伙伴须升 KB3241765 所列 W46+ build（Zurich Patch 12/12m/12a/13、Australia Patch 5a/5b/6/6m/7/8 W46+ 及 5c/9、Brazil Patch 2 W46+/2m；CVE 记录另列 Yokohama Patch 13 Hot Fix 5a、Zurich Patch 10 Hot Fix 4b，公告表未列 Yokohama）；同批 CVE-2026-129922（8.7 未授权 XSS）、CVE-2026-133518（6.9 未授权访问控制）；无公开 PoC、未入 KEV（截至 12-18）。社交交叉验证：IG/Threads 12-18 大量转发。</description>
+<content:encoded><![CDATA[<p>ServiceNow AI Platform CVE-2026-138442（CVSS 4.0 9.3，12-17 披露）：未授权脚本沙箱逃逸（CWE-470）致任意代码执行；ServiceNow CVE 记录称修复前已检测到有限在野利用并已直接通知受影响客户，但 KB3241765 称未发现恶意利用证据，两说法未调和；托管实例已更新，自托管/合作伙伴须升 KB3241765 所列 W46+ build（Zurich Patch 12/12m/12a/13、Australia Patch 5a/5b/6/6m/7/8 W46+ 及 5c/9、Brazil Patch 2 W46+/2m；CVE 记录另列 Yokohama Patch 13 Hot Fix 5a、Zurich Patch 10 Hot Fix 4b，公告表未列 Yokohama）；同批 CVE-2026-129922（8.7 未授权 XSS）、CVE-2026-133518（6.9 未授权访问控制）；无公开 PoC、未入 KEV（截至 12-18）。社交交叉验证：IG/Threads 12-18 大量转发。</p>]]></content:encoded>
+</item>
+<item>
+<title>Mitel MiCollab/MiVB SVI MISA-2026-0015 重大进展</title>
+<link>https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-19:2:cd9430d01b</guid>
+<pubDate>Sat, 19 Dec 2026 12:28:58 +0800</pubDate>
+<category>CVE-2026-146868</category>
+<category>CVE-2026-146888</category>
+<category>CVE-2026-152070</category>
+<description>Mitel MiCollab/MiVB SVI MISA-2026-0015 重大进展（12-07 报时暂无补丁）：12-17 rev 3.0 公布 15 个 CVE、确认 8 个已在野利用，12-18 全部 8 个入 KEV、联邦期限 12-21；RCE 相关 CVE-2026-146868（9.9，已认证任意文件上传，MiCollab+MiVB SVI）、CVE-2026-146888（9.0，AWV 未授权命令注入、需知道活跃会议 ID），其余在野为 146857/146859/146879/155111/155112/155117；影响 MiCollab ≤10.3.0.18、MiVB SVI ≤R2.1.0.9-5，修复 10.3 HF1 (10.3.0.105) / R2.1.0.9-6（HF1 同时覆盖 11 月 MISA-2026-0012），暂不能升用 KB000129466 加固（影响服务）；无公开 PoC、无 IoC。官方：https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015 ；同日 KEV 另加 Acronis Backup cPanel 插件 CVE-2026-152070/152079（8.8 本地提权、已在野，修复 1.9.3.1039，期限 2027-01-01，非远程 RCE 仅附注）。</description>
+<content:encoded><![CDATA[<p>Mitel MiCollab/MiVB SVI MISA-2026-0015 重大进展（12-07 报时暂无补丁）：12-17 rev 3.0 公布 15 个 CVE、确认 8 个已在野利用，12-18 全部 8 个入 KEV、联邦期限 12-21；RCE 相关 CVE-2026-146868（9.9，已认证任意文件上传，MiCollab+MiVB SVI）、CVE-2026-146888（9.0，AWV 未授权命令注入、需知道活跃会议 ID），其余在野为 146857/146859/146879/155111/155112/155117；影响 MiCollab ≤10.3.0.18、MiVB SVI ≤R2.1.0.9-5，修复 10.3 HF1 (10.3.0.105) / R2.1.0.9-6（HF1 同时覆盖 11 月 MISA-2026-0012），暂不能升用 KB000129466 加固（影响服务）；无公开 PoC、无 IoC。官方：<a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015">https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015</a> ；同日 KEV 另加 Acronis Backup cPanel 插件 CVE-2026-152070/152079（8.8 本地提权、已在野，修复 1.9.3.1039，期限 2027-01-01，非远程 RCE 仅附注）。</p>]]></content:encoded>
+</item>
+<item>
+<title>VMware VMSA-2026-0012</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-19:3:4007e499fa</guid>
+<pubDate>Sat, 19 Dec 2026 12:28:57 +0800</pubDate>
+<category>CVE-2026-149556</category>
+<category>CVE-2026-149565</category>
+<category>CVE-2026-149566</category>
+<category>CVE-2026-149567</category>
+<category>CVE-2026-149568</category>
+<description>VMware VMSA-2026-0012（12-17 发布，13 个 CVE-2026-149556~149568）：CVE-2026-149556（9.3，ESX/Workstation/Fusion SVGA 堆越界，VM 内管理员+开启 3D 加速可逃逸到宿主执行代码；ESX 修复 build 与 11-24 VMSA-2026-0011 相同，已升者已覆盖）；vCenter CVE-2026-149565（8.8，SMB 文件备份仓库写权限者篡改备份数据致命令执行，修复 8.0 U3n / 9.1.2.0100，9.0.x 补丁待定、一说 12-18 rev 已加 9.0.2.0400）、CVE-2026-149566（7.2 管理员 sendmail 命令注入）、CVE-2026-149567（7.2 未授权 SSRF）；CVE-2026-149568（8.8，Workstation/Fusion/Remote Console 打开特制链接致宿主代码执行，修复 26H2 / Remote Console 13.1.2）；无变通办法、无在野利用、未入 KEV。</description>
+<content:encoded><![CDATA[<p>VMware VMSA-2026-0012（12-17 发布，13 个 CVE-2026-149556~149568）：CVE-2026-149556（9.3，ESX/Workstation/Fusion SVGA 堆越界，VM 内管理员+开启 3D 加速可逃逸到宿主执行代码；ESX 修复 build 与 11-24 VMSA-2026-0011 相同，已升者已覆盖）；vCenter CVE-2026-149565（8.8，SMB 文件备份仓库写权限者篡改备份数据致命令执行，修复 8.0 U3n / 9.1.2.0100，9.0.x 补丁待定、一说 12-18 rev 已加 9.0.2.0400）、CVE-2026-149566（7.2 管理员 sendmail 命令注入）、CVE-2026-149567（7.2 未授权 SSRF）；CVE-2026-149568（8.8，Workstation/Fusion/Remote Console 打开特制链接致宿主代码执行，修复 26H2 / Remote Console 13.1.2）；无变通办法、无在野利用、未入 KEV。</p>]]></content:encoded>
+</item>
+<item>
+<title>SonicWall SMA 1000 CVE-2026-152654</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-19:4:a416b59046</guid>
+<pubDate>Sat, 19 Dec 2026 12:28:56 +0800</pubDate>
+<category>CVE-2026-152654</category>
+<description>SonicWall SMA 1000 CVE-2026-152654（9.8，12-17 公告 SNWLID-2026-0024，认证绕过附注）：6210/7210/8200v 固件 12.4.x ≤12.4.3-03670 管理控制台 REST API 未授权绕过，可读写配置；SonicWall 称已知疑似利用尝试、客户系统利用未确认；修复 12.4.3-04052，12.5.x 与 SMA 100 不受影响；未入 KEV、无公开 PoC。</description>
+<content:encoded><![CDATA[<p>SonicWall SMA 1000 CVE-2026-152654（9.8，12-17 公告 SNWLID-2026-0024，认证绕过附注）：6210/7210/8200v 固件 12.4.x ≤12.4.3-03670 管理控制台 REST API 未授权绕过，可读写配置；SonicWall 称已知疑似利用尝试、客户系统利用未确认；修复 12.4.3-04052，12.5.x 与 SMA 100 不受影响；未入 KEV、无公开 PoC。</p>]]></content:encoded>
+</item>
+<item>
+<title>简报组</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-19:5:4267f3b630</guid>
+<pubDate>Sat, 19 Dec 2026 12:28:55 +0800</pubDate>
+<category>CVE-2026-128891</category>
+<category>CVE-2026-155242</category>
+<category>CVE-2026-111799</category>
+<description>简报组（12-17/18 新披露，无在野利用报告）：IBM Netezza Appliance CVE-2026-128891（9.8，未授权格式字符串 RCE，CallHome ≤1.0.2.7/NPS 与 Cyclops ≤11.3.1.5/Platform ≤1.0.2.0 SP04，修复 1.0.2.9 / 11.3.1.5-IF2 / 9.6.26.10.SP05）；Google Chrome CVE-2026-155242（Critical，FileAPI UAF，特制 HTML 可沙箱外执行代码，修复 159.0.8154.112/.113，12-17 起推送）；Apache Druid CVE-2026-111799（Apache 评 important，37.0.0–38.0.0 只读数据源用户经 MSQ query context JVM 选项以 Druid 进程用户执行代码，修复 39.0.0，临时开 query context 授权白名单）。</description>
+<content:encoded><![CDATA[<p>简报组（12-17/18 新披露，无在野利用报告）：IBM Netezza Appliance CVE-2026-128891（9.8，未授权格式字符串 RCE，CallHome ≤1.0.2.7/NPS 与 Cyclops ≤11.3.1.5/Platform ≤1.0.2.0 SP04，修复 1.0.2.9 / 11.3.1.5-IF2 / 9.6.26.10.SP05）；Google Chrome CVE-2026-155242（Critical，FileAPI UAF，特制 HTML 可沙箱外执行代码，修复 159.0.8154.112/.113，12-17 起推送）；Apache Druid CVE-2026-111799（Apache 评 important，37.0.0–38.0.0 只读数据源用户经 MSQ query context JVM 选项以 Druid 进程用户执行代码，修复 39.0.0，临时开 query context 授权白名单）。</p>]]></content:encoded>
+</item>
+<item>
+<title>进展/更正</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-19:6:17c30e9d2f</guid>
+<pubDate>Sat, 19 Dec 2026 12:28:54 +0800</pubDate>
+<category>CVE-2026-127507</category>
+<category>CVE-2026-145717</category>
+<category>CVE-2026-143945</category>
+<category>CVE-2026-80325</category>
+<description>进展/更正：Oracle24Shell CVE-2026-127507——Datadog 独立确认默认 Oracle Database Free 23.26.3.0.0 未登录命令执行，Lupovis 记录公开 exploit 发布约 10 小时后已有探针（含 NemesIIS 活动基础设施，仅到漏洞检查、未确认成功入侵），Censys 12-16 计约 38,800 台互联网可达 Oracle Net 监听；仍无确认在野利用、未入 KEV。F5 CVE-2026-145717——12-13 报时称无公开 PoC，现 PoC 索引（12-18 更新）列 Sable-Research（12-10）与 dinosn 两个仓库，未独立验证真伪。Node.js CVE-2026-143945——12-17 晚出现同名 GitHub 仓库被指假 PoC，官方称真利用未公开，不要运行来路不明仓库。PingIDM CVE-2026-80325/80326——CISA 已将其移出 KEV（证据不足以继续列入），12-06 已报的在野利用结论需降级看待。</description>
+<content:encoded><![CDATA[<p>进展/更正：Oracle24Shell CVE-2026-127507——Datadog 独立确认默认 Oracle Database Free 23.26.3.0.0 未登录命令执行，Lupovis 记录公开 exploit 发布约 10 小时后已有探针（含 NemesIIS 活动基础设施，仅到漏洞检查、未确认成功入侵），Censys 12-16 计约 38,800 台互联网可达 Oracle Net 监听；仍无确认在野利用、未入 KEV。F5 CVE-2026-145717——12-13 报时称无公开 PoC，现 PoC 索引（12-18 更新）列 Sable-Research（12-10）与 dinosn 两个仓库，未独立验证真伪。Node.js CVE-2026-143945——12-17 晚出现同名 GitHub 仓库被指假 PoC，官方称真利用未公开，不要运行来路不明仓库。PingIDM CVE-2026-80325/80326——CISA 已将其移出 KEV（证据不足以继续列入），12-06 已报的在野利用结论需降级看待。</p>]]></content:encoded>
+</item>
+<item>
+<title>Barracuda Email Security Gateway CVE-2026-151754</title>
+<link>https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-18:1:87e7bf2e1d</guid>
+<pubDate>Fri, 18 Dec 2026 12:28:59 +0800</pubDate>
+<category>CVE-2026-151754</category>
+<category>CVE-2026-116606</category>
+<category>CVE-2026-111560</category>
+<description>Barracuda Email Security Gateway CVE-2026-151754（CVSS 4.0 9.2，补报：12-16 公告、昨日轮次漏报）：Web 界面邮件日志组件未鉴权 OS 命令注入，Mandiant MNDT-2026-0059 披露；Barracuda 确认有限数量设备已在野利用，攻击者获 root、植持久文件、删日志；影响 9.4.0.033 前全部固件，9.2.x/9.3.x/9.4.x 打补丁 BNSF-40690（自动补丁已推送），9.1.x 及更早无补丁须升 9.4.0.033；11 月两个 ESG 漏洞（CVE-2026-116606、CVE-2026-111560）的补丁不覆盖此洞；CISA 2026-12-17 入 KEV、期限 12-20、需 forensic triage；无公开 PoC。来源：https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html</description>
+<content:encoded><![CDATA[<p>Barracuda Email Security Gateway CVE-2026-151754（CVSS 4.0 9.2，补报：12-16 公告、昨日轮次漏报）：Web 界面邮件日志组件未鉴权 OS 命令注入，Mandiant MNDT-2026-0059 披露；Barracuda 确认有限数量设备已在野利用，攻击者获 root、植持久文件、删日志；影响 9.4.0.033 前全部固件，9.2.x/9.3.x/9.4.x 打补丁 BNSF-40690（自动补丁已推送），9.1.x 及更早无补丁须升 9.4.0.033；11 月两个 ESG 漏洞（CVE-2026-116606、CVE-2026-111560）的补丁不覆盖此洞；CISA 2026-12-17 入 KEV、期限 12-20、需 forensic triage；无公开 PoC。来源：<a href="https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html">https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Node.js CVE-2026-143945</title>
+<link>https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-18:2:bab916d501</guid>
+<pubDate>Fri, 18 Dec 2026 12:28:58 +0800</pubDate>
+<category>CVE-2026-143945</category>
+<description>Node.js CVE-2026-143945（CVSS 9.8，2026-12-17 披露）：Node.js 26 内置 V8 14.6 的 JSON.parse() 处理深层嵌套畸形 JSON 时 use-after-free，未授权远程攻击者可崩进程；官方复现了私有上报的 RCE 利用（需回显解析结果的端点、与利用匹配的官方 26.15.0 二进制、无反向代理直连，官方强调条件非保证）；影响全部 26.x &lt;26.15.1 与 27 alpha ≤27.0.0-alpha.0.3.0，修复 26.15.1 / 27.0.0-alpha.0.4.0，22/24 不受影响；升级为唯一修复、无变通办法；公开仓库仅复现崩溃、RCE 利用未公开，无在野利用、未入 KEV。官方公告：https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability</description>
+<content:encoded><![CDATA[<p>Node.js CVE-2026-143945（CVSS 9.8，2026-12-17 披露）：Node.js 26 内置 V8 14.6 的 JSON.parse() 处理深层嵌套畸形 JSON 时 use-after-free，未授权远程攻击者可崩进程；官方复现了私有上报的 RCE 利用（需回显解析结果的端点、与利用匹配的官方 26.15.0 二进制、无反向代理直连，官方强调条件非保证）；影响全部 26.x &lt;26.15.1 与 27 alpha ≤27.0.0-alpha.0.3.0，修复 26.15.1 / 27.0.0-alpha.0.4.0，22/24 不受影响；升级为唯一修复、无变通办法；公开仓库仅复现崩溃、RCE 利用未公开，无在野利用、未入 KEV。官方公告：<a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability">https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability</a></p>]]></content:encoded>
+</item>
+<item>
+<title>PHP 12-17 安全更新两项 mod_php 未授权 RCE</title>
+<link>https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-18:3:67f0794541</guid>
+<pubDate>Fri, 18 Dec 2026 12:28:57 +0800</pubDate>
+<category>CVE-2026-151113</category>
+<category>CVE-2026-150630</category>
+<category>CVE-2026-128988</category>
+<category>CVE-2026-150691</category>
+<category>CVE-2026-151070</category>
+<description>PHP 12-17 安全更新两项 mod_php 未授权 RCE（均 CVSS 4.0 9.2，命令执行已演示）：CVE-2026-151113（Apache 内部重定向到另一 PHP handler 时 UAF，PHP 版 ErrorDocument 400/500 为典型路径，完整利用仍需绕 ASLR，源自 PHP 4.4.1/5.0.5）；CVE-2026-150630（virtual()/SSI 包含的脚本被中止后内存损坏，源自 PHP 4.3.4）；仅 mod_php 特定配置，PHP-FPM/PHP-CGI 不受这两项影响；修复 8.2.37/8.3.38/8.4.29/8.5.14/8.6.1，8.1 及更早 EOL 无修复；临时可用 Apache 默认/静态错误页、避免 virtual()/SSI 包含或迁 PHP-FPM；无在野利用、未入 KEV。同批另三项 Critical：CVE-2026-128988（9.2，GBK/gb18030/Big5/Shift_JIS 等多字节 locale 下 escapeshellcmd()/mail() 命令注入）、CVE-2026-150691（9.2，OPcache JIT 开启时共享内存损坏）、CVE-2026-151070（9.3，mysqlnd 在 gb18030 连接下转义绕过致 SQL 注入，非 RCE；有报道称补丁发布约两小时后已有公开 PoC，未独立核实仓库）。来源：https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/</description>
+<content:encoded><![CDATA[<p>PHP 12-17 安全更新两项 mod_php 未授权 RCE（均 CVSS 4.0 9.2，命令执行已演示）：CVE-2026-151113（Apache 内部重定向到另一 PHP handler 时 UAF，PHP 版 ErrorDocument 400/500 为典型路径，完整利用仍需绕 ASLR，源自 PHP 4.4.1/5.0.5）；CVE-2026-150630（virtual()/SSI 包含的脚本被中止后内存损坏，源自 PHP 4.3.4）；仅 mod_php 特定配置，PHP-FPM/PHP-CGI 不受这两项影响；修复 8.2.37/8.3.38/8.4.29/8.5.14/8.6.1，8.1 及更早 EOL 无修复；临时可用 Apache 默认/静态错误页、避免 virtual()/SSI 包含或迁 PHP-FPM；无在野利用、未入 KEV。同批另三项 Critical：CVE-2026-128988（9.2，GBK/gb18030/Big5/Shift_JIS 等多字节 locale 下 escapeshellcmd()/mail() 命令注入）、CVE-2026-150691（9.2，OPcache JIT 开启时共享内存损坏）、CVE-2026-151070（9.3，mysqlnd 在 gb18030 连接下转义绕过致 SQL 注入，非 RCE；有报道称补丁发布约两小时后已有公开 PoC，未独立核实仓库）。来源：<a href="https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/">https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/</a></p>]]></content:encoded>
+</item>
+<item>
+<title>简报组</title>
+<link>https://spamassassin.apache.org/security.html#4.0.3</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-18:4:4267f3b630</guid>
+<pubDate>Fri, 18 Dec 2026 12:28:56 +0800</pubDate>
+<category>CVE-2026-155000</category>
+<category>CVE-2026-92866</category>
+<category>CVE-2026-133485</category>
+<category>CVE-2026-133550</category>
+<category>CVE-2026-133506</category>
+<description>简报组：MongoDB VS Code 插件 CVE-2026-155000（CVSS 4.0 8.6 / 3.1 8.8，12-17 公布）：0.0.2–1.18.3，恶意 MongoDB 服务器可往 VS Code 通知注入可点击 command: 链接，用户点击即以本地用户权限执行代码；CVE 记录未列修复版；无公开 PoC、无在野利用。Apache SpamAssassin 4.0.3（12-17 发布，修 60 个问题）：含代码执行组 CVE-2026-92866（sa-update 规则集绕过检查，4.0.0–4.0.2）、CVE-2026-133485（单个用户 spamd 偏好致 root 代码执行，3.4.2–4.0.2）、CVE-2026-133550（sa-compile 畸形规则配置，3.4.0–4.0.2）、CVE-2026-133506（sa-update DNS 篡改替换规则文件）；均需规则/偏好等前置条件，升 4.0.3 全覆盖，无在野利用报告。https://spamassassin.apache.org/security.html#4.0.3</description>
+<content:encoded><![CDATA[<p>简报组：MongoDB VS Code 插件 CVE-2026-155000（CVSS 4.0 8.6 / 3.1 8.8，12-17 公布）：0.0.2–1.18.3，恶意 MongoDB 服务器可往 VS Code 通知注入可点击 command: 链接，用户点击即以本地用户权限执行代码；CVE 记录未列修复版；无公开 PoC、无在野利用。Apache SpamAssassin 4.0.3（12-17 发布，修 60 个问题）：含代码执行组 CVE-2026-92866（sa-update 规则集绕过检查，4.0.0–4.0.2）、CVE-2026-133485（单个用户 spamd 偏好致 root 代码执行，3.4.2–4.0.2）、CVE-2026-133550（sa-compile 畸形规则配置，3.4.0–4.0.2）、CVE-2026-133506（sa-update DNS 篡改替换规则文件）；均需规则/偏好等前置条件，升 4.0.3 全覆盖，无在野利用报告。<a href="https://spamassassin.apache.org/security.html#4.0.3">https://spamassassin.apache.org/security.html#4.0.3</a></p>]]></content:encoded>
+</item>
+<item>
+<title>KEV 附注</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-18:5:77bed80b70</guid>
+<pubDate>Fri, 18 Dec 2026 12:28:55 +0800</pubDate>
+<category>CVE-2026-154269</category>
+<category>CVE-2026-133146</category>
+<description>KEV 附注（12-17 CISA 新增 3 项，另两项非 RCE 本体）：Drupal core JSON:API CVE-2026-154269（未授权信息泄露、已在野利用、12-17 出现公开复现可逐字读管理员密码哈希，修复 12.0.1/11.5.1/11.4.15/10.6.24 或卸载 JSON:API）；PingAM CVE-2026-133146（CVSS 4.0 9.5，顶层 realm 开自助注册时注册保留身份名获临时提权，已在野利用，修复版以 SECADV202609 为准、7.x 无公开修复版，先关顶层 realm 自助注册）；期限均为 12-20。</description>
+<content:encoded><![CDATA[<p>KEV 附注（12-17 CISA 新增 3 项，另两项非 RCE 本体）：Drupal core JSON:API CVE-2026-154269（未授权信息泄露、已在野利用、12-17 出现公开复现可逐字读管理员密码哈希，修复 12.0.1/11.5.1/11.4.15/10.6.24 或卸载 JSON:API）；PingAM CVE-2026-133146（CVSS 4.0 9.5，顶层 realm 开自助注册时注册保留身份名获临时提权，已在野利用，修复版以 SECADV202609 为准、7.x 无公开修复版，先关顶层 realm 自助注册）；期限均为 12-20。</p>]]></content:encoded>
+</item>
+<item>
+<title>Cisco Secure Firewall ASA/FTD CVE-2026-131524</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-17:1:4d910c8b18</guid>
+<pubDate>Thu, 17 Dec 2026 12:28:59 +0800</pubDate>
+<category>CVE-2026-131524</category>
+<description>Cisco Secure Firewall ASA/FTD CVE-2026-131524（CVSS 10.0，新披露+在野利用）：Cisco 2026-12-16 公告 cisco-sa-asaftd-vpn-rce-r4rHZ4QV，VPN web server 堆溢出，未授权以 root 执行代码；仅开启 SSL VPN 或 IKEv2 远程接入（client services）的设备受影响，FMC 不受影响；PSIRT 11 月已知在野利用，12-16 入 KEV、期限 12-19、需 forensic triage；修复早在 9 月 hardening 版已出（ASA 9.16.4.103/9.18.4.94/9.20.4.49/9.22.3.26/9.23.1.47/9.24.1.26，FTD 7.0.10/7.2.12/7.4.8/7.6.6/7.7.13/10.0.2），推荐升 12 月版连同 4 个 SSL VPN 登录漏洞一并修（ASA 9.20.4.54/9.22.3.50/9.24.10.3，FTD 热修复 7.4.12-HZ-3/7.6.10-ES-1/10.1.1-E-1 等），无修复的线需迁移；无变通办法、无已确认公开 PoC（Censys 12-16 口径；个别聚合站称有 1 个仓库，未核实）。</description>
+<content:encoded><![CDATA[<p>Cisco Secure Firewall ASA/FTD CVE-2026-131524（CVSS 10.0，新披露+在野利用）：Cisco 2026-12-16 公告 cisco-sa-asaftd-vpn-rce-r4rHZ4QV，VPN web server 堆溢出，未授权以 root 执行代码；仅开启 SSL VPN 或 IKEv2 远程接入（client services）的设备受影响，FMC 不受影响；PSIRT 11 月已知在野利用，12-16 入 KEV、期限 12-19、需 forensic triage；修复早在 9 月 hardening 版已出（ASA 9.16.4.103/9.18.4.94/9.20.4.49/9.22.3.26/9.23.1.47/9.24.1.26，FTD 7.0.10/7.2.12/7.4.8/7.6.6/7.7.13/10.0.2），推荐升 12 月版连同 4 个 SSL VPN 登录漏洞一并修（ASA 9.20.4.54/9.22.3.50/9.24.10.3，FTD 热修复 7.4.12-HZ-3/7.6.10-ES-1/10.1.1-E-1 等），无修复的线需迁移；无变通办法、无已确认公开 PoC（Censys 12-16 口径；个别聚合站称有 1 个仓库，未核实）。</p>]]></content:encoded>
+</item>
+<item>
+<title>Oracle24Shell CVE-2026-127507</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-17:2:24f93a3cb1</guid>
+<pubDate>Thu, 17 Dec 2026 12:28:58 +0800</pubDate>
+<category>CVE-2026-127507</category>
+<description>Oracle24Shell CVE-2026-127507（CVSS 9.8，新披露+新 PoC）：Oracle Database XML DB 预认证 RCE，畸形 Authorization 头越界写，经 TCP/1521 监听器可达，以 oracle 账号执行 OS 命令；影响 19.3–19.32、21.3–21.24、23.4.0–23.26.3，修复 19.33+/23.26.4+/21.x 12 月 CSPU（12-15 发布）；Xint/Theori Taisic Yun 发现、12-16 公开技术细节（未发利用代码），同日第三方 PoC 仓库（ProbiusOfficial、dinosn）声称在 Oracle Database Free 23.26.3 Linux x86-64 验证成功、未独立验证；无在野利用、未入 KEV；代码可追溯至 2002 年 9.2.0.1，不受支持版本无修复。社交交叉验证：Threads 12-16 多帖转发。</description>
+<content:encoded><![CDATA[<p>Oracle24Shell CVE-2026-127507（CVSS 9.8，新披露+新 PoC）：Oracle Database XML DB 预认证 RCE，畸形 Authorization 头越界写，经 TCP/1521 监听器可达，以 oracle 账号执行 OS 命令；影响 19.3–19.32、21.3–21.24、23.4.0–23.26.3，修复 19.33+/23.26.4+/21.x 12 月 CSPU（12-15 发布）；Xint/Theori Taisic Yun 发现、12-16 公开技术细节（未发利用代码），同日第三方 PoC 仓库（ProbiusOfficial、dinosn）声称在 Oracle Database Free 23.26.3 Linux x86-64 验证成功、未独立验证；无在野利用、未入 KEV；代码可追溯至 2002 年 9.2.0.1，不受支持版本无修复。社交交叉验证：Threads 12-16 多帖转发。</p>]]></content:encoded>
+</item>
+<item>
+<title>Fortinet FortiWeb CVE-2026-142383</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-17:3:fbb0b5fa64</guid>
+<pubDate>Thu, 17 Dec 2026 12:28:57 +0800</pubDate>
+<category>CVE-2026-142383</category>
+<category>CVE-2025-64446</category>
+<description>Fortinet FortiWeb CVE-2026-142383（CVSS 9.8，新在野利用+入 KEV，认证绕过链至 superadmin）：12-09 公告 FG-IR-26-280，管理 GUI 路径混淆绕过（疑为 CVE-2025-64446 修复的绕过）；影响 8.0.2–8.0.5、7.6.5–7.6.9、7.4.10–7.4.13、7.2.12，修复 8.0.6/7.6.10/7.4.14/7.2.13，无变通办法；公开 PoC/批量扫描器约 12-10~13 出现，Lava 蜜罐 12-15 两小时内遭利用、攻击者植后门管理员、窃配置备份（含 TLS 私钥）、改 WAF 策略 pivot 内网；12-16 入 KEV、期限 12-19；Fortinet 公告仍标未已知利用。</description>
+<content:encoded><![CDATA[<p>Fortinet FortiWeb CVE-2026-142383（CVSS 9.8，新在野利用+入 KEV，认证绕过链至 superadmin）：12-09 公告 FG-IR-26-280，管理 GUI 路径混淆绕过（疑为 CVE-2025-64446 修复的绕过）；影响 8.0.2–8.0.5、7.6.5–7.6.9、7.4.10–7.4.13、7.2.12，修复 8.0.6/7.6.10/7.4.14/7.2.13，无变通办法；公开 PoC/批量扫描器约 12-10~13 出现，Lava 蜜罐 12-15 两小时内遭利用、攻击者植后门管理员、窃配置备份（含 TLS 私钥）、改 WAF 策略 pivot 内网；12-16 入 KEV、期限 12-19；Fortinet 公告仍标未已知利用。</p>]]></content:encoded>
+</item>
+<item>
+<title>简报组</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-17:4:4267f3b630</guid>
+<pubDate>Thu, 17 Dec 2026 12:28:56 +0800</pubDate>
+<category>CVE-2026-151084</category>
+<category>CVE-2026-149818</category>
+<description>简报组：GitLab/ExifTool CVE-2026-151084（GitLab 评 Critical，12-15 修复）：Image::ExifTool 13.20–&lt;13.68 复制标签时 eval 图片元数据 JSON 中的 Perl 代码，GitLab CE/EE 18.7.0–&lt;19.4.13、19.5–&lt;19.5.11、19.6–&lt;19.6.4 上传 JPEG/TIFF 可致以 git 用户执行代码，修复 GitLab 19.4.13/19.5.11/19.6.4 + ExifTool 13.68，无公开 PoC、无在野利用。gRPC Python CVE-2026-149818（CVSS 4.0 9.2，12-15/16 公布）：grpcio AsyncIO 服务器无效方法名 UAF 可能 RCE（需已注册方法等条件，同步服务器不受影响），影响 1.84.0–1.84.4、1.85.0–1.85.4、1.86.0，修复 1.84.5/1.85.5/1.86.1，无公开 PoC、无在野利用。</description>
+<content:encoded><![CDATA[<p>简报组：GitLab/ExifTool CVE-2026-151084（GitLab 评 Critical，12-15 修复）：Image::ExifTool 13.20–&lt;13.68 复制标签时 eval 图片元数据 JSON 中的 Perl 代码，GitLab CE/EE 18.7.0–&lt;19.4.13、19.5–&lt;19.5.11、19.6–&lt;19.6.4 上传 JPEG/TIFF 可致以 git 用户执行代码，修复 GitLab 19.4.13/19.5.11/19.6.4 + ExifTool 13.68，无公开 PoC、无在野利用。gRPC Python CVE-2026-149818（CVSS 4.0 9.2，12-15/16 公布）：grpcio AsyncIO 服务器无效方法名 UAF 可能 RCE（需已注册方法等条件，同步服务器不受影响），影响 1.84.0–1.84.4、1.85.0–1.85.4、1.86.0，修复 1.84.5/1.85.5/1.86.1，无公开 PoC、无在野利用。</p>]]></content:encoded>
+</item>
+<item>
+<title>IIS2Bleed CVE-2026-145705 进展</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-17:5:441f7cefcf</guid>
+<pubDate>Thu, 17 Dec 2026 12:28:55 +0800</pubDate>
+<category>CVE-2026-145705</category>
+<description>IIS2Bleed CVE-2026-145705 进展：12-16 入 KEV（期限 12-19），即已确认在野利用（12-11 报时仅称一 IR 团队报告相关代码执行）；修复仍为 12-08 Windows 更新 + 轮换 machineKey。</description>
+<content:encoded><![CDATA[<p>IIS2Bleed CVE-2026-145705 进展：12-16 入 KEV（期限 12-19），即已确认在野利用（12-11 报时仅称一 IR 团队报告相关代码执行）；修复仍为 12-08 Windows 更新 + 轮换 machineKey。</p>]]></content:encoded>
+</item>
+<item>
+<title>Veeam Service Provider Console CVE-2026-58072</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-17:6:a0b60a96ea</guid>
+<pubDate>Thu, 17 Dec 2026 12:28:54 +0800</pubDate>
+<category>CVE-2026-58072</category>
+<category>CVE-2026-58073</category>
+<description>Veeam Service Provider Console CVE-2026-58072（9.0，低权任意文件写致 RCE）/ CVE-2026-58073（9.5，未授权冒充受管代理窃凭证）12-16 入 KEV（期限 12-19）：影响 9.2.1.33875 及更早 9.x，修复 9.3.0.35057（8-04 已发）；此前 12-06 判定说法冲突未报，现 CISA 确认在野利用。</description>
+<content:encoded><![CDATA[<p>Veeam Service Provider Console CVE-2026-58072（9.0，低权任意文件写致 RCE）/ CVE-2026-58073（9.5，未授权冒充受管代理窃凭证）12-16 入 KEV（期限 12-19）：影响 9.2.1.33875 及更早 9.x，修复 9.3.0.35057（8-04 已发）；此前 12-06 判定说法冲突未报，现 CISA 确认在野利用。</p>]]></content:encoded>
+</item>
+<item>
+<title>ONLYOFFICE Workspace CVE-2026-142119</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-16:1:4930ef9e6d</guid>
+<pubDate>Wed, 16 Dec 2026 12:28:59 +0800</pubDate>
+<category>CVE-2026-142119</category>
+<category>CVE-2026-142118</category>
+<category>CVE-2026-142121</category>
+<description>ONLYOFFICE Workspace CVE-2026-142119（CVSS 9.8，12-15 入 KEV）：Linux/Mono（官方 Docker 默认）≤12.8.0 登录页 ViewState 未验完整性，未授权反序列化以服务账号执行命令；Barricade 10 月在真实入侵中发现（webshell+反向 SSH，修复前已在野利用），Airbus 独立发现；修复 12.9.0（11-16，Docker 12.9.0.1980+，现行 12.9.1.1989）；公开 exploit 仓库 12-07 建、nuclei 模板 12-14 合并；KEV 联邦期限 12-18、需 forensic triage；Windows .NET Framework 4.5.2+ 与 DocSpace 3.7.2 不受影响。同批 CVE-2026-142118（9.8 共享默认密钥伪造管理员 token）、CVE-2026-142121（8.8 容器内提 root）。</description>
+<content:encoded><![CDATA[<p>ONLYOFFICE Workspace CVE-2026-142119（CVSS 9.8，12-15 入 KEV）：Linux/Mono（官方 Docker 默认）≤12.8.0 登录页 ViewState 未验完整性，未授权反序列化以服务账号执行命令；Barricade 10 月在真实入侵中发现（webshell+反向 SSH，修复前已在野利用），Airbus 独立发现；修复 12.9.0（11-16，Docker 12.9.0.1980+，现行 12.9.1.1989）；公开 exploit 仓库 12-07 建、nuclei 模板 12-14 合并；KEV 联邦期限 12-18、需 forensic triage；Windows .NET Framework 4.5.2+ 与 DocSpace 3.7.2 不受影响。同批 CVE-2026-142118（9.8 共享默认密钥伪造管理员 token）、CVE-2026-142121（8.8 容器内提 root）。</p>]]></content:encoded>
+</item>
+<item>
+<title>VMware vCenter CVE-2026-123903</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-16:2:d8743b29d0</guid>
+<pubDate>Wed, 16 Dec 2026 12:28:58 +0800</pubDate>
+<category>CVE-2026-123903</category>
+<category>CVE-2026-123890</category>
+<description>VMware vCenter CVE-2026-123903（CVSS 9.8，12-15 入 KEV，认证绕过附注）：vmdir 未授权绕过，与 11-20 入 KEV 的 CVE-2026-123890 为两个不同缺陷；Broadcom VMSA-2026-0011（11-24）修复 9.1.2 / 9.0.2.0300 / 8.0 U3m / VCF 5.2.5，7.0 无公开补丁（扩展支持）；无变通办法；KEV 期限 12-18、需 forensic triage；注意 9.x 只打到 11 月第一波（9.1.1.0200/9.0.2.0200）仍暴露。</description>
+<content:encoded><![CDATA[<p>VMware vCenter CVE-2026-123903（CVSS 9.8，12-15 入 KEV，认证绕过附注）：vmdir 未授权绕过，与 11-20 入 KEV 的 CVE-2026-123890 为两个不同缺陷；Broadcom VMSA-2026-0011（11-24）修复 9.1.2 / 9.0.2.0300 / 8.0 U3m / VCF 5.2.5，7.0 无公开补丁（扩展支持）；无变通办法；KEV 期限 12-18、需 forensic triage；注意 9.x 只打到 11 月第一波（9.1.1.0200/9.0.2.0200）仍暴露。</p>]]></content:encoded>
+</item>
+<item>
+<title>DrayTek Vigor CVE-2026-151937</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-16:3:d243244215</guid>
+<pubDate>Wed, 16 Dec 2026 12:28:57 +0800</pubDate>
+<category>CVE-2026-151937</category>
+<description>DrayTek Vigor CVE-2026-151937（CVSS 3.1 10.0 / 4.0 10.0，CVE 12-15 公布）：Vigor2962/2962P/3910/3912/3912S 固件 ≤4.4.6.3，DrayOS DNS CNAME 解码栈溢出，未授权经 WAN 伪造 DNS 响应 RCE 并可建持久管理员账号；公开 PoC 仓库 yikesoftware/draytek_drayos_dns_cname_stack_overflow（11-30 发布，含 QEMU 复现，真机需按平台调整）；修复 4.4.6.4（11-24 已发，发布说明未提此漏洞）；无在野利用、未入 KEV。</description>
+<content:encoded><![CDATA[<p>DrayTek Vigor CVE-2026-151937（CVSS 3.1 10.0 / 4.0 10.0，CVE 12-15 公布）：Vigor2962/2962P/3910/3912/3912S 固件 ≤4.4.6.3，DrayOS DNS CNAME 解码栈溢出，未授权经 WAN 伪造 DNS 响应 RCE 并可建持久管理员账号；公开 PoC 仓库 yikesoftware/draytek_drayos_dns_cname_stack_overflow（11-30 发布，含 QEMU 复现，真机需按平台调整）；修复 4.4.6.4（11-24 已发，发布说明未提此漏洞）；无在野利用、未入 KEV。</p>]]></content:encoded>
+</item>
+<item>
+<title>NemesIIS CVE-2026-142748 进展补报</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-16:4:5653b0fec0</guid>
+<pubDate>Wed, 16 Dec 2026 12:28:56 +0800</pubDate>
+<category>CVE-2026-142748</category>
+<description>NemesIIS CVE-2026-142748 进展补报（ESET 12-14 在 X 公布，昨日轮次漏报）：自传播蠕虫 NemesIIS Autohunt 已在野，随机选国家下载 IP 段、512 线程扫 /16 的 80/443、指纹 IIS/ASP.NET 后利用并投放 downloader，成功后回连上报；作者疑中文使用者；Previdian 累计约 289,100 次利用尝试（3,647 IP/76 国）。处置不变（12-08 .NET 更新+重启+轮换 machine key+排查 webshell）。</description>
+<content:encoded><![CDATA[<p>NemesIIS CVE-2026-142748 进展补报（ESET 12-14 在 X 公布，昨日轮次漏报）：自传播蠕虫 NemesIIS Autohunt 已在野，随机选国家下载 IP 段、512 线程扫 /16 的 80/443、指纹 IIS/ASP.NET 后利用并投放 downloader，成功后回连上报；作者疑中文使用者；Previdian 累计约 289,100 次利用尝试（3,647 IP/76 国）。处置不变（12-08 .NET 更新+重启+轮换 machine key+排查 webshell）。</p>]]></content:encoded>
+</item>
+<item>
+<title>nginx2root CVE-2026-123007 进展</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-16:5:03120d5556</guid>
+<pubDate>Wed, 16 Dec 2026 12:28:55 +0800</pubDate>
+<category>CVE-2026-123007</category>
+<description>nginx2root CVE-2026-123007 进展（OpenAI 12-15 研究帖）：GPT-6 Cyber「dynamic weird machine programming」在高负载 Rocky Linux 测试机上每次运行都达成 RCE，固定 exploit 每次都中止；利用代码未公开、仍未入 KEV（截至 12-15）；影响 1.9.5–1.31.8，修复 1.31.9/1.30.7。意义：以「难可靠利用」为由推迟打补丁的依据被削弱。</description>
+<content:encoded><![CDATA[<p>nginx2root CVE-2026-123007 进展（OpenAI 12-15 研究帖）：GPT-6 Cyber「dynamic weird machine programming」在高负载 Rocky Linux 测试机上每次运行都达成 RCE，固定 exploit 每次都中止；利用代码未公开、仍未入 KEV（截至 12-15）；影响 1.9.5–1.31.8，修复 1.31.9/1.30.7。意义：以「难可靠利用」为由推迟打补丁的依据被削弱。</p>]]></content:encoded>
+</item>
+<item>
+<title>简报组</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-16:6:4267f3b630</guid>
+<pubDate>Wed, 16 Dec 2026 12:28:54 +0800</pubDate>
+<category>CVE-2026-149917</category>
+<category>CVE-2026-151699</category>
+<category>CVE-2026-151668</category>
+<category>CVE-2026-151973</category>
+<description>简报组（均 12-14/15 新披露，无在野利用报告）：TYPO3 StaticFileCache CVE-2026-149917（Critical，未授权 PHP 代码注入，需启用 PHP 文件生成器，13.0.0–15.2.3/16.0.0–16.3.1，修复 15.2.4/16.3.2，旧缓存文件需清理）；N-able N-central CVE-2026-151699（CVSS 4.0 8.9，legacy API 保护未开时可在受管 Windows 设备远程执行命令，&lt;2026.4.2，修复 2026.4.2、本地部署 12-18 才可下载）；XWiki Pro Macros CVE-2026-151668（CVSS 4.0 9.3，访客经 Button 宏 color 参数代码注入，1.31.0–1.31.2，修复 1.31.3，非 XWiki Standard 自带）；Net-SNMP CVE-2026-151973（9.8/9.3，5.10 预发布版缺 libnl 头文件构建时 VACM 被静默丢弃，任意 community string 可 SET 扩展 MIB 执行命令，修复 5.10.rc2，范围窄）。</description>
+<content:encoded><![CDATA[<p>简报组（均 12-14/15 新披露，无在野利用报告）：TYPO3 StaticFileCache CVE-2026-149917（Critical，未授权 PHP 代码注入，需启用 PHP 文件生成器，13.0.0–15.2.3/16.0.0–16.3.1，修复 15.2.4/16.3.2，旧缓存文件需清理）；N-able N-central CVE-2026-151699（CVSS 4.0 8.9，legacy API 保护未开时可在受管 Windows 设备远程执行命令，&lt;2026.4.2，修复 2026.4.2、本地部署 12-18 才可下载）；XWiki Pro Macros CVE-2026-151668（CVSS 4.0 9.3，访客经 Button 宏 color 参数代码注入，1.31.0–1.31.2，修复 1.31.3，非 XWiki Standard 自带）；Net-SNMP CVE-2026-151973（9.8/9.3，5.10 预发布版缺 libnl 头文件构建时 VACM 被静默丢弃，任意 community string 可 SET 扩展 MIB 执行命令，修复 5.10.rc2，范围窄）。</p>]]></content:encoded>
+</item>
+<item>
+<title>Apple 2026-12-14 安全更新两项 9.8 未授权 RCE</title>
+<link>https://support.apple.com/en-us/150143</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-15:1:d4229efe0d</guid>
+<pubDate>Tue, 15 Dec 2026 12:28:59 +0800</pubDate>
+<category>CVE-2026-132473</category>
+<category>CVE-2026-145393</category>
+<description>Apple 2026-12-14 安全更新两项 9.8 未授权 RCE：CVE-2026-132473（macOS Golden Gate &lt;27.3，OpenSSH 路径处理，远程任意代码执行，修复 27.3；官方公告 https://support.apple.com/en-us/150143）；CVE-2026-145393（CUPS 输入校验，远程任意代码执行，影响三条 macOS 线，修复 Golden Gate 27.3 / Tahoe 26.7.4 / Sequoia 15.8.4）。同批 iOS/iPadOS 27.3 与 26.7.4、Safari/tvOS/watchOS/visionOS 27.3 等共 347 个漏洞（第三方统计口径）；Apple 未标注在野利用，无公开 PoC、未入 KEV。</description>
+<content:encoded><![CDATA[<p>Apple 2026-12-14 安全更新两项 9.8 未授权 RCE：CVE-2026-132473（macOS Golden Gate &lt;27.3，OpenSSH 路径处理，远程任意代码执行，修复 27.3；官方公告 <a href="https://support.apple.com/en-us/150143">https://support.apple.com/en-us/150143</a>）；CVE-2026-145393（CUPS 输入校验，远程任意代码执行，影响三条 macOS 线，修复 Golden Gate 27.3 / Tahoe 26.7.4 / Sequoia 15.8.4）。同批 iOS/iPadOS 27.3 与 26.7.4、Safari/tvOS/watchOS/visionOS 27.3 等共 347 个漏洞（第三方统计口径）；Apple 未标注在野利用，无公开 PoC、未入 KEV。</p>]]></content:encoded>
+</item>
+<item>
+<title>Trellix HX Console CVE-2026-13403</title>
+<link>https://support.trellix.com/s/article/000015975</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-15:2:5e0ca31639</guid>
+<pubDate>Tue, 15 Dec 2026 12:28:58 +0800</pubDate>
+<category>CVE-2026-13403</category>
+<category>CVE-2026-107105</category>
+<category>CVE-2026-107101</category>
+<description>Trellix HX Console CVE-2026-13403（CVSS 4.0 10.0，2026-12-14 公布）：≤10.0.5 未授权经 PDF 生成端点（SSRF，CWE-918）执行任意命令；同批另有 CVE-2026-107105、CVE-2026-107101（均 9.2、未授权，细节未核）；CVE 记录未列修复版本号，厂商 KB https://support.trellix.com/s/article/000015975 需登录核对修复 build；无公开 PoC、无在野利用、未入 KEV。</description>
+<content:encoded><![CDATA[<p>Trellix HX Console CVE-2026-13403（CVSS 4.0 10.0，2026-12-14 公布）：≤10.0.5 未授权经 PDF 生成端点（SSRF，CWE-918）执行任意命令；同批另有 CVE-2026-107105、CVE-2026-107101（均 9.2、未授权，细节未核）；CVE 记录未列修复版本号，厂商 KB <a href="https://support.trellix.com/s/article/000015975">https://support.trellix.com/s/article/000015975</a> 需登录核对修复 build；无公开 PoC、无在野利用、未入 KEV。</p>]]></content:encoded>
+</item>
+<item>
+<title>Citrix NetScaler SVM CVE-2026-141110 出现公开 PoC</title>
+<link>https://sploitus.com/exploit?id=KITPLOIT:TOOLS-GITHUB-DINOSN-CVE-2026-141110</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-15:3:a3b8275095</guid>
+<pubDate>Tue, 15 Dec 2026 12:28:57 +0800</pubDate>
+<category>CVE-2026-141110</category>
+<description>Citrix NetScaler SVM CVE-2026-141110 出现公开 PoC（进展更新：12-14 报时称无公开 PoC）：dinosn/cve-2026-141110 建于 2026-12-13，单请求未授权以 root 在 SVM 执行命令（内部服务 TCP 9771 + Host 头伪造，lab 在 14.1-72.57 验证、14.1-73.66 已只绑 127.0.0.1）；PoC 归属 CVE-2026-141110 为作者评估、Citrix 未确认；前提是能触达 SVM 管理 IP（相邻网络）；修复 SVM 14.1-73.64 / 13.1-64.43（SVM 需单独升级，补 VPX 实例不关它）；临时挡 TCP 9771 为作者建议、未实测；无在野利用、未入 KEV。PoC 索引：https://sploitus.com/exploit?id=KITPLOIT:TOOLS-GITHUB-DINOSN-CVE-2026-141110 ；Censys 12-14 报告约 31,000 台互联网可达 NetScaler ADC/Gateway（针对 141111-141113 三项潜在 RCE，仍无 PoC、无在野利用）。</description>
+<content:encoded><![CDATA[<p>Citrix NetScaler SVM CVE-2026-141110 出现公开 PoC（进展更新：12-14 报时称无公开 PoC）：dinosn/cve-2026-141110 建于 2026-12-13，单请求未授权以 root 在 SVM 执行命令（内部服务 TCP 9771 + Host 头伪造，lab 在 14.1-72.57 验证、14.1-73.66 已只绑 127.0.0.1）；PoC 归属 CVE-2026-141110 为作者评估、Citrix 未确认；前提是能触达 SVM 管理 IP（相邻网络）；修复 SVM 14.1-73.64 / 13.1-64.43（SVM 需单独升级，补 VPX 实例不关它）；临时挡 TCP 9771 为作者建议、未实测；无在野利用、未入 KEV。PoC 索引：<a href="https://sploitus.com/exploit?id=KITPLOIT:TOOLS-GITHUB-DINOSN-CVE-2026-141110">https://sploitus.com/exploit?id=KITPLOIT:TOOLS-GITHUB-DINOSN-CVE-2026-141110</a> ；Censys 12-14 报告约 31,000 台互联网可达 NetScaler ADC/Gateway（针对 141111-141113 三项潜在 RCE，仍无 PoC、无在野利用）。</p>]]></content:encoded>
+</item>
+<item>
+<title>NemesIIS CVE-2026-142748 / IIS2Bleed CVE-2026-145705 进展</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-15:4:22d35e4e84</guid>
+<pubDate>Tue, 15 Dec 2026 12:28:56 +0800</pubDate>
+<category>CVE-2026-142748</category>
+<category>CVE-2026-145705</category>
+<description>NemesIIS CVE-2026-142748 / IIS2Bleed CVE-2026-145705 进展：Etherscan 2026-12-14 06:17 UTC 披露部分服务器遭两漏洞利用（已打补丁、轮换密钥凭证，影响范围调查中，未称资金损失）；Reuters 12-14 报道约 80 个美国政府机构服务器被植 webshell（含 NASA、能源部、专利商标局，源自攻击者外露日志，Infrawatch 统计 81 台、31 台 SYSTEM）；Previdian 累计 263,430 次 NemesIIS 利用尝试（3,504 IP/75 国），IIS2Bleed 仅 74 次（8 IP）。处置不变。</description>
+<content:encoded><![CDATA[<p>NemesIIS CVE-2026-142748 / IIS2Bleed CVE-2026-145705 进展：Etherscan 2026-12-14 06:17 UTC 披露部分服务器遭两漏洞利用（已打补丁、轮换密钥凭证，影响范围调查中，未称资金损失）；Reuters 12-14 报道约 80 个美国政府机构服务器被植 webshell（含 NASA、能源部、专利商标局，源自攻击者外露日志，Infrawatch 统计 81 台、31 台 SYSTEM）；Previdian 累计 263,430 次 NemesIIS 利用尝试（3,504 IP/75 国），IIS2Bleed 仅 74 次（8 IP）。处置不变。</p>]]></content:encoded>
+</item>
+<item>
+<title>FusionPBX CVE-2026-151154</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-15:5:fbe1a3e2ac</guid>
+<pubDate>Tue, 15 Dec 2026 12:28:55 +0800</pubDate>
+<category>CVE-2026-151154</category>
+<description>FusionPBX CVE-2026-151154（简报，9.8）：≤5.6.5 入站传真挂机钩子命令注入，未授权来电者以 crafted caller ID 触发；只有修复 commit、无版本化修复发布；无在野利用报告。</description>
+<content:encoded><![CDATA[<p>FusionPBX CVE-2026-151154（简报，9.8）：≤5.6.5 入站传真挂机钩子命令注入，未授权来电者以 crafted caller ID 触发；只有修复 commit、无版本化修复发布；无在野利用报告。</p>]]></content:encoded>
+</item>
+<item>
+<title>Ivanti Virtual Traffic Manager CVE-2026-141275 出现公开 PoC</title>
+<link>https://sploitus.com/exploit?id=7D17BF49-27C3-501A-83AC-87FE64D1F289</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-14:1:9bf5a4e3a0</guid>
+<pubDate>Mon, 14 Dec 2026 12:28:59 +0800</pubDate>
+<category>CVE-2026-141275</category>
+<category>CVE-2026-142393</category>
+<description>Ivanti Virtual Traffic Manager CVE-2026-141275 出现公开 PoC（新 PoC，2026-12-13 08:01 UTC）：9.8，&lt;22.9R7 未授权绕过管理员登录（SAML 伪造）；仓库 ex-cal1bur/CVE-2026-141275，含检测与利用模式，并链管理员 action program 在 lab 中以 root 运行（该链非 CVE 本体）；同批 CVE-2026-142393（7.2，管理员命令注入）使之成为无密码接管链；修复 22.9R7；无确认在野利用、未入 KEV。PoC 索引：https://sploitus.com/exploit?id=7D17BF49-27C3-501A-83AC-87FE64D1F289</description>
+<content:encoded><![CDATA[<p>Ivanti Virtual Traffic Manager CVE-2026-141275 出现公开 PoC（新 PoC，2026-12-13 08:01 UTC）：9.8，&lt;22.9R7 未授权绕过管理员登录（SAML 伪造）；仓库 ex-cal1bur/CVE-2026-141275，含检测与利用模式，并链管理员 action program 在 lab 中以 root 运行（该链非 CVE 本体）；同批 CVE-2026-142393（7.2，管理员命令注入）使之成为无密码接管链；修复 22.9R7；无确认在野利用、未入 KEV。PoC 索引：<a href="https://sploitus.com/exploit?id=7D17BF49-27C3-501A-83AC-87FE64D1F289">https://sploitus.com/exploit?id=7D17BF49-27C3-501A-83AC-87FE64D1F289</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Citrix NetScaler 12 月公告</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-14:2:3a95794b13</guid>
+<pubDate>Mon, 14 Dec 2026 12:28:58 +0800</pubDate>
+<category>CVE-2026-141111</category>
+<category>CVE-2026-141112</category>
+<category>CVE-2026-141113</category>
+<category>CVE-2026-141110</category>
+<category>CVE-2026-141122</category>
+<category>CVE-2026-141123</category>
+<description>Citrix NetScaler 12 月公告（补报：2026-12-10 发布 CTX697390/CTX697402，前几轮漏报）：6 个 Critical（CVSS 4.0 9.3–9.4）；潜在 RCE 三项 CVE-2026-141111（Gateway/AAA vserver 内存溢出）、CVE-2026-141112（LB/CS/ADNS/LSN）、CVE-2026-141113（数据面 OOB 写），另 CVE-2026-141110（9.4，SVM 管理 IP 未授权绕登录）、CVE-2026-141122（9.4，Console 内存溢出潜在 RCE）、CVE-2026-141123（9.4，低权提 root）；修复 ADC/Gateway/SVM 14.1-73.64、13.1-64.43（FIPS 14.1-73.64 FIPS、13.1-37.296），Console 14.1-74.36；12.1/13.0 已 EOL 无修复；无公开 PoC、无在野利用、未入 KEV；无变通办法。</description>
+<content:encoded><![CDATA[<p>Citrix NetScaler 12 月公告（补报：2026-12-10 发布 CTX697390/CTX697402，前几轮漏报）：6 个 Critical（CVSS 4.0 9.3–9.4）；潜在 RCE 三项 CVE-2026-141111（Gateway/AAA vserver 内存溢出）、CVE-2026-141112（LB/CS/ADNS/LSN）、CVE-2026-141113（数据面 OOB 写），另 CVE-2026-141110（9.4，SVM 管理 IP 未授权绕登录）、CVE-2026-141122（9.4，Console 内存溢出潜在 RCE）、CVE-2026-141123（9.4，低权提 root）；修复 ADC/Gateway/SVM 14.1-73.64、13.1-64.43（FIPS 14.1-73.64 FIPS、13.1-37.296），Console 14.1-74.36；12.1/13.0 已 EOL 无修复；无公开 PoC、无在野利用、未入 KEV；无变通办法。</p>]]></content:encoded>
+</item>
+<item>
+<title>Microsoft QUIC / MsQuic CVE-2026-135352</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-14:3:8e458ac738</guid>
+<pubDate>Mon, 14 Dec 2026 12:28:57 +0800</pubDate>
+<category>CVE-2026-135352</category>
+<description>Microsoft QUIC / MsQuic CVE-2026-135352（CVSS 9.8，补报：12-08 补丁日披露，前几轮漏报）：use-after-free，未授权网络 RCE；影响 Windows 上 .NET 10.0 &lt;10.0.16、.NET 11.0 &lt;11.0.1、MsQuic NuGet &lt;2.5.14 / 2.6.x &lt;2.6.5，及 Windows 11/Server 2022/2025、VS 2022/2026 相关构建；修复 .NET 10.0.16/11.0.1、MsQuic 2.5.14/2.6.5 及 12-08 累积更新，自包含应用须重建重部署；无公开 PoC、无在野利用、未入 KEV。</description>
+<content:encoded><![CDATA[<p>Microsoft QUIC / MsQuic CVE-2026-135352（CVSS 9.8，补报：12-08 补丁日披露，前几轮漏报）：use-after-free，未授权网络 RCE；影响 Windows 上 .NET 10.0 &lt;10.0.16、.NET 11.0 &lt;11.0.1、MsQuic NuGet &lt;2.5.14 / 2.6.x &lt;2.6.5，及 Windows 11/Server 2022/2025、VS 2022/2026 相关构建；修复 .NET 10.0.16/11.0.1、MsQuic 2.5.14/2.6.5 及 12-08 累积更新，自包含应用须重建重部署；无公开 PoC、无在野利用、未入 KEV。</p>]]></content:encoded>
+</item>
+<item>
+<title>OpenCode 2.x Web UI RCE</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-14:4:94fb25e4ae</guid>
+<pubDate>Mon, 14 Dec 2026 12:28:56 +0800</pubDate>
+<description>OpenCode 2.x Web UI RCE（GHSA-6rrh-crf8-pfvx，High，无 CVE，补报：2026-12-12 公告）：@opencode/cli 2.0.0–&lt;2.2.6，恶意网站借下载的 HTML 经文件读取端点在 Web UI 源下执行、链 /api/shell；前提是用户近 30 天内跑过 `opencode pair`；修复 2.2.6；无在野利用报告。</description>
+<content:encoded><![CDATA[<p>OpenCode 2.x Web UI RCE（GHSA-6rrh-crf8-pfvx，High，无 CVE，补报：2026-12-12 公告）：@opencode/cli 2.0.0–&lt;2.2.6，恶意网站借下载的 HTML 经文件读取端点在 Web UI 源下执行、链 /api/shell；前提是用户近 30 天内跑过 `opencode pair`；修复 2.2.6；无在野利用报告。</p>]]></content:encoded>
+</item>
+<item>
+<title>Samba CVE-2026-120972</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-14:5:799adffc88</guid>
+<pubDate>Mon, 14 Dec 2026 12:28:55 +0800</pubDate>
+<category>CVE-2026-120972</category>
+<category>CVE-2026-110538</category>
+<description>Samba CVE-2026-120972（简报，12-10 发布）：Samba 评 9.8（Red Hat 8.3），全版本 smbd 会话重认证可换用户保留原密钥，配合重放 Kerberos 或实时中继 NTLM 可冒充受害者、管理员受害者可致服务器代码执行；修复 4.25.3/4.24.10/4.23.14；`server smb encrypt = required` 仅部分缓解；无在野利用。同批 CVE-2026-110538（8.8，AD DC 低权账号域接管）。</description>
+<content:encoded><![CDATA[<p>Samba CVE-2026-120972（简报，12-10 发布）：Samba 评 9.8（Red Hat 8.3），全版本 smbd 会话重认证可换用户保留原密钥，配合重放 Kerberos 或实时中继 NTLM 可冒充受害者、管理员受害者可致服务器代码执行；修复 4.25.3/4.24.10/4.23.14；`server smb encrypt = required` 仅部分缓解；无在野利用。同批 CVE-2026-110538（8.8，AD DC 低权账号域接管）。</p>]]></content:encoded>
+</item>
+<item>
+<title>Apache CXF CVE-2026-135912</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-14:6:8cdac41ee5</guid>
+<pubDate>Mon, 14 Dec 2026 12:28:54 +0800</pubDate>
+<category>CVE-2026-135912</category>
+<description>Apache CXF CVE-2026-135912（简报，12-11 公布，Apache 评 important）：JMS StreamMessage.readObject() 绕过 allowObjectMessages=false，在 RabbitMQ JMS 等可解码序列化对象的 provider 上触发 Java 反序列化；影响 &lt;3.6.14、4.0.0–&lt;4.1.10、4.2.0–&lt;4.2.5，修复 3.6.14/4.1.10/4.2.5；需能向 CXF JMS 目的地投递消息；无公开 PoC、无在野利用。</description>
+<content:encoded><![CDATA[<p>Apache CXF CVE-2026-135912（简报，12-11 公布，Apache 评 important）：JMS StreamMessage.readObject() 绕过 allowObjectMessages=false，在 RabbitMQ JMS 等可解码序列化对象的 provider 上触发 Java 反序列化；影响 &lt;3.6.14、4.0.0–&lt;4.1.10、4.2.0–&lt;4.2.5，修复 3.6.14/4.1.10/4.2.5；需能向 CXF JMS 目的地投递消息；无公开 PoC、无在野利用。</p>]]></content:encoded>
+</item>
+<item>
+<title>Convex 本地开发 RCE</title>
+<link>https://github.com/advisories/GHSA-qw8j-4xj7-6f28</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-13:1:62d062f1d4</guid>
+<pubDate>Sun, 13 Dec 2026 12:28:59 +0800</pubDate>
+<description>Convex 本地开发 RCE（GHSA-qw8j-4xj7-6f28 / GHSA-p8mc-r577-q897，CVSS 4.0 7.7，2026-12-12 公布）：convex 1.41.0–1.47.0 匿名模式 `npx convex dev` 本地 dashboard 可被 DNS rebinding 读走 admin key，恶意网页可部署并在本机执行代码；1.22.0–1.40.0 更易被任意网页跨源读 key（1.41.0 修复不完整）；修复 1.48.0 并重启 dev；云端/自托管/已登录本地部署不受影响；官方公告含 PoC 说明；无已知在野利用。PoC/公告：https://github.com/advisories/GHSA-qw8j-4xj7-6f28</description>
+<content:encoded><![CDATA[<p>Convex 本地开发 RCE（GHSA-qw8j-4xj7-6f28 / GHSA-p8mc-r577-q897，CVSS 4.0 7.7，2026-12-12 公布）：convex 1.41.0–1.47.0 匿名模式 `npx convex dev` 本地 dashboard 可被 DNS rebinding 读走 admin key，恶意网页可部署并在本机执行代码；1.22.0–1.40.0 更易被任意网页跨源读 key（1.41.0 修复不完整）；修复 1.48.0 并重启 dev；云端/自托管/已登录本地部署不受影响；官方公告含 PoC 说明；无已知在野利用。PoC/公告：<a href="https://github.com/advisories/GHSA-qw8j-4xj7-6f28">https://github.com/advisories/GHSA-qw8j-4xj7-6f28</a></p>]]></content:encoded>
+</item>
+<item>
+<title>F5 BIG-IP APM CVE-2026-145717</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-13:2:1e6c5c956f</guid>
+<pubDate>Sun, 13 Dec 2026 12:28:58 +0800</pubDate>
+<category>CVE-2026-145717</category>
+<description>F5 BIG-IP APM CVE-2026-145717（CVSS 3.1 9.8 / 4.0 9.3，补报：12-09 披露，前几轮漏报）：APM 已开通且配置 VDI profile 时未授权 eval 注入（CWE-95）致 TMM 代码执行；影响 21.1.0、17.5.0–17.5.1、17.1.0–17.1.3（EoTS 未评估）；修复仅工程热修复（21.1.0.4.0.48.3-ENG、17.5.1.11.0.177.12-ENG / 17.5.1.10.0.104.35-ENG、17.1.3.7.0.57.4-ENG / 17.1.3.6.0.17.20-ENG，按现 build 对照 F5 K000164487），暂无常规版；F5 确认已在野利用，12-09 入 KEV、联邦整改期限 12-12 已过；无公开 PoC（截至 12-10）；管理面限制不能缓解（数据面问题），打不了补丁可向 F5 Support 索 iRule 缓解。</description>
+<content:encoded><![CDATA[<p>F5 BIG-IP APM CVE-2026-145717（CVSS 3.1 9.8 / 4.0 9.3，补报：12-09 披露，前几轮漏报）：APM 已开通且配置 VDI profile 时未授权 eval 注入（CWE-95）致 TMM 代码执行；影响 21.1.0、17.5.0–17.5.1、17.1.0–17.1.3（EoTS 未评估）；修复仅工程热修复（21.1.0.4.0.48.3-ENG、17.5.1.11.0.177.12-ENG / 17.5.1.10.0.104.35-ENG、17.1.3.7.0.57.4-ENG / 17.1.3.6.0.17.20-ENG，按现 build 对照 F5 K000164487），暂无常规版；F5 确认已在野利用，12-09 入 KEV、联邦整改期限 12-12 已过；无公开 PoC（截至 12-10）；管理面限制不能缓解（数据面问题），打不了补丁可向 F5 Support 索 iRule 缓解。</p>]]></content:encoded>
+</item>
+<item>
+<title>OpenAM CVE-2026-62261</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-13:3:c0e024183a</guid>
+<pubDate>Sun, 13 Dec 2026 12:28:57 +0800</pubDate>
+<category>CVE-2026-62261</category>
+<description>OpenAM CVE-2026-62261（CVSS 9.9，补报：12-11 公布 11 个 CVE 之一）：&lt;16.1.2 Groovy 编译期变换（ASTTest/Grab）在运行时沙箱前执行，任一 realm 有脚本创建/校验权（含委托 realm 管理员）仅校验脚本即可在 OpenAM JVM 账号执行 OS 命令、接管全实例；修复 16.1.2，但同批另有 3 个漏洞（含 16.1.2 SSRF 修复缺口）需升 16.1.3；无公开 PoC、无在野利用、未入 KEV。</description>
+<content:encoded><![CDATA[<p>OpenAM CVE-2026-62261（CVSS 9.9，补报：12-11 公布 11 个 CVE 之一）：&lt;16.1.2 Groovy 编译期变换（ASTTest/Grab）在运行时沙箱前执行，任一 realm 有脚本创建/校验权（含委托 realm 管理员）仅校验脚本即可在 OpenAM JVM 账号执行 OS 命令、接管全实例；修复 16.1.2，但同批另有 3 个漏洞（含 16.1.2 SSRF 修复缺口）需升 16.1.3；无公开 PoC、无在野利用、未入 KEV。</p>]]></content:encoded>
+</item>
+<item>
+<title>Apache HTTP Server mod_ssl CVE-2026-130807</title>
+<link>https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2026-130807</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-13:4:83ea27f8e6</guid>
+<pubDate>Sun, 13 Dec 2026 12:28:56 +0800</pubDate>
+<category>CVE-2026-130807</category>
+<description>Apache HTTP Server mod_ssl CVE-2026-130807（Apache 评 important，CISA ADP CVSS 9.8 / Red Hat 7.5，补报：与 12-12 已报 H2Oodwink 同为 12-09 的 2.4.72 修复）：2.4.17–2.4.71 mod_ssl 连接关闭 UAF，未授权客户端在 HTTP/2 连接请求进行中发 TLS 协议错误可崩子进程、可能执行任意代码；只需 mod_ssl + HTTP/2 over TLS（默认常见配置），比需反向 DNS 的 H2Oodwink 更易触达；修复 2.4.72 或发行版补丁包，临时关 HTTP/2；无公开 PoC、无已知在野利用、未入 KEV。官方：https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2026-130807</description>
+<content:encoded><![CDATA[<p>Apache HTTP Server mod_ssl CVE-2026-130807（Apache 评 important，CISA ADP CVSS 9.8 / Red Hat 7.5，补报：与 12-12 已报 H2Oodwink 同为 12-09 的 2.4.72 修复）：2.4.17–2.4.71 mod_ssl 连接关闭 UAF，未授权客户端在 HTTP/2 连接请求进行中发 TLS 协议错误可崩子进程、可能执行任意代码；只需 mod_ssl + HTTP/2 over TLS（默认常见配置），比需反向 DNS 的 H2Oodwink 更易触达；修复 2.4.72 或发行版补丁包，临时关 HTTP/2；无公开 PoC、无已知在野利用、未入 KEV。官方：<a href="https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2026-130807">https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2026-130807</a></p>]]></content:encoded>
+</item>
+<item>
+<title>NemesIIS CVE-2026-142748 进展附注</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-13:5:a433e41580</guid>
+<pubDate>Sun, 13 Dec 2026 12:28:55 +0800</pubDate>
+<category>CVE-2026-142748</category>
+<description>NemesIIS CVE-2026-142748 进展附注：SOCRadar 12-12 更新同一攻击者日志升至 150 个 webshell / 92 台主机 / 78 个组织（12-11 报 83/65），SYSTEM 38 台（原 25），另 25 台有代码执行但未写 shell，合计 96 个组织确认代码执行；微软 12-11 报告称许多攻击使用名为 ARTEX 的 agentic 攻击框架猎取 ASP.NET machine key 以便打补丁后回连。处置不变。</description>
+<content:encoded><![CDATA[<p>NemesIIS CVE-2026-142748 进展附注：SOCRadar 12-12 更新同一攻击者日志升至 150 个 webshell / 92 台主机 / 78 个组织（12-11 报 83/65），SYSTEM 38 台（原 25），另 25 台有代码执行但未写 shell，合计 96 个组织确认代码执行；微软 12-11 报告称许多攻击使用名为 ARTEX 的 agentic 攻击框架猎取 ASP.NET machine key 以便打补丁后回连。处置不变。</p>]]></content:encoded>
+</item>
+<item>
+<title>Vite CVE-2026-140097 已在野利用并入 KEV</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-12:1:0fea032ea5</guid>
+<pubDate>Sat, 12 Dec 2026 12:28:59 +0800</pubDate>
+<category>CVE-2026-140097</category>
+<description>Vite CVE-2026-140097 已在野利用并入 KEV（重大进展更新：12-05 报时无在野利用）：Unit 42 2026-12-10 报告公开暴露的 Vite 开发服务器正被利用，投放 Rust loader（CellBudget）与 Havoc Demon 植入；CISA 2026-12-11 入 KEV（当日唯一新增），联邦整改期限 12-14、需 forensic triage、勒索使用未知；仅影响以 --host/server.host 对外暴露的开发服务器，生产构建不受影响；修复 6.4.6/7.3.8/8.1.7/8.2.5/8.3.7、vite-plus 1.5.1。</description>
+<content:encoded><![CDATA[<p>Vite CVE-2026-140097 已在野利用并入 KEV（重大进展更新：12-05 报时无在野利用）：Unit 42 2026-12-10 报告公开暴露的 Vite 开发服务器正被利用，投放 Rust loader（CellBudget）与 Havoc Demon 植入；CISA 2026-12-11 入 KEV（当日唯一新增），联邦整改期限 12-14、需 forensic triage、勒索使用未知；仅影响以 --host/server.host 对外暴露的开发服务器，生产构建不受影响；修复 6.4.6/7.3.8/8.1.7/8.2.5/8.3.7、vite-plus 1.5.1。</p>]]></content:encoded>
+</item>
+<item>
+<title>HestiaCP root RCE 集群</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-12:2:542ca02922</guid>
+<pubDate>Sat, 12 Dec 2026 12:28:58 +0800</pubDate>
+<category>CVE-2026-84976</category>
+<category>CVE-2026-137009</category>
+<category>CVE-2026-84979</category>
+<category>CVE-2026-84981</category>
+<category>CVE-2026-84984</category>
+<category>CVE-2026-84980</category>
+<category>CVE-2026-84982</category>
+<description>HestiaCP root RCE 集群（2026-12-11 公布 6 个）：CVE-2026-84976（9.8，未授权，1.9.0–&lt;1.9.6 开启 web terminal 时会话解析不一致可拿 root shell，修复 1.9.6，GHSA-gh6f-9gpr-x9m2）；低权限用户致 root 五个：CVE-2026-137009（9.9，&lt;1.9.8，restic 恢复队列注入，修复 1.9.8）、CVE-2026-84979（9.9，&lt;1.9.5，cron 换行注入+双重 eval，CVE 描述含完整 PoC 步骤）、CVE-2026-84981（9.9，&lt;1.9.5，parse_object_kv_list 双重 eval）、CVE-2026-84984（9.9，&lt;1.9.7，web.conf 路径字段经搜索功能触发）、CVE-2026-84980（8.8，&lt;1.9.7，备份恢复队列二阶命令注入）；另 CVE-2026-84982（8.8，管理员接管，非 RCE 本体）；升 1.9.8 全覆盖；无确认在野利用、未入 KEV；共享主机多低信任账号场景风险最高。</description>
+<content:encoded><![CDATA[<p>HestiaCP root RCE 集群（2026-12-11 公布 6 个）：CVE-2026-84976（9.8，未授权，1.9.0–&lt;1.9.6 开启 web terminal 时会话解析不一致可拿 root shell，修复 1.9.6，GHSA-gh6f-9gpr-x9m2）；低权限用户致 root 五个：CVE-2026-137009（9.9，&lt;1.9.8，restic 恢复队列注入，修复 1.9.8）、CVE-2026-84979（9.9，&lt;1.9.5，cron 换行注入+双重 eval，CVE 描述含完整 PoC 步骤）、CVE-2026-84981（9.9，&lt;1.9.5，parse_object_kv_list 双重 eval）、CVE-2026-84984（9.9，&lt;1.9.7，web.conf 路径字段经搜索功能触发）、CVE-2026-84980（8.8，&lt;1.9.7，备份恢复队列二阶命令注入）；另 CVE-2026-84982（8.8，管理员接管，非 RCE 本体）；升 1.9.8 全覆盖；无确认在野利用、未入 KEV；共享主机多低信任账号场景风险最高。</p>]]></content:encoded>
+</item>
+<item>
+<title>Apache HTTP Server H2Oodwink CVE-2026-137827</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-12:3:dd518cae92</guid>
+<pubDate>Sat, 12 Dec 2026 12:28:57 +0800</pubDate>
+<category>CVE-2026-137827</category>
+<description>Apache HTTP Server H2Oodwink CVE-2026-137827（补报：12-09 修复、12-10 公开，此前漏报）：mod_http2 缺失同步，2.4.17–2.4.71 并发 HTTP/2 请求触发客户端反向 DNS 时堆损坏、子进程崩溃、可能 RCE；Apache 评 critical、CISA ADP 9.8；需同时开启 HTTP/2 且配置反向 DNS（Require host 或 HostnameLookups On），默认配置不满足；独立 mod_http2 GitHub 发布全受影响且无单独修复版；修复 2.4.72（12-09，含 14 个 CVE）；无公开 PoC、无在野利用、未入 KEV；Red Hat 称可靠演示的只是崩溃，RCE 为实验室条件。</description>
+<content:encoded><![CDATA[<p>Apache HTTP Server H2Oodwink CVE-2026-137827（补报：12-09 修复、12-10 公开，此前漏报）：mod_http2 缺失同步，2.4.17–2.4.71 并发 HTTP/2 请求触发客户端反向 DNS 时堆损坏、子进程崩溃、可能 RCE；Apache 评 critical、CISA ADP 9.8；需同时开启 HTTP/2 且配置反向 DNS（Require host 或 HostnameLookups On），默认配置不满足；独立 mod_http2 GitHub 发布全受影响且无单独修复版；修复 2.4.72（12-09，含 14 个 CVE）；无公开 PoC、无在野利用、未入 KEV；Red Hat 称可靠演示的只是崩溃，RCE 为实验室条件。</p>]]></content:encoded>
+</item>
+<item>
+<title>Azul Payara Server 两项 RCE</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-12:4:a0a50d5a57</guid>
+<pubDate>Sat, 12 Dec 2026 12:28:56 +0800</pubDate>
+<category>CVE-2026-144879</category>
+<category>CVE-2026-144878</category>
+<description>Azul Payara Server 两项 RCE（补报：12-10 公布）：CVE-2026-144879（9.6，管理控制台 gadget 模板 EL 注入，CVSS 向量 PR:N/UI:R，具体触达条件厂商未完全说明）；CVE-2026-144878（9.1，管理控制台已认证 RCE，PR:H）；影响 4/5/6/7 多条线，修复 4.1.2.191.60/5.92.0/6.43.0/7.5.0/7.2026.12；无公开 PoC、无确认在野利用、未入 KEV。</description>
+<content:encoded><![CDATA[<p>Azul Payara Server 两项 RCE（补报：12-10 公布）：CVE-2026-144879（9.6，管理控制台 gadget 模板 EL 注入，CVSS 向量 PR:N/UI:R，具体触达条件厂商未完全说明）；CVE-2026-144878（9.1，管理控制台已认证 RCE，PR:H）；影响 4/5/6/7 多条线，修复 4.1.2.191.60/5.92.0/6.43.0/7.5.0/7.2026.12；无公开 PoC、无确认在野利用、未入 KEV。</p>]]></content:encoded>
+</item>
+<item>
+<title>NemesIIS CVE-2026-142748 进展附注</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-12:5:a433e41580</guid>
+<pubDate>Sat, 12 Dec 2026 12:28:55 +0800</pubDate>
+<category>CVE-2026-142748</category>
+<description>NemesIIS CVE-2026-142748 进展附注：SOCRadar 12-11 报告一攻击者日志含 83 台主机/65 个组织（多为美国政府）的可用 webshell、25 台已 SYSTEM，并窃取 ASP.NET MachineKey 以便打补丁后仍可回连；CISA 12-11 更新警报并标注已知用于勒索活动。修复与处置不变（12-08 .NET 更新+重启，暴露服务器应轮换 machine key 并排查 webshell）。</description>
+<content:encoded><![CDATA[<p>NemesIIS CVE-2026-142748 进展附注：SOCRadar 12-11 报告一攻击者日志含 83 台主机/65 个组织（多为美国政府）的可用 webshell、25 台已 SYSTEM，并窃取 ASP.NET MachineKey 以便打补丁后仍可回连；CISA 12-11 更新警报并标注已知用于勒索活动。修复与处置不变（12-08 .NET 更新+重启，暴露服务器应轮换 machine key 并排查 webshell）。</p>]]></content:encoded>
+</item>
+<item>
+<title>CVE-2026-105519 IIS 零日 RCE</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-11:1:78459dda18</guid>
+<pubDate>Fri, 11 Dec 2026 12:28:59 +0800</pubDate>
+<category>CVE-2026-105519</category>
+<description>CVE-2026-105519 IIS 零日 RCE（新披露，在野利用）：微软 2026-12-10 带外更新；CVSS 8.1、微软评 Critical、CWE-41 路径等价解析；未授权绕过 ASP.NET Forms 认证与配置访问限制，最坏可 RCE；影响 Windows Server 2016–2025 与 Win 10/11 受支持版本；修复为 12-10 累积更新（Server 2025 KB5143580、2022 KB5143584、2019 KB5143582、2016 KB5143581、Win 11 24H2/25H2/26H2 KB5143579 等，多需重启；含 12-08 修复）；12-08 的 .NET 更新不修它；CISA 12-10 入 KEV、联邦整改期限 12-13；暂无公开 PoC。社交交叉验证：IG/FB 12-10/11 大量转发。</description>
+<content:encoded><![CDATA[<p>CVE-2026-105519 IIS 零日 RCE（新披露，在野利用）：微软 2026-12-10 带外更新；CVSS 8.1、微软评 Critical、CWE-41 路径等价解析；未授权绕过 ASP.NET Forms 认证与配置访问限制，最坏可 RCE；影响 Windows Server 2016–2025 与 Win 10/11 受支持版本；修复为 12-10 累积更新（Server 2025 KB5143580、2022 KB5143584、2019 KB5143582、2016 KB5143581、Win 11 24H2/25H2/26H2 KB5143579 等，多需重启；含 12-08 修复）；12-08 的 .NET 更新不修它；CISA 12-10 入 KEV、联邦整改期限 12-13；暂无公开 PoC。社交交叉验证：IG/FB 12-10/11 大量转发。</p>]]></content:encoded>
+</item>
+<item>
+<title>IIS2Bleed CVE-2026-145705</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-11:2:bdbb576c33</guid>
+<pubDate>Fri, 11 Dec 2026 12:28:58 +0800</pubDate>
+<category>CVE-2026-145705</category>
+<category>CVE-2026-145785</category>
+<description>IIS2Bleed CVE-2026-145705（补报：12-09 研究公布，昨日轮次漏报）：HTTP.sys 越界读 7.5，12-08 已修；HWG Sababa/Equixly 12-09 公布链式未授权 RCE（需 HTTP/2 或 3 开启、web.config 有 8.3 短名、未设 runAllManagedModulesForAllRequests、web.config 含显式 machineKey），实验室在 DNN 10.4.1 上 36 个请求拿到密钥；公开复现已出（iis2bleed.com）；SOCRadar 称一支 IR 团队报告了与该链相关的 IIS 代码执行；CERT-EU 12-10 21:05 UTC 出公告；未打补丁唯一缓解是关 HTTP/2、HTTP/3；微软称发布时无公开利用。社交交叉验证：IG/FB/Threads 12-10 大量转发（个别帖子误写作 CVE-2026-145785，正确为 145705）。</description>
+<content:encoded><![CDATA[<p>IIS2Bleed CVE-2026-145705（补报：12-09 研究公布，昨日轮次漏报）：HTTP.sys 越界读 7.5，12-08 已修；HWG Sababa/Equixly 12-09 公布链式未授权 RCE（需 HTTP/2 或 3 开启、web.config 有 8.3 短名、未设 runAllManagedModulesForAllRequests、web.config 含显式 machineKey），实验室在 DNN 10.4.1 上 36 个请求拿到密钥；公开复现已出（iis2bleed.com）；SOCRadar 称一支 IR 团队报告了与该链相关的 IIS 代码执行；CERT-EU 12-10 21:05 UTC 出公告；未打补丁唯一缓解是关 HTTP/2、HTTP/3；微软称发布时无公开利用。社交交叉验证：IG/FB/Threads 12-10 大量转发（个别帖子误写作 CVE-2026-145785，正确为 145705）。</p>]]></content:encoded>
+</item>
+<item>
+<title>NemesIIS CVE-2026-142748 进展更新</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-11:3:2f7838d273</guid>
+<pubDate>Fri, 11 Dec 2026 12:28:57 +0800</pubDate>
+<category>CVE-2026-142748</category>
+<description>NemesIIS CVE-2026-142748 进展更新：Huntress 统计截至 12-10 为 3,004 台服务器、2,724 个组织被入侵（12-09 21:00 UTC 时 1,579 台/1,437 个组织；12-10 02:30 UTC 时 2,261 台）；部署 Mallox 勒索、挖矿、webshell、窃 machineKey；Server 2012/2012 R2 无修复；新增大量 PoC/检测仓库（dinosn 12-09、cssxn 等 12-10 起，合计 124 个相关条目），核心 PoC 仍为 12-09 已报的 dinosn。</description>
+<content:encoded><![CDATA[<p>NemesIIS CVE-2026-142748 进展更新：Huntress 统计截至 12-10 为 3,004 台服务器、2,724 个组织被入侵（12-09 21:00 UTC 时 1,579 台/1,437 个组织；12-10 02:30 UTC 时 2,261 台）；部署 Mallox 勒索、挖矿、webshell、窃 machineKey；Server 2012/2012 R2 无修复；新增大量 PoC/检测仓库（dinosn 12-09、cssxn 等 12-10 起，合计 124 个相关条目），核心 PoC 仍为 12-09 已报的 dinosn。</p>]]></content:encoded>
+</item>
+<item>
+<title>Ivanti ITSM CVE-2026-126124 进展更新</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-11:4:5daf5315e4</guid>
+<pubDate>Fri, 11 Dec 2026 12:28:56 +0800</pubDate>
+<category>CVE-2026-126124</category>
+<category>CVE-2026-126125</category>
+<description>Ivanti ITSM CVE-2026-126124 进展更新：补丁发布 24 小时内利用已确认——Previdian 蜜罐捕获到针对该 CVE 的 .NET 反序列化 payload（PowerShell 执行 + 外联回调），Aviatrix 12-10 确认武器化；昨日报的是“利用尝试、目标 CVE 未确认”，现已确认就是 126124。同批 SQLi CVE-2026-126125–126127（8.8）。</description>
+<content:encoded><![CDATA[<p>Ivanti ITSM CVE-2026-126124 进展更新：补丁发布 24 小时内利用已确认——Previdian 蜜罐捕获到针对该 CVE 的 .NET 反序列化 payload（PowerShell 执行 + 外联回调），Aviatrix 12-10 确认武器化；昨日报的是“利用尝试、目标 CVE 未确认”，现已确认就是 126124。同批 SQLi CVE-2026-126125–126127（8.8）。</p>]]></content:encoded>
+</item>
+<item>
+<title>Everest Forms CVE-2026-3296 新 PoC</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-11:5:7ca93788fd</guid>
+<pubDate>Fri, 11 Dec 2026 12:28:55 +0800</pubDate>
+<category>CVE-2026-3296</category>
+<description>Everest Forms CVE-2026-3296 新 PoC：9.8，未授权 PHP 对象注入，≤3.4.3，修复 3.4.4（2026-03-24 已发）；新仓库 Jonathan1010/CVE-2026-3296 创建于 12-10 04:12 UTC，含 scanner.py（注意：仓库自述 exploit 需经付费链接获取，属模板化仓库、0 星，未独立验证）；触发需管理员查看表单条目；10 万+ 装机。xxconi 同名仓库（Wiz 引用）经 browser.browse 与 browser.open 两次核实均为 404，无法核实。</description>
+<content:encoded><![CDATA[<p>Everest Forms CVE-2026-3296 新 PoC：9.8，未授权 PHP 对象注入，≤3.4.3，修复 3.4.4（2026-03-24 已发）；新仓库 Jonathan1010/CVE-2026-3296 创建于 12-10 04:12 UTC，含 scanner.py（注意：仓库自述 exploit 需经付费链接获取，属模板化仓库、0 星，未独立验证）；触发需管理员查看表单条目；10 万+ 装机。xxconi 同名仓库（Wiz 引用）经 browser.browse 与 browser.open 两次核实均为 404，无法核实。</p>]]></content:encoded>
+</item>
+<item>
+<title>IBM Langflow CVE-2026-8505 新 PoC</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-11:6:15b3f63d14</guid>
+<pubDate>Fri, 11 Dec 2026 12:28:54 +0800</pubDate>
+<category>CVE-2026-8505</category>
+<description>IBM Langflow CVE-2026-8505 新 PoC：9.8，webhook 鉴权绕过（WEBHOOK_AUTH_ENABLE 默认 False），1.0.0–1.10.0，修复 1.10.1（GHSA 称 1.9.1 起）；12-10 GitHub 公开攻击代码（ExploitFinder/kromse 确认，具体仓库名未在可核来源中具名）；VulnCheck 11-26 已记录一次利用信号（单一来源，未入 KEV）；需知道 flow UUID 才能触发。</description>
+<content:encoded><![CDATA[<p>IBM Langflow CVE-2026-8505 新 PoC：9.8，webhook 鉴权绕过（WEBHOOK_AUTH_ENABLE 默认 False），1.0.0–1.10.0，修复 1.10.1（GHSA 称 1.9.1 起）；12-10 GitHub 公开攻击代码（ExploitFinder/kromse 确认，具体仓库名未在可核来源中具名）；VulnCheck 11-26 已记录一次利用信号（单一来源，未入 KEV）；需知道 flow UUID 才能触发。</p>]]></content:encoded>
+</item>
+<item>
+<title>KEV 附注</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-11:7:77bed80b70</guid>
+<pubDate>Fri, 11 Dec 2026 12:28:53 +0800</pubDate>
+<category>CVE-2026-136858</category>
+<category>CVE-2026-147577</category>
+<category>CVE-2026-0342</category>
+<category>CVE-2026-105519</category>
+<description>KEV 附注（12-10 CISA 新增 4 项，非 RCE 本体仅简述）：TeamCity CVE-2026-136858（认证绕过、冒充构建代理窃取构建密钥，期限 12-13；watchTowr 12-03 已见利用尝试）、Fortinet FortiAnalyzer/FortiManager CVE-2026-147577（9.6，认证不当、可执行管理命令，期限 12-13）、Palo Alto PAN-OS CVE-2026-0342（8.3，SAML 签名验证缺陷致 DoS，期限 12-24）；另 CVE-2026-105519 见第 1 项。</description>
+<content:encoded><![CDATA[<p>KEV 附注（12-10 CISA 新增 4 项，非 RCE 本体仅简述）：TeamCity CVE-2026-136858（认证绕过、冒充构建代理窃取构建密钥，期限 12-13；watchTowr 12-03 已见利用尝试）、Fortinet FortiAnalyzer/FortiManager CVE-2026-147577（9.6，认证不当、可执行管理命令，期限 12-13）、Palo Alto PAN-OS CVE-2026-0342（8.3，SAML 签名验证缺陷致 DoS，期限 12-24）；另 CVE-2026-105519 见第 1 项。</p>]]></content:encoded>
+</item>
+<item>
+<title>NemesIIS CVE-2026-142748 出现公开 PoC 并已大规模在野利用</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-10:1:55d43a0362</guid>
+<pubDate>Thu, 10 Dec 2026 12:28:59 +0800</pubDate>
+<category>CVE-2026-142748</category>
+<description>NemesIIS CVE-2026-142748 出现公开 PoC 并已大规模在野利用（重大进展更新：昨日报的是“无 PoC、无在野利用、未入 KEV”，三项全变）：公开 PoC 于 2026-12-09 07:44 UTC（ProjectDiscovery Nuclei 模板 CVE-2026-142748）与 07:58 UTC（dinosn/CVE-2026-142748，单请求 RCE 利用）相继发布，VulnCheck 同日也发了 PoC；Searchlight Cyber 12-09 发布完整技术细节（三 gadget 链）；在野利用：GreyNoise 12-08 23:24 UTC 左右已记录利用，watchTowr/Previdian 12-09 报利用尝试，Bitdefender 遥测确认 12-09 08:44 UTC 起大规模利用、含多起勒索软件部署尝试（Mallox，以 SYSTEM 运行）与挖矿；Rapid7 在客户环境观测到利用与 machine key 窃取；Arctic Wolf 观测到 34,794 次利用相关 HTTP 事件、124 个 payload 家族与成功入侵（侦察、窃凭证、RAT、挖矿）；Huntress 截至 12-09 21:00 UTC 统计 1,579 台 IIS 服务器、1,437 个组织被入侵；Shodan 约 280 万暴露系统；CISA 2026-12-09 入 KEV。修复仍为 12-08 .NET Framework 安全更新（需重启）。社交交叉验证：Threads/IG/FB 12-09 大量转发与 PoC 演示。</description>
+<content:encoded><![CDATA[<p>NemesIIS CVE-2026-142748 出现公开 PoC 并已大规模在野利用（重大进展更新：昨日报的是“无 PoC、无在野利用、未入 KEV”，三项全变）：公开 PoC 于 2026-12-09 07:44 UTC（ProjectDiscovery Nuclei 模板 CVE-2026-142748）与 07:58 UTC（dinosn/CVE-2026-142748，单请求 RCE 利用）相继发布，VulnCheck 同日也发了 PoC；Searchlight Cyber 12-09 发布完整技术细节（三 gadget 链）；在野利用：GreyNoise 12-08 23:24 UTC 左右已记录利用，watchTowr/Previdian 12-09 报利用尝试，Bitdefender 遥测确认 12-09 08:44 UTC 起大规模利用、含多起勒索软件部署尝试（Mallox，以 SYSTEM 运行）与挖矿；Rapid7 在客户环境观测到利用与 machine key 窃取；Arctic Wolf 观测到 34,794 次利用相关 HTTP 事件、124 个 payload 家族与成功入侵（侦察、窃凭证、RAT、挖矿）；Huntress 截至 12-09 21:00 UTC 统计 1,579 台 IIS 服务器、1,437 个组织被入侵；Shodan 约 280 万暴露系统；CISA 2026-12-09 入 KEV。修复仍为 12-08 .NET Framework 安全更新（需重启）。社交交叉验证：Threads/IG/FB 12-09 大量转发与 PoC 演示。</p>]]></content:encoded>
+</item>
+<item>
+<title>Cisco Secure Email Gateway CVE-2026-131530</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-10:2:59b720c20c</guid>
+<pubDate>Thu, 10 Dec 2026 12:28:58 +0800</pubDate>
+<category>CVE-2026-131530</category>
+<description>Cisco Secure Email Gateway CVE-2026-131530（CVSS 6.5，厂商评 Critical，新披露+在野利用）：Cisco 2026-12-09 披露，Anti-Spam 引擎邮件头解析 eval 注入（CWE-95），未授权远程攻击者发一封带代码的邮件即可 root 命令执行；影响 Anti-Spam 引擎 &lt;3.13.3-118 的全部物理/虚拟网关（任意配置均暴露，云网关 Cisco 已修）；修复：Anti-Spam 引擎 3.13.3-118（无需升级 AsyncOS、无需重启），无变通办法；Cisco PSIRT 确认 12 月已在野利用，CISA 2026-12-09 入 KEV、联邦整改期限 12-12；2026 年该网关第三个未授权 root 级漏洞；无公开 PoC。</description>
+<content:encoded><![CDATA[<p>Cisco Secure Email Gateway CVE-2026-131530（CVSS 6.5，厂商评 Critical，新披露+在野利用）：Cisco 2026-12-09 披露，Anti-Spam 引擎邮件头解析 eval 注入（CWE-95），未授权远程攻击者发一封带代码的邮件即可 root 命令执行；影响 Anti-Spam 引擎 &lt;3.13.3-118 的全部物理/虚拟网关（任意配置均暴露，云网关 Cisco 已修）；修复：Anti-Spam 引擎 3.13.3-118（无需升级 AsyncOS、无需重启），无变通办法；Cisco PSIRT 确认 12 月已在野利用，CISA 2026-12-09 入 KEV、联邦整改期限 12-12；2026 年该网关第三个未授权 root 级漏洞；无公开 PoC。</p>]]></content:encoded>
+</item>
+<item>
+<title>Ivanti IT Service Management CVE-2026-126124</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-10:3:6cf3e9b8e4</guid>
+<pubDate>Thu, 10 Dec 2026 12:28:57 +0800</pubDate>
+<category>CVE-2026-126124</category>
+<category>CVE-2026-12744</category>
+<description>Ivanti IT Service Management CVE-2026-126124（CVSS 10.0，新披露）：Ivanti 2026-12-08 披露，不可信数据反序列化（CWE-502）致未授权 RCE；云端已于 11-08 升至 2026.3.1.3，本地部署 2025.3/2025.4/2026.1/2026.2 需装 November 2026 Security Patch；Previdian 蜜罐 12-09 捕获到针对 ITSM 的利用尝试（JSON .NET 反序列化 payload、PowerShell 执行），但目标 CVE 未确认（也可能是 9 月披露的 CVE-2026-12744/12745）；无公开 PoC、未入 KEV。</description>
+<content:encoded><![CDATA[<p>Ivanti IT Service Management CVE-2026-126124（CVSS 10.0，新披露）：Ivanti 2026-12-08 披露，不可信数据反序列化（CWE-502）致未授权 RCE；云端已于 11-08 升至 2026.3.1.3，本地部署 2025.3/2025.4/2026.1/2026.2 需装 November 2026 Security Patch；Previdian 蜜罐 12-09 捕获到针对 ITSM 的利用尝试（JSON .NET 反序列化 payload、PowerShell 执行），但目标 CVE 未确认（也可能是 9 月披露的 CVE-2026-12744/12745）；无公开 PoC、未入 KEV。</p>]]></content:encoded>
+</item>
+<item>
+<title>SAP 12 月补丁日 RCE 简报</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-10:4:9a6219e9b4</guid>
+<pubDate>Thu, 10 Dec 2026 12:28:56 +0800</pubDate>
+<category>CVE-2026-40477</category>
+<category>CVE-2026-120166</category>
+<category>CVE-2026-120171</category>
+<category>CVE-2026-120164</category>
+<description>SAP 12 月补丁日 RCE 简报（均 2026-12-08 新披露，无 PoC、无在野利用）：CVE-2026-40477（9.8，SEEBURGER BIS 随 SAP GTS 捆绑，SSTI 致未授权远程执行代码）；CVE-2026-120166（9.6，SAP Cloud SDK for JavaScript OpenAPI Generator，处理恶意 OpenAPI 规范可执行 OS 命令、窃凭证，开发侧）；同批另有两个 10.0 未授权访问类漏洞（非 RCE，仅附注）：CVE-2026-120171（Commerce Cloud yForms，修复 2211-jdk21.21，需重建重部署）、CVE-2026-120164（BTP Kyma API Gateway ≤3.12.1，修复 3.12.2）。</description>
+<content:encoded><![CDATA[<p>SAP 12 月补丁日 RCE 简报（均 2026-12-08 新披露，无 PoC、无在野利用）：CVE-2026-40477（9.8，SEEBURGER BIS 随 SAP GTS 捆绑，SSTI 致未授权远程执行代码）；CVE-2026-120166（9.6，SAP Cloud SDK for JavaScript OpenAPI Generator，处理恶意 OpenAPI 规范可执行 OS 命令、窃凭证，开发侧）；同批另有两个 10.0 未授权访问类漏洞（非 RCE，仅附注）：CVE-2026-120171（Commerce Cloud yForms，修复 2211-jdk21.21，需重建重部署）、CVE-2026-120164（BTP Kyma API Gateway ≤3.12.1，修复 3.12.2）。</p>]]></content:encoded>
+</item>
+<item>
+<title>NemesIIS CVE-2026-142748</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-09:1:9374ec0529</guid>
+<pubDate>Wed, 09 Dec 2026 12:28:59 +0800</pubDate>
+<category>CVE-2026-142748</category>
+<description>NemesIIS CVE-2026-142748（9.8，重大新披露）：微软 2026-12-08 补丁日披露；Searchlight Cyber Adam Kues（OpenAI Daybreak 协助）发现，12-02 联合上报；IIS + 经典 ASP.NET（.NET Framework）运行时编译管线代码注入（CWE-94），纯逻辑链、无需内存破坏，单条未授权 HTTP 请求即可 RCE；影响 Windows Server 2012–2025 默认配置（含 Exchange OWA 免登录、SharePoint 需编辑权限）；.NET 5+/Core 不受影响；修复为 2026-12-08 .NET Framework 安全更新（13 个 KB，如 KB5137287/KB5137284，需重启）；微软评“更可能被利用”，暂无在野利用、未入 KEV；研究员暂扣完整技术细节、仅放出演示视频（NEMESIS 工具），无公开 PoC；Azure WAF/Akamai（Rapid Rule 3000993）/Cloudflare 已有临时规则。社交交叉验证：IG/Threads/FB 12-08/09 大量转发与演示视频。</description>
+<content:encoded><![CDATA[<p>NemesIIS CVE-2026-142748（9.8，重大新披露）：微软 2026-12-08 补丁日披露；Searchlight Cyber Adam Kues（OpenAI Daybreak 协助）发现，12-02 联合上报；IIS + 经典 ASP.NET（.NET Framework）运行时编译管线代码注入（CWE-94），纯逻辑链、无需内存破坏，单条未授权 HTTP 请求即可 RCE；影响 Windows Server 2012–2025 默认配置（含 Exchange OWA 免登录、SharePoint 需编辑权限）；.NET 5+/Core 不受影响；修复为 2026-12-08 .NET Framework 安全更新（13 个 KB，如 KB5137287/KB5137284，需重启）；微软评“更可能被利用”，暂无在野利用、未入 KEV；研究员暂扣完整技术细节、仅放出演示视频（NEMESIS 工具），无公开 PoC；Azure WAF/Akamai（Rapid Rule 3000993）/Cloudflare 已有临时规则。社交交叉验证：IG/Threads/FB 12-08/09 大量转发与演示视频。</p>]]></content:encoded>
+</item>
+<item>
+<title>Zimbra CVE-2026-93646</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-09:2:a6b10255c1</guid>
+<pubDate>Wed, 09 Dec 2026 12:28:58 +0800</pubDate>
+<category>CVE-2026-93646</category>
+<description>Zimbra CVE-2026-93646（9.8，补报：12-03 披露，此前几轮漏报）：OnlyOffice 集成授权绕过（CWE-863），编辑器 JWT 未绑定操作、可驱动 /docbuilder 任意脚本，经 x2t 植入 libpthread.so.0 致 zimbra 账号 RCE；未授权路径需站内有公开 Briefcase 文档，另有普通邮箱用户路径（8.8）；公开 PoC：Rapid7 研究员 Jonah Burgess 的 jburgess-r7/zimbra-vulnerability-tracker（pocs/CVE-2026-93646/，已在 ZCS 10.1.16/10.1.20 + OnlyOffice 7.2.1 验证）；影响 ZCS 10.1.16–10.1.20（Network Edition + OnlyOffice 集成）；修复 10.1.21（nginx 拦截 docbuilder 路由 + 转换器目录加固）；无在野利用、未入 KEV。</description>
+<content:encoded><![CDATA[<p>Zimbra CVE-2026-93646（9.8，补报：12-03 披露，此前几轮漏报）：OnlyOffice 集成授权绕过（CWE-863），编辑器 JWT 未绑定操作、可驱动 /docbuilder 任意脚本，经 x2t 植入 libpthread.so.0 致 zimbra 账号 RCE；未授权路径需站内有公开 Briefcase 文档，另有普通邮箱用户路径（8.8）；公开 PoC：Rapid7 研究员 Jonah Burgess 的 jburgess-r7/zimbra-vulnerability-tracker（pocs/CVE-2026-93646/，已在 ZCS 10.1.16/10.1.20 + OnlyOffice 7.2.1 验证）；影响 ZCS 10.1.16–10.1.20（Network Edition + OnlyOffice 集成）；修复 10.1.21（nginx 拦截 docbuilder 路由 + 转换器目录加固）；无在野利用、未入 KEV。</p>]]></content:encoded>
+</item>
+<item>
+<title>Dify CVE-2026-123135</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-09:3:e290626bae</guid>
+<pubDate>Wed, 09 Dec 2026 12:28:57 +0800</pubDate>
+<category>CVE-2026-123135</category>
+<description>Dify CVE-2026-123135（6.3，简报）：ZDI-26-1195，2026-12-07 公布；Sandbox Run Handler 硬编码凭证，须与其他漏洞串联才达 RCE；公开 PoC 已确认（CVE 记录 E:P）；影响 ≤1.18.0（stable）与 ≤2.0.0-beta.2；修复为高于上述版本；无在野利用。</description>
+<content:encoded><![CDATA[<p>Dify CVE-2026-123135（6.3，简报）：ZDI-26-1195，2026-12-07 公布；Sandbox Run Handler 硬编码凭证，须与其他漏洞串联才达 RCE；公开 PoC 已确认（CVE 记录 E:P）；影响 ≤1.18.0（stable）与 ≤2.0.0-beta.2；修复为高于上述版本；无在野利用。</p>]]></content:encoded>
+</item>
+<item>
+<title>12 月补丁日其他 9.8 未授权 RCE</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-09:4:dbf42d0394</guid>
+<pubDate>Wed, 09 Dec 2026 12:28:56 +0800</pubDate>
+<category>CVE-2026-130196</category>
+<category>CVE-2026-136561</category>
+<category>CVE-2026-136562</category>
+<category>CVE-2026-118158</category>
+<category>CVE-2026-132575</category>
+<category>CVE-2026-132566</category>
+<description>12 月补丁日其他 9.8 未授权 RCE（分组简报，均 2026-12-08 新披露、无 PoC、无在野利用）：SharePoint CVE-2026-130196 / CVE-2026-136561 / CVE-2026-136562（反序列化，130196 评“更可能被利用”，修复 KB5002953）；Exchange CVE-2026-118158（附件索引触发、无需打开邮件）/ CVE-2026-132575（修复 KB5133455）；Windows Kerberos CVE-2026-132566（无需登录、无需交互）。</description>
+<content:encoded><![CDATA[<p>12 月补丁日其他 9.8 未授权 RCE（分组简报，均 2026-12-08 新披露、无 PoC、无在野利用）：SharePoint CVE-2026-130196 / CVE-2026-136561 / CVE-2026-136562（反序列化，130196 评“更可能被利用”，修复 KB5002953）；Exchange CVE-2026-118158（附件索引触发、无需打开邮件）/ CVE-2026-132575（修复 KB5133455）；Windows Kerberos CVE-2026-132566（无需登录、无需交互）。</p>]]></content:encoded>
+</item>
+<item>
+<title>TeamViewer CVE-2026-125690</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-08:1:03b196ea0c</guid>
+<pubDate>Tue, 08 Dec 2026 12:28:59 +0800</pubDate>
+<category>CVE-2026-125690</category>
+<description>TeamViewer CVE-2026-125690（CVSS 10.0，新披露）：TeamViewer 2026-12-07 发布安全公告 TV-2026-1017；Remote/Tensor/ONE 客户端漏洞链，未授权、无需交互、可经网络执行代码；12-04 经漏洞赏金计划上报；修复：桌面端 15.84.7（另有 15.64.12、14.7.48883、13.2.x 分支修复）；DEX、Frontline、Engage 不受影响；技术细节暂不公开、无公开 PoC、无已知在野利用；服务端已做临时限制（未修补设备只接受曾连接过的伙伴）。社交交叉验证：Threads 12-07 多帖转发 BleepingComputer 相关报道。</description>
+<content:encoded><![CDATA[<p>TeamViewer CVE-2026-125690（CVSS 10.0，新披露）：TeamViewer 2026-12-07 发布安全公告 TV-2026-1017；Remote/Tensor/ONE 客户端漏洞链，未授权、无需交互、可经网络执行代码；12-04 经漏洞赏金计划上报；修复：桌面端 15.84.7（另有 15.64.12、14.7.48883、13.2.x 分支修复）；DEX、Frontline、Engage 不受影响；技术细节暂不公开、无公开 PoC、无已知在野利用；服务端已做临时限制（未修补设备只接受曾连接过的伙伴）。社交交叉验证：Threads 12-07 多帖转发 BleepingComputer 相关报道。</p>]]></content:encoded>
+</item>
+<item>
+<title>Google Formbox RCE</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-08:2:09d8bdf4f8</guid>
+<pubDate>Tue, 08 Dec 2026 12:28:58 +0800</pubDate>
+<description>Google Formbox RCE（无 CVE，新披露）：研究员 Simon Koeck 2026-12-07 公开；services.google.com/fb/ 的 Formbox 表单服务把提交内容当 Django 模板执行（SSTI），再经 eval() 走到代码执行，拿到有 cloud-platform 权限的服务账号凭证，可触及内部服务；Google 11-26 已服务端修复，赏金 $75,000；无在野利用报告；用户无需操作，仅作重大披露记录。</description>
+<content:encoded><![CDATA[<p>Google Formbox RCE（无 CVE，新披露）：研究员 Simon Koeck 2026-12-07 公开；services.google.com/fb/ 的 Formbox 表单服务把提交内容当 Django 模板执行（SSTI），再经 eval() 走到代码执行，拿到有 cloud-platform 权限的服务账号凭证，可触及内部服务；Google 11-26 已服务端修复，赏金 $75,000；无在野利用报告；用户无需操作，仅作重大披露记录。</p>]]></content:encoded>
+</item>
+<item>
+<title>dotCMS CVE-2026-64883</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-08:3:8120d09a22</guid>
+<pubDate>Tue, 08 Dec 2026 12:28:57 +0800</pubDate>
+<category>CVE-2026-64883</category>
+<description>dotCMS CVE-2026-64883（CVSS 9.4，补报：12-04 公布 CVE、12-06 出公开 PoC，12-07 轮次漏报）：WebDAV 临时文件路径遍历，任意已认证用户（含仅前端账号）可写文件到服务账号可执行目录致 RCE；影响 &lt;26.10.19-01、25.07.10 LTS &lt;v21；修复 26.10.19-01 / 25.07.10 LTS v21；公开 PoC：Oramkz/CVE-2026-64883（2026-12-06，本地 lab 工具、仅限 localhost 目标）；无在野利用、未入 KEV。</description>
+<content:encoded><![CDATA[<p>dotCMS CVE-2026-64883（CVSS 9.4，补报：12-04 公布 CVE、12-06 出公开 PoC，12-07 轮次漏报）：WebDAV 临时文件路径遍历，任意已认证用户（含仅前端账号）可写文件到服务账号可执行目录致 RCE；影响 &lt;26.10.19-01、25.07.10 LTS &lt;v21；修复 26.10.19-01 / 25.07.10 LTS v21；公开 PoC：Oramkz/CVE-2026-64883（2026-12-06，本地 lab 工具、仅限 localhost 目标）；无在野利用、未入 KEV。</p>]]></content:encoded>
+</item>
+<item>
+<title>EDK II PXECUTE CVE-2026-97631 出现可运行 PoC</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-08:4:a3ff12724b</guid>
+<pubDate>Tue, 08 Dec 2026 12:28:56 +0800</pubDate>
+<category>CVE-2026-97631</category>
+<description>EDK II PXECUTE CVE-2026-97631 出现可运行 PoC（重大进展更新）：al4n4n 2026-12-06 在 OVMF edk2-stable202608 上复现端到端预启动代码执行，两条未认证 ICMP 错误包即可，仓库 al4n4n/achilles-heel/CVE-2026-97631，附 Suricata 检测规则与抓包；仅限特定构建/虚拟机形态、需与目标同网段且正 PXE 启动；修复仍为 edk2-stable202611；无在野利用。</description>
+<content:encoded><![CDATA[<p>EDK II PXECUTE CVE-2026-97631 出现可运行 PoC（重大进展更新）：al4n4n 2026-12-06 在 OVMF edk2-stable202608 上复现端到端预启动代码执行，两条未认证 ICMP 错误包即可，仓库 al4n4n/achilles-heel/CVE-2026-97631，附 Suricata 检测规则与抓包；仅限特定构建/虚拟机形态、需与目标同网段且正 PXE 启动；修复仍为 edk2-stable202611；无在野利用。</p>]]></content:encoded>
+</item>
+<item>
+<title>CVE-2026-131914 Idunno AntiCsrf</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-08:5:806721e949</guid>
+<pubDate>Tue, 08 Dec 2026 12:28:55 +0800</pubDate>
+<category>CVE-2026-131914</category>
+<description>CVE-2026-131914 Idunno AntiCsrf（CVSS 9.3，补报：此前几轮漏报，重大在野利用项）：ASP.NET WebForms 的 Idunno.AntiCsrf 库未加签反序列化，未授权单 POST 致 RCE；该库自 2008 年无人维护、0.9.1 Beta 为最后一版，永无修复，只能移除；Mandiant MNDT-2026-0048（11-18 警告在野利用），CISA 2026-11-24 入 KEV、联邦整改期限 11-27 已过；公开 PoC：dinosn/cve-2026-131914-poc（11-23，第三方、未验证）等 4 个仓库，ExploitPortal 有收录；无 WAF 厂商公开规则。</description>
+<content:encoded><![CDATA[<p>CVE-2026-131914 Idunno AntiCsrf（CVSS 9.3，补报：此前几轮漏报，重大在野利用项）：ASP.NET WebForms 的 Idunno.AntiCsrf 库未加签反序列化，未授权单 POST 致 RCE；该库自 2008 年无人维护、0.9.1 Beta 为最后一版，永无修复，只能移除；Mandiant MNDT-2026-0048（11-18 警告在野利用），CISA 2026-11-24 入 KEV、联邦整改期限 11-27 已过；公开 PoC：dinosn/cve-2026-131914-poc（11-23，第三方、未验证）等 4 个仓库，ExploitPortal 有收录；无 WAF 厂商公开规则。</p>]]></content:encoded>
+</item>
+<item>
+<title>WP Event Aggregator CVE-2026-141455</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-07:1:8dbff85113</guid>
+<pubDate>Mon, 07 Dec 2026 12:28:59 +0800</pubDate>
+<category>CVE-2026-141455</category>
+<description>WP Event Aggregator CVE-2026-141455（CVSS 9.8，Wordfence CNA，2026-12-03 公布）：WordPress 插件 ≤1.9.5 未授权代码注入；'atts' 参数未过滤 ']' 导致 shortcode 属性逃逸、do_shortcode() 执行任意 shortcode；nonce 经 wp_localize_script 向匿名访客公开，鉴权无效；AJAX 动作 wpea_load_paged_events（wp_ajax_nopriv_）；修复 1.9.6（2026-12-02 已发布，变更日志写明修 shortcode 注入）；约 1000+ 装机；无确认在野利用、未入 KEV；攻击手法已有公开分析（Atomic Edge 12-02），无独立 GitHub 利用仓库；能否直达 RCE 取决于站内是否装有可执行代码的 shortcode（如 [php]）。</description>
+<content:encoded><![CDATA[<p>WP Event Aggregator CVE-2026-141455（CVSS 9.8，Wordfence CNA，2026-12-03 公布）：WordPress 插件 ≤1.9.5 未授权代码注入；&#x27;atts&#x27; 参数未过滤 &#x27;]&#x27; 导致 shortcode 属性逃逸、do_shortcode() 执行任意 shortcode；nonce 经 wp_localize_script 向匿名访客公开，鉴权无效；AJAX 动作 wpea_load_paged_events（wp_ajax_nopriv_）；修复 1.9.6（2026-12-02 已发布，变更日志写明修 shortcode 注入）；约 1000+ 装机；无确认在野利用、未入 KEV；攻击手法已有公开分析（Atomic Edge 12-02），无独立 GitHub 利用仓库；能否直达 RCE 取决于站内是否装有可执行代码的 shortcode（如 [php]）。</p>]]></content:encoded>
+</item>
+<item>
+<title>Mitel MiCollab AWV 集群</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-07:2:2d7c7334b1</guid>
+<pubDate>Mon, 07 Dec 2026 12:28:58 +0800</pubDate>
+<category>CVE-2026-133323</category>
+<category>CVE-2026-133303</category>
+<category>CVE-2026-133275</category>
+<category>CVE-2026-133311</category>
+<category>CVE-2026-133324</category>
+<description>Mitel MiCollab AWV 集群（补报：此前几轮漏报，12-01/12-02 有新进展）：5 个未授权漏洞 2026-11-25 入 KEV，MiCollab ≤10.3（10.3.0.18）；其中 CVE-2026-133323（盲命令注入，厂商 10.0 / NVD 9.8）与 CVE-2026-133303（XML 注入致任意命令执行，厂商 9.0 / NVD 9.8）为 RCE；其余 CVE-2026-133275、CVE-2026-133311、CVE-2026-133324；Accenture 评估利用早于 11-16 公告（11-15 已有 webshell），攻击者植 webshell、做 Kerberoasting、窃数据；新进展：12-01 荷兰 NCSC 升为 High/High，12-02 Mitel MISA-2026-0015 称 MiCollab 与 MiVB SVI 另有漏洞正被在野利用、暂无补丁（加固 KB000129466，影响服务）；5 个 KEV 漏洞修复：升 10.3.0.18 + KB000129195 补丁；无已验证公开 PoC。</description>
+<content:encoded><![CDATA[<p>Mitel MiCollab AWV 集群（补报：此前几轮漏报，12-01/12-02 有新进展）：5 个未授权漏洞 2026-11-25 入 KEV，MiCollab ≤10.3（10.3.0.18）；其中 CVE-2026-133323（盲命令注入，厂商 10.0 / NVD 9.8）与 CVE-2026-133303（XML 注入致任意命令执行，厂商 9.0 / NVD 9.8）为 RCE；其余 CVE-2026-133275、CVE-2026-133311、CVE-2026-133324；Accenture 评估利用早于 11-16 公告（11-15 已有 webshell），攻击者植 webshell、做 Kerberoasting、窃数据；新进展：12-01 荷兰 NCSC 升为 High/High，12-02 Mitel MISA-2026-0015 称 MiCollab 与 MiVB SVI 另有漏洞正被在野利用、暂无补丁（加固 KB000129466，影响服务）；5 个 KEV 漏洞修复：升 10.3.0.18 + KB000129195 补丁；无已验证公开 PoC。</p>]]></content:encoded>
+</item>
+<item>
+<title>PingIDM CVE-2026-80325</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-06:1:651b82c31c</guid>
+<pubDate>Sun, 06 Dec 2026 12:28:59 +0800</pubDate>
+<category>CVE-2026-80325</category>
+<category>CVE-2026-80326</category>
+<category>CVE-2026-139934</category>
+<description>PingIDM CVE-2026-80325（NVD 9.9 / 厂商 CVSS 4.0 9.3，新增在野利用）：CISA 2026-12-04 入 KEV，联邦整改期限 12-07；已认证低权限用户借策略对象校验在 IDM 服务器执行任意脚本；影响 7.3.0–7.4.3、7.5.0–7.5.3、8.0.0–8.0.2、8.1.0–8.1.1；修复 8.1.2/8.0.3/7.5.4 且升级后仍须做 PingIDM-SECADV202607 的配置改动；研究员 Bruno Mendes（Ethiack）；无 IoC、无归属。同批 CVE-2026-80326（9.3，低权限用户借托管对象复制绕字段级访问控制提权）与 Azure APIM CVE-2026-139934（9.8，未授权管理操作/窃取密钥，微软 11-19 已平台侧修复但已泄露凭证不受保护；挪威 NSM 确认 Equinor、Skagerak Energi 遭攻击）同日入 KEV。</description>
+<content:encoded><![CDATA[<p>PingIDM CVE-2026-80325（NVD 9.9 / 厂商 CVSS 4.0 9.3，新增在野利用）：CISA 2026-12-04 入 KEV，联邦整改期限 12-07；已认证低权限用户借策略对象校验在 IDM 服务器执行任意脚本；影响 7.3.0–7.4.3、7.5.0–7.5.3、8.0.0–8.0.2、8.1.0–8.1.1；修复 8.1.2/8.0.3/7.5.4 且升级后仍须做 PingIDM-SECADV202607 的配置改动；研究员 Bruno Mendes（Ethiack）；无 IoC、无归属。同批 CVE-2026-80326（9.3，低权限用户借托管对象复制绕字段级访问控制提权）与 Azure APIM CVE-2026-139934（9.8，未授权管理操作/窃取密钥，微软 11-19 已平台侧修复但已泄露凭证不受保护；挪威 NSM 确认 Equinor、Skagerak Energi 遭攻击）同日入 KEV。</p>]]></content:encoded>
+</item>
+<item>
+<title>Bito 扩展 RCE</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-06:2:7d0a6f9488</guid>
+<pubDate>Sun, 06 Dec 2026 12:28:58 +0800</pubDate>
+<description>Bito 扩展 RCE（无 CVE、无修复，补报）：Akamai 2026-12-03 公布；VS Code/Cursor 扩展 1.6.8/1.7.0 起未认证本地 HTTP 服务 +  permissive CORS，任意网页/零权限浏览器扩展/本地脚本数秒内扫到端口，经 /get-directory、/read-file-common、/write-file-common、/execute-code-review-agent 链式读 SSH/API 密钥、改 shell 启动文件与 Git hook、执行命令；95 万+装机；厂商 6 月接报后无回应、无修复、无 CVE；无在野利用报告。</description>
+<content:encoded><![CDATA[<p>Bito 扩展 RCE（无 CVE、无修复，补报）：Akamai 2026-12-03 公布；VS Code/Cursor 扩展 1.6.8/1.7.0 起未认证本地 HTTP 服务 +  permissive CORS，任意网页/零权限浏览器扩展/本地脚本数秒内扫到端口，经 /get-directory、/read-file-common、/write-file-common、/execute-code-review-agent 链式读 SSH/API 密钥、改 shell 启动文件与 Git hook、执行命令；95 万+装机；厂商 6 月接报后无回应、无修复、无 CVE；无在野利用报告。</p>]]></content:encoded>
+</item>
+<item>
+<title>VS Code CVE-2026-120780</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-06:3:fead3206c8</guid>
+<pubDate>Sun, 06 Dec 2026 12:28:57 +0800</pubDate>
+<category>CVE-2026-120780</category>
+<description>VS Code CVE-2026-120780（8.3，补报）：serve-web 未认证可启动旧版服务器（释放降级 RCE）；PoC 已公开（Sploitus 2026-12-01，仓库 googlesky/CVE-2026-120780）；影响 &lt;1.145.3，修复 1.145.3；需 serve-web 对外暴露 + 受害者点恶意链接；未入 KEV。</description>
+<content:encoded><![CDATA[<p>VS Code CVE-2026-120780（8.3，补报）：serve-web 未认证可启动旧版服务器（释放降级 RCE）；PoC 已公开（Sploitus 2026-12-01，仓库 googlesky/CVE-2026-120780）；影响 &lt;1.145.3，修复 1.145.3；需 serve-web 对外暴露 + 受害者点恶意链接；未入 KEV。</p>]]></content:encoded>
+</item>
+<item>
+<title>Gemini CLI CVE-2026-85259</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-06:4:530c110ad8</guid>
+<pubDate>Sun, 06 Dec 2026 12:28:56 +0800</pubDate>
+<category>CVE-2026-85259</category>
+<description>Gemini CLI CVE-2026-85259（CVSS 4.0 10.0，补报）：Google 2026-12-01 公布；旧版 triage workflow 把 issue 标题/正文交给有 shell 能力的 agent，未登录攻击者借 crafted issue 在 GitHub Actions runner 上执行命令/读敏感文件；修复在 2026-05-12（PR 26897 / PR 518），但照抄旧模板的仓库仍暴露；无公开 PoC、无在野利用、未入 KEV。</description>
+<content:encoded><![CDATA[<p>Gemini CLI CVE-2026-85259（CVSS 4.0 10.0，补报）：Google 2026-12-01 公布；旧版 triage workflow 把 issue 标题/正文交给有 shell 能力的 agent，未登录攻击者借 crafted issue 在 GitHub Actions runner 上执行命令/读敏感文件；修复在 2026-05-12（PR 26897 / PR 518），但照抄旧模板的仓库仍暴露；无公开 PoC、无在野利用、未入 KEV。</p>]]></content:encoded>
+</item>
+<item>
+<title>cross-spawn CVE-2026-137199</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-06:5:8b5c752429</guid>
+<pubDate>Sun, 06 Dec 2026 12:28:55 +0800</pubDate>
+<category>CVE-2026-137199</category>
+<category>CVE-2026-137197</category>
+<description>cross-spawn CVE-2026-137199（Critical）/ CVE-2026-137197（8.1，补报）：Windows 下批处理文件命令注入；137199 影响 &lt;6.0.7/&lt;7.1.0，137197 影响 &lt;6.0.8/&lt;7.1.1；PoC 仅为官方回归测试用例；无在野利用、未入 KEV。</description>
+<content:encoded><![CDATA[<p>cross-spawn CVE-2026-137199（Critical）/ CVE-2026-137197（8.1，补报）：Windows 下批处理文件命令注入；137199 影响 &lt;6.0.7/&lt;7.1.0，137197 影响 &lt;6.0.8/&lt;7.1.1；PoC 仅为官方回归测试用例；无在野利用、未入 KEV。</p>]]></content:encoded>
+</item>
+<item>
+<title>Zoho ManageEngine Applications Manager CVE-2026-121827</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-05:1:30002992e7</guid>
+<pubDate>Sat, 05 Dec 2026 12:28:59 +0800</pubDate>
+<category>CVE-2026-121827</category>
+<description>Zoho ManageEngine Applications Manager CVE-2026-121827（CVSS 9.8）：NVD 2026-12-04 12:18 UTC 公布；管理 socket 未授权 RCE；影响 ≤182800，修复 182900+（厂商称 11-03 已修）；无公开 PoC、无在野利用。</description>
+<content:encoded><![CDATA[<p>Zoho ManageEngine Applications Manager CVE-2026-121827（CVSS 9.8）：NVD 2026-12-04 12:18 UTC 公布；管理 socket 未授权 RCE；影响 ≤182800，修复 182900+（厂商称 11-03 已修）；无公开 PoC、无在野利用。</p>]]></content:encoded>
+</item>
+<item>
+<title>CODESYS CVE-2026-127148 公开 PoC 出现</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-05:2:8910d331b3</guid>
+<pubDate>Sat, 05 Dec 2026 12:28:58 +0800</pubDate>
+<category>CVE-2026-127148</category>
+<description>CODESYS CVE-2026-127148 公开 PoC 出现（重大进展更新）：第三方仓库 dinosn/cve-2026-127148-poc（建于 12-01，12-03 被收录），含安全检测器 poc.py 与 Linux/Windows 端到端 RCE 链（特定构建）；另有 Christbowel/CVE-2026-127148-POC；原研究员仍未公开其利用；PoC 声称 3.5.22.50 仍有另一溢出——未证实；Linux 修复 4.24.0.0 仍未发、无在野利用、未入 KEV。</description>
+<content:encoded><![CDATA[<p>CODESYS CVE-2026-127148 公开 PoC 出现（重大进展更新）：第三方仓库 dinosn/cve-2026-127148-poc（建于 12-01，12-03 被收录），含安全检测器 poc.py 与 Linux/Windows 端到端 RCE 链（特定构建）；另有 Christbowel/CVE-2026-127148-POC；原研究员仍未公开其利用；PoC 声称 3.5.22.50 仍有另一溢出——未证实；Linux 修复 4.24.0.0 仍未发、无在野利用、未入 KEV。</p>]]></content:encoded>
+</item>
+<item>
+<title>EDK II PXECUTE CVE-2026-97631</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-05:3:b4099c498e</guid>
+<pubDate>Sat, 05 Dec 2026 12:28:57 +0800</pubDate>
+<category>CVE-2026-97631</category>
+<description>EDK II PXECUTE CVE-2026-97631（CVSS 9.5，补报：此前两轮漏报）：TianoCore 10-22 公告、Anthropic 11-30 技术文章；PXE 启动时 ICMP 错误越界写致预启动 RCE，可绕 Secure Boot；修复在 edk2-stable202611（11-23），HPE/Supermicro/Red Hat 已出修复，Lenovo 部分已出、其余目标 2026-12-11 至 2027-06-30；无在野利用、未入 KEV；需本地网络位置 + 目标 PXE 启动。</description>
+<content:encoded><![CDATA[<p>EDK II PXECUTE CVE-2026-97631（CVSS 9.5，补报：此前两轮漏报）：TianoCore 10-22 公告、Anthropic 11-30 技术文章；PXE 启动时 ICMP 错误越界写致预启动 RCE，可绕 Secure Boot；修复在 edk2-stable202611（11-23），HPE/Supermicro/Red Hat 已出修复，Lenovo 部分已出、其余目标 2026-12-11 至 2027-06-30；无在野利用、未入 KEV；需本地网络位置 + 目标 PXE 启动。</p>]]></content:encoded>
+</item>
+<item>
+<title>Elinktek UZ801 CVE-2026-105103</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-05:4:8c07b60bff</guid>
+<pubDate>Sat, 05 Dec 2026 12:28:56 +0800</pubDate>
+<category>CVE-2026-105103</category>
+<category>CVE-2026-105104</category>
+<description>Elinktek UZ801 CVE-2026-105103（厂商后门，9.8）+ CVE-2026-105104（硬编码凭证，9.8）：2026-12-04 公布；固件 ≤UFI003S_V03_ZX_DD_250226；后门 C2 imei.elinktek.cn:8090、API 未授权；无修复；需本地接入（USB/WiFi 热点），默认凭证早年已公开。</description>
+<content:encoded><![CDATA[<p>Elinktek UZ801 CVE-2026-105103（厂商后门，9.8）+ CVE-2026-105104（硬编码凭证，9.8）：2026-12-04 公布；固件 ≤UFI003S_V03_ZX_DD_250226；后门 C2 imei.elinktek.cn:8090、API 未授权；无修复；需本地接入（USB/WiFi 热点），默认凭证早年已公开。</p>]]></content:encoded>
+</item>
+<item>
+<title>Vite CVE-2026-140097</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-05:5:1290d1b37c</guid>
+<pubDate>Sat, 05 Dec 2026 12:28:55 +0800</pubDate>
+<category>CVE-2026-140097</category>
+<description>Vite CVE-2026-140097（CVSS 9.1，简报）：2026-11-10 披露、11-30 公布；仅影响明确对外暴露的开发服务器（默认只绑 localhost），官方公告含 PoC；修复 6.4.6/7.3.8/8.1.7/8.2.5/8.3.7；无在野利用。</description>
+<content:encoded><![CDATA[<p>Vite CVE-2026-140097（CVSS 9.1，简报）：2026-11-10 披露、11-30 公布；仅影响明确对外暴露的开发服务器（默认只绑 localhost），官方公告含 PoC；修复 6.4.6/7.3.8/8.1.7/8.2.5/8.3.7；无在野利用。</p>]]></content:encoded>
+</item>
+<item>
+<title>Django4Shell CVE-2026-124827 公开 PoC 已确认</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-05:6:6730fd5bff</guid>
+<pubDate>Sat, 05 Dec 2026 12:28:54 +0800</pubDate>
+<category>CVE-2026-124827</category>
+<description>Django4Shell CVE-2026-124827 公开 PoC 已确认（进展更新）：7 个 GitHub PoC 仓库（最早 12-02，星最多 joshuavanderpoll/CVE-2026-124827）；仍需 staff 级账号；无在野利用、未入 KEV。</description>
+<content:encoded><![CDATA[<p>Django4Shell CVE-2026-124827 公开 PoC 已确认（进展更新）：7 个 GitHub PoC 仓库（最早 12-02，星最多 joshuavanderpoll/CVE-2026-124827）；仍需 staff 级账号；无在野利用、未入 KEV。</p>]]></content:encoded>
+</item>
+<item>
+<title>vBulletin2Shell CVE-2026-137330</title>
+<link>https://vbulletin2shell.com/</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-04:1:29ffa145a7</guid>
+<pubDate>Fri, 04 Dec 2026 12:28:59 +0800</pubDate>
+<category>CVE-2026-137330</category>
+<category>CVE-2026-137328</category>
+<category>CVE-2026-137329</category>
+<description>vBulletin2Shell CVE-2026-137330（CVSS 9.8/9.3）：研究员 Duarte Santos 2026-12-01/02 公开 PoC（https://vbulletin2shell.com/），未授权单 POST RCE；修复 6.2.2/6.2.3/6.2.4 Patch Level 1（2026-11-19）；同批 CVE-2026-137328（7.5）、CVE-2026-137329（6.5）；截至 12-03 无确认在野利用、未入 CISA KEV。社交交叉验证：Threads/IG/FB 已有同步转发。</description>
+<content:encoded><![CDATA[<p>vBulletin2Shell CVE-2026-137330（CVSS 9.8/9.3）：研究员 Duarte Santos 2026-12-01/02 公开 PoC（<a href="https://vbulletin2shell.com/">https://vbulletin2shell.com/</a>），未授权单 POST RCE；修复 6.2.2/6.2.3/6.2.4 Patch Level 1（2026-11-19）；同批 CVE-2026-137328（7.5）、CVE-2026-137329（6.5）；截至 12-03 无确认在野利用、未入 CISA KEV。社交交叉验证：Threads/IG/FB 已有同步转发。</p>]]></content:encoded>
+</item>
+<item>
+<title>PLC2SHELL / CODESYS CVE-2026-127148</title>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-04:2:d4d9711fe3</guid>
+<pubDate>Fri, 04 Dec 2026 12:28:58 +0800</pubDate>
+<category>CVE-2026-127148</category>
+<description>PLC2SHELL / CODESYS CVE-2026-127148（CVSS 9.8）：Limes Security 2026-12-02 发布，CERT@VDE 2026-11-30 公告 VDE-2026-169/170；26 个 PLC 运行时产品；Windows 类修复 3.5.22.50 已发，Linux 类 4.24.0.0 计划 2026 年 12 月；研究员有可靠利用但主动不公开，无公开 PoC、无在野利用证据。</description>
+<content:encoded><![CDATA[<p>PLC2SHELL / CODESYS CVE-2026-127148（CVSS 9.8）：Limes Security 2026-12-02 发布，CERT@VDE 2026-11-30 公告 VDE-2026-169/170；26 个 PLC 运行时产品；Windows 类修复 3.5.22.50 已发，Linux 类 4.24.0.0 计划 2026 年 12 月；研究员有可靠利用但主动不公开，无公开 PoC、无在野利用证据。</p>]]></content:encoded>
+</item>
+</channel>
+</rss>

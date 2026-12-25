@@ -6,9 +6,72 @@
 <atom:link href="https://raw.githubusercontent.com/heisukeji/x-rce-poc-feed/main/feed.xml" rel="self" type="application/rss+xml"/>
 <description>每天复查 X 上新出现的远程代码执行（RCE）漏洞和公开 PoC，只收新出现、有来源可核的条目；已报过的不重复，除非有野外利用、新 PoC 等重大进展。PoC 只给链接和适用条件，不含完整利用代码。</description>
 <language>zh-CN</language>
-<lastBuildDate>Thu, 24 Dec 2026 13:43:53 +0800</lastBuildDate>
+<lastBuildDate>Fri, 25 Dec 2026 12:39:34 +0800</lastBuildDate>
 <generator>Muse x-rce-poc-watch</generator>
 <ttl>1440</ttl>
+<item>
+<title>PaperCut NG/MF 多个零日已在野利用</title>
+<link>https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-25:1:84690e1fd2</guid>
+<pubDate>Fri, 25 Dec 2026 12:28:59 +0800</pubDate>
+<description>PaperCut NG/MF 多个零日已在野利用（无 CVE，2026-12-24 厂商警告）：互联网可达的 NG/MF 打印管理服务器遭 AI 生成多步攻击链定向利用，Anthropic 研究员发现并在实验室复现；CVE 编号与技术细节尚未公布，26.0.7 与 25.0.14 确认受影响，24 及更早无回移修复；修复 26.0.8 / 25.0.15 定于 2026-12-28 23:00 UTC 发布，发布前厂商要求阻断公网访问（含反向代理）并排查未知管理员账号、权限变更、陌生插件文件、日志篡改等入侵迹象；Hive、Pocket、Mobility Print、Print Deploy 不受影响。来源：https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html</description>
+<content:encoded><![CDATA[<p>PaperCut NG/MF 多个零日已在野利用（无 CVE，2026-12-24 厂商警告）：互联网可达的 NG/MF 打印管理服务器遭 AI 生成多步攻击链定向利用，Anthropic 研究员发现并在实验室复现；CVE 编号与技术细节尚未公布，26.0.7 与 25.0.14 确认受影响，24 及更早无回移修复；修复 26.0.8 / 25.0.15 定于 2026-12-28 23:00 UTC 发布，发布前厂商要求阻断公网访问（含反向代理）并排查未知管理员账号、权限变更、陌生插件文件、日志篡改等入侵迹象；Hive、Pocket、Mobility Print、Print Deploy 不受影响。来源：<a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html">https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Movable Type CVE-2026-139968 确认已在野利用</title>
+<link>https://webzona.studio/news/movable-type-cve-2026-139968-144980-active-attacks</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-25:2:2496d06337</guid>
+<pubDate>Fri, 25 Dec 2026 12:28:58 +0800</pubDate>
+<category>CVE-2026-139968</category>
+<category>CVE-2026-144980</category>
+<description>Movable Type CVE-2026-139968 确认已在野利用（重大进展，12-24 报时称未入 KEV、未确认利用）：CVSS v3.0 9.8 / v4.0 9.3，Listing Framework 未授权任意 Perl 代码执行，影响 Movable Type 5.1 起全部未修版本及 Premium 1.x/2.x/9.x；Six Apart 2026-12-24 更新公告确认攻击，JVN 同日确认 CVE-2026-139968 与 CVE-2026-144980 均遭攻击；修复 9.3.3 / 9.0.13 / 8.8.9（Premium 9.3.3 / 9.0.13 / 2.21，12-22 已发），不能立即升级先禁用 Data API 并限制 mt.cgi 与 mt-data-api.cgi 来源 IP、排查 mt-data-api.cgi 可疑请求；截至 12-24 仍未入 CISA KEV。来源：https://webzona.studio/news/movable-type-cve-2026-139968-144980-active-attacks</description>
+<content:encoded><![CDATA[<p>Movable Type CVE-2026-139968 确认已在野利用（重大进展，12-24 报时称未入 KEV、未确认利用）：CVSS v3.0 9.8 / v4.0 9.3，Listing Framework 未授权任意 Perl 代码执行，影响 Movable Type 5.1 起全部未修版本及 Premium 1.x/2.x/9.x；Six Apart 2026-12-24 更新公告确认攻击，JVN 同日确认 CVE-2026-139968 与 CVE-2026-144980 均遭攻击；修复 9.3.3 / 9.0.13 / 8.8.9（Premium 9.3.3 / 9.0.13 / 2.21，12-22 已发），不能立即升级先禁用 Data API 并限制 mt.cgi 与 mt-data-api.cgi 来源 IP、排查 mt-data-api.cgi 可疑请求；截至 12-24 仍未入 CISA KEV。来源：<a href="https://webzona.studio/news/movable-type-cve-2026-139968-144980-active-attacks">https://webzona.studio/news/movable-type-cve-2026-139968-144980-active-attacks</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Forgejo Actions CVE-2026-159194</title>
+<link>https://forethreat.com/news/forgejo-cve-2026-159194-pull-request-workflow-secrets-exploited/</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-25:3:e5cfa19d1d</guid>
+<pubDate>Fri, 25 Dec 2026 12:28:57 +0800</pubDate>
+<category>CVE-2026-159194</category>
+<description>Forgejo Actions CVE-2026-159194（CVSS 3.1 9.9，已在野利用，CVE 12-24 公布）：开启 Actions 时，任一可开 PR 的已登录用户可把 PR base 设为非分支的 Git 引用，借 pull_request_target 以仓库 secrets 运行攻击者 workflow；12-22 已被用于攻击 Codeberg 上 Forgejo 组织，Codeberg 全站关闭 Actions；影响 &lt;15.0.15 与 16.0.0–17.0.4（12-17 的 15.0.14/17.0.4 不修此洞），修复 15.0.15 / 17.0.5（16 线无修复须升 17.0.5），不能升级先在 app.ini 关闭 Actions，并轮换可疑 pull_request_target 运行触及的 secrets；无公开 PoC、未入 KEV。来源：https://forethreat.com/news/forgejo-cve-2026-159194-pull-request-workflow-secrets-exploited/</description>
+<content:encoded><![CDATA[<p>Forgejo Actions CVE-2026-159194（CVSS 3.1 9.9，已在野利用，CVE 12-24 公布）：开启 Actions 时，任一可开 PR 的已登录用户可把 PR base 设为非分支的 Git 引用，借 pull_request_target 以仓库 secrets 运行攻击者 workflow；12-22 已被用于攻击 Codeberg 上 Forgejo 组织，Codeberg 全站关闭 Actions；影响 &lt;15.0.15 与 16.0.0–17.0.4（12-17 的 15.0.14/17.0.4 不修此洞），修复 15.0.15 / 17.0.5（16 线无修复须升 17.0.5），不能升级先在 app.ini 关闭 Actions，并轮换可疑 pull_request_target 运行触及的 secrets；无公开 PoC、未入 KEV。来源：<a href="https://forethreat.com/news/forgejo-cve-2026-159194-pull-request-workflow-secrets-exploited/">https://forethreat.com/news/forgejo-cve-2026-159194-pull-request-workflow-secrets-exploited/</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Argo CD 两项 9.9 repo-server RCE</title>
+<link>https://forethreat.com/news/argo-cd-repo-server-rce-cve-2026-159564-cve-2026-159562/</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-25:4:43a71ae64d</guid>
+<pubDate>Fri, 25 Dec 2026 12:28:56 +0800</pubDate>
+<category>CVE-2026-159562</category>
+<category>CVE-2026-159564</category>
+<description>Argo CD 两项 9.9 repo-server RCE（CVE 记录 12-24 公布，公告与修复 12-15）：CVE-2026-159562（CVSS 3.1 9.9 / 4.0 9.4，1.8.0 起，能向被跟踪仓库推送者提交指向 .git 的符号链接，下次 fetch 以 repo-server 用户执行命令，Source Hydrator 开启时 commit-server 同样受影响）；CVE-2026-159564（9.9/9.4，2.1.0 起，仅需 applications,get 权限，Kustomize helmCharts releaseName 参数注入在 repo-server 执行命令）；修复 3.4.19 / 3.5.13 / 3.6.7，2.x 无修复版，临时缓解分别为 repo-server 系统 Git 配置 safe.bareRepository=explicit、关闭 Kustomize --enable-helm 或换 kustomize v5.8.2+；无在野利用报告、未入 KEV、无公开 PoC。来源：https://forethreat.com/news/argo-cd-repo-server-rce-cve-2026-159564-cve-2026-159562/</description>
+<content:encoded><![CDATA[<p>Argo CD 两项 9.9 repo-server RCE（CVE 记录 12-24 公布，公告与修复 12-15）：CVE-2026-159562（CVSS 3.1 9.9 / 4.0 9.4，1.8.0 起，能向被跟踪仓库推送者提交指向 .git 的符号链接，下次 fetch 以 repo-server 用户执行命令，Source Hydrator 开启时 commit-server 同样受影响）；CVE-2026-159564（9.9/9.4，2.1.0 起，仅需 applications,get 权限，Kustomize helmCharts releaseName 参数注入在 repo-server 执行命令）；修复 3.4.19 / 3.5.13 / 3.6.7，2.x 无修复版，临时缓解分别为 repo-server 系统 Git 配置 safe.bareRepository=explicit、关闭 Kustomize --enable-helm 或换 kustomize v5.8.2+；无在野利用报告、未入 KEV、无公开 PoC。来源：<a href="https://forethreat.com/news/argo-cd-repo-server-rce-cve-2026-159564-cve-2026-159562/">https://forethreat.com/news/argo-cd-repo-server-rce-cve-2026-159564-cve-2026-159562/</a></p>]]></content:encoded>
+</item>
+<item>
+<title>NVIDIA Dynamo CVE-2026-67467 出现公开 PoC</title>
+<link>https://sploitus.com/exploit?id=B0872734-57F8-5CF6-857F-ADAC1855320F</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-25:5:4e37f29d8b</guid>
+<pubDate>Fri, 25 Dec 2026 12:28:55 +0800</pubDate>
+<category>CVE-2026-67467</category>
+<description>NVIDIA Dynamo CVE-2026-67467 出现公开 PoC（9.8，补报：公告 12-22、PoC 12-23/24）：Dynamo for Linux 0–1.5.9 未授权 pickle 反序列化，vLLM worker 处理多模态请求时对攻击者经 NIXL/共享内存提供的数据 pickle.loads，能向 worker 发请求即可执行代码；修复 1.6.0，同批 13 个漏洞全覆盖须升 1.6.2+；公开 PoC 仓库 dannners/cve-2026-67467_poc 建于 12-24（自述在 1.5.1 验证远程与本地链、1.6.0 不受影响，未独立验证）；无在野利用报告、未入 KEV。PoC 索引：https://sploitus.com/exploit?id=B0872734-57F8-5CF6-857F-ADAC1855320F</description>
+<content:encoded><![CDATA[<p>NVIDIA Dynamo CVE-2026-67467 出现公开 PoC（9.8，补报：公告 12-22、PoC 12-23/24）：Dynamo for Linux 0–1.5.9 未授权 pickle 反序列化，vLLM worker 处理多模态请求时对攻击者经 NIXL/共享内存提供的数据 pickle.loads，能向 worker 发请求即可执行代码；修复 1.6.0，同批 13 个漏洞全覆盖须升 1.6.2+；公开 PoC 仓库 dannners/cve-2026-67467_poc 建于 12-24（自述在 1.5.1 验证远程与本地链、1.6.0 不受影响，未独立验证）；无在野利用报告、未入 KEV。PoC 索引：<a href="https://sploitus.com/exploit?id=B0872734-57F8-5CF6-857F-ADAC1855320F">https://sploitus.com/exploit?id=B0872734-57F8-5CF6-857F-ADAC1855320F</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Browse2Shell 零点击 RCE 研究</title>
+<link>https://novee.security/blog/browse2shell-ai-agent-rce/</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-25:6:9dbd28b262</guid>
+<pubDate>Fri, 25 Dec 2026 12:28:54 +0800</pubDate>
+<description>Browse2Shell 零点击 RCE 研究（Novee 12-23 公布，补报）：恶意网页借整页跳转/表单提交绕过浏览器 CORS 与 Local Network Access 对 localhost 的防护，触达本地 AI agent/MCP 服务执行命令；研究者在 25 个本地开发工具复现、记录 35 个受影响产品，10 个已修复、25 个修复中待公布；代表项 opencode Web UI 已配对且默认端口运行时零点击 RCE（CVSS 9.6，无 CVE 见报、修复版未具名），Cursor 同类 9.6 已在下一版修复；无在野利用报告。来源：https://novee.security/blog/browse2shell-ai-agent-rce/</description>
+<content:encoded><![CDATA[<p>Browse2Shell 零点击 RCE 研究（Novee 12-23 公布，补报）：恶意网页借整页跳转/表单提交绕过浏览器 CORS 与 Local Network Access 对 localhost 的防护，触达本地 AI agent/MCP 服务执行命令；研究者在 25 个本地开发工具复现、记录 35 个受影响产品，10 个已修复、25 个修复中待公布；代表项 opencode Web UI 已配对且默认端口运行时零点击 RCE（CVSS 9.6，无 CVE 见报、修复版未具名），Cursor 同类 9.6 已在下一版修复；无在野利用报告。来源：<a href="https://novee.security/blog/browse2shell-ai-agent-rce/">https://novee.security/blog/browse2shell-ai-agent-rce/</a></p>]]></content:encoded>
+</item>
+<item>
+<title>简报组</title>
+<link>https://securityonline.info/proxmox-sdn-vulnerability-cve-2026-158251/</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-25:7:4267f3b630</guid>
+<pubDate>Fri, 25 Dec 2026 12:28:53 +0800</pubDate>
+<category>CVE-2026-158251</category>
+<description>简报组：Proxmox VE CVE-2026-158251（CVSS 4.0 9.4 / 3.1 9.1，公告 12-21、CVE 12-22，补报）：libpve-network-api-perl &lt;1.6.16，持 PVESDNAdmin/SDN.Allocate 的用户借 SDN 子网 ID 解析不一致注入命令，以 root 在集群全部节点执行，修复 1.6.16（libpve-network-perl 同升），无在野利用、未入 KEV，来源：https://securityonline.info/proxmox-sdn-vulnerability-cve-2026-158251/ ；THE TCP RCE 研究（v4bel 12-24 发布公开 PoC）：以 IP-ID 侧信道绕 KASLR、利用 2017 年已修复的 TCP 请求套接字 IPv4 选项竞态（c92e8c02fe66）在普通 TCP 监听上预认证 root 命令执行，演示为 Debian 4.12.13-1~bpo9+1 老内核 + nginx，现行内核早已含修复，仅长寿未更新的 Linux 设备/路由器需排查，来源：https://v4bel.github.io/linux/2026/12/24/the-tcp-rce.html</description>
+<content:encoded><![CDATA[<p>简报组：Proxmox VE CVE-2026-158251（CVSS 4.0 9.4 / 3.1 9.1，公告 12-21、CVE 12-22，补报）：libpve-network-api-perl &lt;1.6.16，持 PVESDNAdmin/SDN.Allocate 的用户借 SDN 子网 ID 解析不一致注入命令，以 root 在集群全部节点执行，修复 1.6.16（libpve-network-perl 同升），无在野利用、未入 KEV，来源：<a href="https://securityonline.info/proxmox-sdn-vulnerability-cve-2026-158251/">https://securityonline.info/proxmox-sdn-vulnerability-cve-2026-158251/</a> ；THE TCP RCE 研究（v4bel 12-24 发布公开 PoC）：以 IP-ID 侧信道绕 KASLR、利用 2017 年已修复的 TCP 请求套接字 IPv4 选项竞态（c92e8c02fe66）在普通 TCP 监听上预认证 root 命令执行，演示为 Debian 4.12.13-1~bpo9+1 老内核 + nginx，现行内核早已含修复，仅长寿未更新的 Linux 设备/路由器需排查，来源：<a href="https://v4bel.github.io/linux/2026/12/24/the-tcp-rce.html">https://v4bel.github.io/linux/2026/12/24/the-tcp-rce.html</a></p>]]></content:encoded>
+</item>
 <item>
 <title>Movable Type CVE-2026-125615 入 KEV</title>
 <link>https://dugganusa.com/post/movable-type-cve-2026-125615-cve-2026-144980-kev</link>

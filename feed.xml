@@ -6,9 +6,45 @@
 <atom:link href="https://raw.githubusercontent.com/heisukeji/x-rce-poc-feed/main/feed.xml" rel="self" type="application/rss+xml"/>
 <description>每天复查 X 上新出现的远程代码执行（RCE）漏洞和公开 PoC，只收新出现、有来源可核的条目；已报过的不重复，除非有野外利用、新 PoC 等重大进展。PoC 只给链接和适用条件，不含完整利用代码。</description>
 <language>zh-CN</language>
-<lastBuildDate>Fri, 25 Dec 2026 12:39:34 +0800</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 12:29:33 +0800</lastBuildDate>
 <generator>Muse x-rce-poc-watch</generator>
 <ttl>1440</ttl>
+<item>
+<title>Adminer 未授权 RCE GHSA-ppcf-545x-q33p</title>
+<link>https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-26:1:69b08502cd</guid>
+<pubDate>Sat, 26 Dec 2026 12:28:59 +0800</pubDate>
+<description>Adminer 未授权 RCE GHSA-ppcf-545x-q33p（CVSS 3.1 9.8，2026-12-25 新披露，暂无 CVE）：登录页在校验密码前先连访客指定的数据库，PDO PostgreSQL 路径未拒数据库名中的 NUL 字节，连接串被截断后用户名被当作 libpq 选项解析，可让 OpenSSL 加载访客同请求上传的文件、以 Web 服务账号执行代码；影响全部 ≤6.3.3（含 5.x 线，5.x 无修复版），修复 6.3.4（12-25 发布，同版另修 GHSA-g58q-jvwr-x3pg 8.0 导入 dump 执行表内文本 SQL）；公开攻击需 pdo_pgsql 驱动、服务器可外连攻击者主机、临时目录可执行、OpenSSL 3.x 带 engine 支持，不必真用 PostgreSQL；官方公告附可运行 PoC（研究员 thecasual），已在官方镜像 6.3.3/6.3.2/5.4.2/5.0.6 与 Debian 13 Apache mod_php、nginx+PHP-FPM 验证；12-25 下午官方 Docker 镜像 latest 仍指向受影响的 6.3.2（拉 latest 不等于修复，须手动替换文件或在前面加 HTTP 鉴权/VPN）；无在野利用报告、未入 KEV。社交交叉验证：IG/FB/Threads 12-25/26 大量转发。来源：https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html</description>
+<content:encoded><![CDATA[<p>Adminer 未授权 RCE GHSA-ppcf-545x-q33p（CVSS 3.1 9.8，2026-12-25 新披露，暂无 CVE）：登录页在校验密码前先连访客指定的数据库，PDO PostgreSQL 路径未拒数据库名中的 NUL 字节，连接串被截断后用户名被当作 libpq 选项解析，可让 OpenSSL 加载访客同请求上传的文件、以 Web 服务账号执行代码；影响全部 ≤6.3.3（含 5.x 线，5.x 无修复版），修复 6.3.4（12-25 发布，同版另修 GHSA-g58q-jvwr-x3pg 8.0 导入 dump 执行表内文本 SQL）；公开攻击需 pdo_pgsql 驱动、服务器可外连攻击者主机、临时目录可执行、OpenSSL 3.x 带 engine 支持，不必真用 PostgreSQL；官方公告附可运行 PoC（研究员 thecasual），已在官方镜像 6.3.3/6.3.2/5.4.2/5.0.6 与 Debian 13 Apache mod_php、nginx+PHP-FPM 验证；12-25 下午官方 Docker 镜像 latest 仍指向受影响的 6.3.2（拉 latest 不等于修复，须手动替换文件或在前面加 HTTP 鉴权/VPN）；无在野利用报告、未入 KEV。社交交叉验证：IG/FB/Threads 12-25/26 大量转发。来源：<a href="https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html">https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Docusnap Server CVE-2026-108172</title>
+<link>https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-108172/</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-26:2:b87792662b</guid>
+<pubDate>Sat, 26 Dec 2026 12:28:58 +0800</pubDate>
+<category>CVE-2026-108172</category>
+<description>Docusnap Server CVE-2026-108172（CVSS 3.1 9.6，CVE 记录 2026-12-25 22:41 UTC 新公布，补报：研究员公告与 PoC 12-08 已出、此前轮次漏报）：处理 discovery client 提交的 snapshot 时 JSON 反序列化不安全（CWE-502），且 discovery client 密码以静态盐派生，能触达 Docusnap HTTPS API 者可送恶意 snapshot 在服务器处理时执行任意系统命令；影响 15 线 &lt;15.0.528.26302 与 14 线 &lt;14.0.2895.26300，修复即上述两版（15 线修复 2026-10-27 已发；研究员公告对 15 线写的修复 build 较旧，以厂商/CVE 口径为准），升级后建议轮换 discovery client 凭证；CVE 描述称未授权、CVSS 向量却标 PR:L，两口径冲突待厂商确认；RedTeam Pentesting 公告含受控 PoC 演示；无在野利用确认、未入 KEV。来源：https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-108172/ 公告：https://www.redteam-pentesting.de/advisories/rt-sa-2026-002</description>
+<content:encoded><![CDATA[<p>Docusnap Server CVE-2026-108172（CVSS 3.1 9.6，CVE 记录 2026-12-25 22:41 UTC 新公布，补报：研究员公告与 PoC 12-08 已出、此前轮次漏报）：处理 discovery client 提交的 snapshot 时 JSON 反序列化不安全（CWE-502），且 discovery client 密码以静态盐派生，能触达 Docusnap HTTPS API 者可送恶意 snapshot 在服务器处理时执行任意系统命令；影响 15 线 &lt;15.0.528.26302 与 14 线 &lt;14.0.2895.26300，修复即上述两版（15 线修复 2026-10-27 已发；研究员公告对 15 线写的修复 build 较旧，以厂商/CVE 口径为准），升级后建议轮换 discovery client 凭证；CVE 描述称未授权、CVSS 向量却标 PR:L，两口径冲突待厂商确认；RedTeam Pentesting 公告含受控 PoC 演示；无在野利用确认、未入 KEV。来源：<a href="https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-108172/">https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-108172/</a> 公告：<a href="https://www.redteam-pentesting.de/advisories/rt-sa-2026-002">https://www.redteam-pentesting.de/advisories/rt-sa-2026-002</a></p>]]></content:encoded>
+</item>
+<item>
+<title>InfoScale License Management Service CVE-2026-112890</title>
+<link>https://feedly.com/cve/CVE-2026-112890</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-26:3:f70337b85f</guid>
+<pubDate>Sat, 26 Dec 2026 12:28:57 +0800</pubDate>
+<category>CVE-2026-112890</category>
+<description>InfoScale License Management Service CVE-2026-112890（CVSS 4.0 9.3，2026-12-25 23:32 UTC 公布）：LMS 9 &lt;9.2.0 OS 命令注入（CWE-78），CVSS 向量为未授权、网络可达、无需交互，厂商公告未公开触发细节；修复 9.2.0（结构化影响范围覆盖全部 &lt;9.2.0，含已不再修的旧线，旧线处置以厂商 KB 1000766234 为准）；无公开 PoC、无在野利用、未入 KEV。来源：https://feedly.com/cve/CVE-2026-112890</description>
+<content:encoded><![CDATA[<p>InfoScale License Management Service CVE-2026-112890（CVSS 4.0 9.3，2026-12-25 23:32 UTC 公布）：LMS 9 &lt;9.2.0 OS 命令注入（CWE-78），CVSS 向量为未授权、网络可达、无需交互，厂商公告未公开触发细节；修复 9.2.0（结构化影响范围覆盖全部 &lt;9.2.0，含已不再修的旧线，旧线处置以厂商 KB 1000766234 为准）；无公开 PoC、无在野利用、未入 KEV。来源：<a href="https://feedly.com/cve/CVE-2026-112890">https://feedly.com/cve/CVE-2026-112890</a></p>]]></content:encoded>
+</item>
+<item>
+<title>简报组</title>
+<link>https://feedly.com/cve/CVE-2026-159697</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-26:4:4267f3b630</guid>
+<pubDate>Sat, 26 Dec 2026 12:28:56 +0800</pubDate>
+<category>CVE-2026-159697</category>
+<category>CVE-2026-159626</category>
+<description>简报组：NocoBase CVE-2026-159697（CVSS 3.1 8.8 / 4.0 8.7，12-25 公布）：@nocobase/plugin-file-manager &lt;2.2.65 的 attachments:create 鉴权不当，默认 member 角色用户借 updateAssociationValues=storage 改写本地存储 documentRoot 与 rename 模式、把上传写到任意路径覆盖服务器模块致 RCE，修复 2.2.65，无公开 PoC、无在野利用、未入 KEV，来源：https://feedly.com/cve/CVE-2026-159697 ；HAProxy CVE-2026-159626（CVSS 4.0 8.8 / 3.1 8.2，CVE 12-25 公布）：3.5.0–3.5.1 在 TLS 前端开启 do-ocsp-request 时 ssl_ocsp_create_request_details() 未查长度把 OCSP 请求序列化进定长缓冲致堆溢出，远程客户端可崩 worker、完整性影响有限，未证实可达 RCE；修复 3.5.2（12-23 已发，同批各维护线 3.4.11/3.3.21/3.2.31/3.0.35/2.8.35），无在野利用、未入 KEV，来源：https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-159626/</description>
+<content:encoded><![CDATA[<p>简报组：NocoBase CVE-2026-159697（CVSS 3.1 8.8 / 4.0 8.7，12-25 公布）：@nocobase/plugin-file-manager &lt;2.2.65 的 attachments:create 鉴权不当，默认 member 角色用户借 updateAssociationValues=storage 改写本地存储 documentRoot 与 rename 模式、把上传写到任意路径覆盖服务器模块致 RCE，修复 2.2.65，无公开 PoC、无在野利用、未入 KEV，来源：<a href="https://feedly.com/cve/CVE-2026-159697">https://feedly.com/cve/CVE-2026-159697</a> ；HAProxy CVE-2026-159626（CVSS 4.0 8.8 / 3.1 8.2，CVE 12-25 公布）：3.5.0–3.5.1 在 TLS 前端开启 do-ocsp-request 时 ssl_ocsp_create_request_details() 未查长度把 OCSP 请求序列化进定长缓冲致堆溢出，远程客户端可崩 worker、完整性影响有限，未证实可达 RCE；修复 3.5.2（12-23 已发，同批各维护线 3.4.11/3.3.21/3.2.31/3.0.35/2.8.35），无在野利用、未入 KEV，来源：<a href="https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-159626/">https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-159626/</a></p>]]></content:encoded>
+</item>
 <item>
 <title>PaperCut NG/MF 多个零日已在野利用</title>
 <link>https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html</link>

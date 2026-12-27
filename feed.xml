@@ -6,9 +6,47 @@
 <atom:link href="https://raw.githubusercontent.com/heisukeji/x-rce-poc-feed/main/feed.xml" rel="self" type="application/rss+xml"/>
 <description>每天复查 X 上新出现的远程代码执行（RCE）漏洞和公开 PoC，只收新出现、有来源可核的条目；已报过的不重复，除非有野外利用、新 PoC 等重大进展。PoC 只给链接和适用条件，不含完整利用代码。</description>
 <language>zh-CN</language>
-<lastBuildDate>Sat, 26 Dec 2026 12:29:33 +0800</lastBuildDate>
+<lastBuildDate>Sun, 27 Dec 2026 12:33:44 +0800</lastBuildDate>
 <generator>Muse x-rce-poc-watch</generator>
 <ttl>1440</ttl>
+<item>
+<title>RSA Authentication Manager CVE-2026-103052</title>
+<link>https://forethreat.com/news/rsa-authentication-manager-ct-kip-rce-cve-2026-103052/</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-27:1:3fef398ff5</guid>
+<pubDate>Sun, 27 Dec 2026 12:28:59 +0800</pubDate>
+<category>CVE-2026-103052</category>
+<category>CVE-2026-90436</category>
+<description>RSA Authentication Manager CVE-2026-103052（CVSS 3.1 9.8，CVE 记录 2026-12-25 23:59 UTC 公布）：CT-KIP Web 服务未授权 RCE 链，源于随附 Apache Axis 1.x 缺陷、与 CVE-2026-90436 相关；该服务本就设计为面向不可信网络且无需认证，能触达 Web Tier 即可利用；影响 8.9–8.9 P3、8.8–8.8 P4、8.7–8.7 SP2 P7 及更早版本，修复 8.9 P4 / 8.8 P5 / 8.7 SP2 P8，须主实例、全部副本与全部 Web Tier 一并升级（只升设备、Web Tier 仍旧版仍暴露）；不能立即升级先在 Web Tier 关闭 CT-KIP（Dynamic Seed Provisioning）改用 CTF/.sdtid 分发，或在前面加 WAF/反代按 WSDL 校验 CT-KIP 请求；无公开 PoC、未入 KEV，Previdian 截至 12-26 未见针对该 CVE 的尝试，厂商未说明修复前是否遭利用。来源：https://forethreat.com/news/rsa-authentication-manager-ct-kip-rce-cve-2026-103052/</description>
+<content:encoded><![CDATA[<p>RSA Authentication Manager CVE-2026-103052（CVSS 3.1 9.8，CVE 记录 2026-12-25 23:59 UTC 公布）：CT-KIP Web 服务未授权 RCE 链，源于随附 Apache Axis 1.x 缺陷、与 CVE-2026-90436 相关；该服务本就设计为面向不可信网络且无需认证，能触达 Web Tier 即可利用；影响 8.9–8.9 P3、8.8–8.8 P4、8.7–8.7 SP2 P7 及更早版本，修复 8.9 P4 / 8.8 P5 / 8.7 SP2 P8，须主实例、全部副本与全部 Web Tier 一并升级（只升设备、Web Tier 仍旧版仍暴露）；不能立即升级先在 Web Tier 关闭 CT-KIP（Dynamic Seed Provisioning）改用 CTF/.sdtid 分发，或在前面加 WAF/反代按 WSDL 校验 CT-KIP 请求；无公开 PoC、未入 KEV，Previdian 截至 12-26 未见针对该 CVE 的尝试，厂商未说明修复前是否遭利用。来源：<a href="https://forethreat.com/news/rsa-authentication-manager-ct-kip-rce-cve-2026-103052/">https://forethreat.com/news/rsa-authentication-manager-ct-kip-rce-cve-2026-103052/</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Haivision (Aviwest) Streamhub 两项可串联</title>
+<link>https://pwn.watch/i/haivision-streamhub-jwt-bypass-cmd-injection-cve-2026-150062-150061</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-27:2:82bc2e5cb4</guid>
+<pubDate>Sun, 27 Dec 2026 12:28:58 +0800</pubDate>
+<category>CVE-2026-150062</category>
+<category>CVE-2026-150061</category>
+<description>Haivision (Aviwest) Streamhub 两项可串联（CVE 记录 2026-12-25 23:42 UTC 公布）：CVE-2026-150062（9.8）&lt;4.0.0 硬编码值可伪造管理员 JWT 访问 WebSocket 资源；CVE-2026-150061（9.1）&lt;4.4.9 已认证用户更新 Samba/FTP 密码时输入未中和，可在特定条件下以管理员权限执行任意 Linux 命令——&lt;4.0.0 的旧设备两项叠加即未授权到命令执行；修复统一升 4.4.9+（4.0.0 只修 JWT 一项），管理与 WebSocket 界面勿暴露公网，旧版曾暴露的轮换管理员与 Samba/FTP 凭证；无公开 PoC、无在野利用报告、未入 KEV。来源：https://pwn.watch/i/haivision-streamhub-jwt-bypass-cmd-injection-cve-2026-150062-150061</description>
+<content:encoded><![CDATA[<p>Haivision (Aviwest) Streamhub 两项可串联（CVE 记录 2026-12-25 23:42 UTC 公布）：CVE-2026-150062（9.8）&lt;4.0.0 硬编码值可伪造管理员 JWT 访问 WebSocket 资源；CVE-2026-150061（9.1）&lt;4.4.9 已认证用户更新 Samba/FTP 密码时输入未中和，可在特定条件下以管理员权限执行任意 Linux 命令——&lt;4.0.0 的旧设备两项叠加即未授权到命令执行；修复统一升 4.4.9+（4.0.0 只修 JWT 一项），管理与 WebSocket 界面勿暴露公网，旧版曾暴露的轮换管理员与 Samba/FTP 凭证；无公开 PoC、无在野利用报告、未入 KEV。来源：<a href="https://pwn.watch/i/haivision-streamhub-jwt-bypass-cmd-injection-cve-2026-150062-150061">https://pwn.watch/i/haivision-streamhub-jwt-bypass-cmd-injection-cve-2026-150062-150061</a></p>]]></content:encoded>
+</item>
+<item>
+<title>imperia CMS CVE-2026-110355 未授权 SSTI 到 RCE</title>
+<link>https://www.rcesecurity.com/advisories/cve-2026-110355/</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-27:3:d5ef6d84af</guid>
+<pubDate>Sun, 27 Dec 2026 12:28:57 +0800</pubDate>
+<category>CVE-2026-110355</category>
+<description>imperia CMS CVE-2026-110355 未授权 SSTI 到 RCE（CVSS 4.0 9.2，研究员评 10.0；补报：RCE Security 公告与公开 PoC 2026-10-20 已出、CVE 记录 12-25 23:23 UTC 才公布，此前轮次漏报）：未授权 cgi-bin/site_active.pl 把请求参数直传 Imperia::SiteActive-&gt;process，TEMPLATE 参数特制 {SITE_ACTIVE} 值逃出 include 包装进入后转换管线，服务器有 PHP 二进制时可借 PHPExec 转换器执行命令；仅 CGI 模式且启用该脚本的安装受影响，影响 &lt;11.8.0（研究员口径 ≤11.7.2），修复 11.8.0（升级时移除该脚本），不能立即升级先在 Web 服务器/WAF 阻断或限制 site_active.pl 外部访问；公开 PoC 在研究员公告内，无确认在野利用、未入 KEV。PoC/公告：https://www.rcesecurity.com/advisories/cve-2026-110355/</description>
+<content:encoded><![CDATA[<p>imperia CMS CVE-2026-110355 未授权 SSTI 到 RCE（CVSS 4.0 9.2，研究员评 10.0；补报：RCE Security 公告与公开 PoC 2026-10-20 已出、CVE 记录 12-25 23:23 UTC 才公布，此前轮次漏报）：未授权 cgi-bin/site_active.pl 把请求参数直传 Imperia::SiteActive-&gt;process，TEMPLATE 参数特制 {SITE_ACTIVE} 值逃出 include 包装进入后转换管线，服务器有 PHP 二进制时可借 PHPExec 转换器执行命令；仅 CGI 模式且启用该脚本的安装受影响，影响 &lt;11.8.0（研究员口径 ≤11.7.2），修复 11.8.0（升级时移除该脚本），不能立即升级先在 Web 服务器/WAF 阻断或限制 site_active.pl 外部访问；公开 PoC 在研究员公告内，无确认在野利用、未入 KEV。PoC/公告：<a href="https://www.rcesecurity.com/advisories/cve-2026-110355/">https://www.rcesecurity.com/advisories/cve-2026-110355/</a></p>]]></content:encoded>
+</item>
+<item>
+<title>简报组</title>
+<link>https://pwn.watch/i/kotori-http-export-eval-rce-cve-2026-160222</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-27:4:4267f3b630</guid>
+<pubDate>Sun, 27 Dec 2026 12:28:56 +0800</pubDate>
+<category>CVE-2026-160222</category>
+<description>简报组：Kotori CVE-2026-160222（CVSS 3.1 9.8 / 4.0 9.3，2026-12-26 公布）：daq-tools Kotori ≤0.29.1 的 get_timedelta() eval 注入，未授权向 HTTP 导出端点的 from/to 参数（或 PNG plot theme 参数）塞非日期特制值即可 as 服务账号执行任意 Python；上游 12-26 已提交修复 commit dc2984d，但 PyPI 最新仍为受影响的 0.29.1、无带修复的正式版，暂须限制该服务网络可达范围或自取修复提交；无公开 PoC 索引、无在野利用、未入 KEV，来源：https://pwn.watch/i/kotori-http-export-eval-rce-cve-2026-160222</description>
+<content:encoded><![CDATA[<p>简报组：Kotori CVE-2026-160222（CVSS 3.1 9.8 / 4.0 9.3，2026-12-26 公布）：daq-tools Kotori ≤0.29.1 的 get_timedelta() eval 注入，未授权向 HTTP 导出端点的 from/to 参数（或 PNG plot theme 参数）塞非日期特制值即可 as 服务账号执行任意 Python；上游 12-26 已提交修复 commit dc2984d，但 PyPI 最新仍为受影响的 0.29.1、无带修复的正式版，暂须限制该服务网络可达范围或自取修复提交；无公开 PoC 索引、无在野利用、未入 KEV，来源：<a href="https://pwn.watch/i/kotori-http-export-eval-rce-cve-2026-160222">https://pwn.watch/i/kotori-http-export-eval-rce-cve-2026-160222</a></p>]]></content:encoded>
+</item>
 <item>
 <title>Adminer 未授权 RCE GHSA-ppcf-545x-q33p</title>
 <link>https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html</link>

@@ -6,9 +6,46 @@
 <atom:link href="https://raw.githubusercontent.com/heisukeji/x-rce-poc-feed/main/feed.xml" rel="self" type="application/rss+xml"/>
 <description>每天复查 X 上新出现的远程代码执行（RCE）漏洞和公开 PoC，只收新出现、有来源可核的条目；已报过的不重复，除非有野外利用、新 PoC 等重大进展。PoC 只给链接和适用条件，不含完整利用代码。</description>
 <language>zh-CN</language>
-<lastBuildDate>Sun, 27 Dec 2026 12:33:44 +0800</lastBuildDate>
+<lastBuildDate>Mon, 28 Dec 2026 12:29:46 +0800</lastBuildDate>
 <generator>Muse x-rce-poc-watch</generator>
 <ttl>1440</ttl>
+<item>
+<title>HaloPSA「Halo2Shell」未授权 RCE 零日</title>
+<link>https://forethreat.com/news/halopsa-halo2shell-unauthenticated-rce-dec-2026/</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-28:1:16decfd6ec</guid>
+<pubDate>Mon, 28 Dec 2026 12:28:59 +0800</pubDate>
+<description>HaloPSA「Halo2Shell」未授权 RCE 零日（无 CVE，研究员评 9.8，2026-12-27 20:35 UTC 公开完整利用链）：匿名请求工单创建端点绕鉴权执行攻击者 SQL、铸造管理员 API 密钥、经邮件模板预览触发代码执行，特定权限/设置下可至 NT AUTHORITY\SYSTEM，否则为 IIS 应用池账号；研究员在 HaloPSA 2.250.112（数据库 2250）验证，厂商尚未公布完整受影响版本清单；Halo 12-27 21:39 UTC 对托管平台加 WAF 规则、22:37 UTC 起将全部托管实例下线，12-28 00:03 UTC 称原漏洞已修并验证、01:34 UTC 称其余关键漏洞补丁已构建、目标 04:00 UTC 前发布含修复版本（截至本轮未见已发布版本号）；自托管（含测试/UAT）厂商与 Huntress 均建议先下线，不能下线先 WAF 阻断 POST /api/tickets 与 POST /api/kbarticle/vote，并排查未知 HALOPSA-OP-* API 应用、管理员改密与 IIS 日志；Huntress 截至发稿未观测在野利用，未入 KEV。来源：https://forethreat.com/news/halopsa-halo2shell-unauthenticated-rce-dec-2026/</description>
+<content:encoded><![CDATA[<p>HaloPSA「Halo2Shell」未授权 RCE 零日（无 CVE，研究员评 9.8，2026-12-27 20:35 UTC 公开完整利用链）：匿名请求工单创建端点绕鉴权执行攻击者 SQL、铸造管理员 API 密钥、经邮件模板预览触发代码执行，特定权限/设置下可至 NT AUTHORITY\SYSTEM，否则为 IIS 应用池账号；研究员在 HaloPSA 2.250.112（数据库 2250）验证，厂商尚未公布完整受影响版本清单；Halo 12-27 21:39 UTC 对托管平台加 WAF 规则、22:37 UTC 起将全部托管实例下线，12-28 00:03 UTC 称原漏洞已修并验证、01:34 UTC 称其余关键漏洞补丁已构建、目标 04:00 UTC 前发布含修复版本（截至本轮未见已发布版本号）；自托管（含测试/UAT）厂商与 Huntress 均建议先下线，不能下线先 WAF 阻断 POST /api/tickets 与 POST /api/kbarticle/vote，并排查未知 HALOPSA-OP-* API 应用、管理员改密与 IIS 日志；Huntress 截至发稿未观测在野利用，未入 KEV。来源：<a href="https://forethreat.com/news/halopsa-halo2shell-unauthenticated-rce-dec-2026/">https://forethreat.com/news/halopsa-halo2shell-unauthenticated-rce-dec-2026/</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Apache ActiveMQ Classic CVE-2026-149118 未授权 RCE</title>
+<link>https://forethreat.com/news/apache-activemq-cve-2026-149118-websocket-unauthenticated-rce/</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-28:2:61bb9c2842</guid>
+<pubDate>Mon, 28 Dec 2026 12:28:58 +0800</pubDate>
+<category>CVE-2026-149118</category>
+<description>Apache ActiveMQ Classic CVE-2026-149118 未授权 RCE（Apache 评 Critical，CVE 记录暂无 CVSS 分数，2026-12-26 17:19 UTC 公告、CVE 记录 12-27 公布）：WebSocket 子协议协商未限制 transport-factory 选择，能触达已启用 WS/WSS 连接器的未授权攻击者借特制 HTTP upgrade 请求让 broker 加载攻击者控制的配置、以 broker 进程权限执行代码，处理发生在鉴权之前；影响 5.14.0–&lt;5.19.13 与 6.0.0–&lt;6.4.1，修复 5.19.13 / 6.4.1（12-25 已发）；标准配置默认关 WebSocket，但 5.19.6/6.2.5 及更早默认配置曾开启并监听 61614 全接口，沿用旧配置升级者须核查 activemq.xml；无公开 PoC、无在野利用报告、未入 KEV。同周末 Apache 另公布 16 个 ActiveMQ Classic CVE，同升修复版覆盖。来源：https://forethreat.com/news/apache-activemq-cve-2026-149118-websocket-unauthenticated-rce/</description>
+<content:encoded><![CDATA[<p>Apache ActiveMQ Classic CVE-2026-149118 未授权 RCE（Apache 评 Critical，CVE 记录暂无 CVSS 分数，2026-12-26 17:19 UTC 公告、CVE 记录 12-27 公布）：WebSocket 子协议协商未限制 transport-factory 选择，能触达已启用 WS/WSS 连接器的未授权攻击者借特制 HTTP upgrade 请求让 broker 加载攻击者控制的配置、以 broker 进程权限执行代码，处理发生在鉴权之前；影响 5.14.0–&lt;5.19.13 与 6.0.0–&lt;6.4.1，修复 5.19.13 / 6.4.1（12-25 已发）；标准配置默认关 WebSocket，但 5.19.6/6.2.5 及更早默认配置曾开启并监听 61614 全接口，沿用旧配置升级者须核查 activemq.xml；无公开 PoC、无在野利用报告、未入 KEV。同周末 Apache 另公布 16 个 ActiveMQ Classic CVE，同升修复版覆盖。来源：<a href="https://forethreat.com/news/apache-activemq-cve-2026-149118-websocket-unauthenticated-rce/">https://forethreat.com/news/apache-activemq-cve-2026-149118-websocket-unauthenticated-rce/</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Windows Kerberos CVE-2026-132566 出现公开 PoC</title>
+<link>https://sploitus.com/exploit?id=C3F99AA9-1F04-5419-A527-635E78286965</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-28:3:7b44df549d</guid>
+<pubDate>Mon, 28 Dec 2026 12:28:57 +0800</pubDate>
+<category>CVE-2026-132566</category>
+<description>Windows Kerberos CVE-2026-132566 出现公开 PoC（重大进展，12-09 报时无 PoC）：9.8，微软 12-08 补丁日披露的未授权 RCE；2026-12-27 公开的 PoC 实际只演示拒绝服务——一至两个 Kerberos 包触发 KDC 解密路径长度下溢、LSASS 崩溃、域控重启，未达成代码执行，且 CVE 归属为作者按 12 月补丁 diff 推断；触发需 KDC 仍接受加密类型 -128、能触达 KDC，并有免预认证账号名或任一域账号密钥，仅在 Windows Server 2022 实验室验证；11 月更新已拒绝 -128 可挡此 PoC，12 月累积更新做真正的长度检查修复（Server 2025 KB5134635 / 2022 KB5133464 / 2019 KB5134640 / 2016 KB5134786）；无在野利用、未入 KEV。PoC 索引：https://sploitus.com/exploit?id=C3F99AA9-1F04-5419-A527-635E78286965 来源：https://blog.ostorlab.co/windows-kerberos-domain-controller-dos-cve-2026-132566.html</description>
+<content:encoded><![CDATA[<p>Windows Kerberos CVE-2026-132566 出现公开 PoC（重大进展，12-09 报时无 PoC）：9.8，微软 12-08 补丁日披露的未授权 RCE；2026-12-27 公开的 PoC 实际只演示拒绝服务——一至两个 Kerberos 包触发 KDC 解密路径长度下溢、LSASS 崩溃、域控重启，未达成代码执行，且 CVE 归属为作者按 12 月补丁 diff 推断；触发需 KDC 仍接受加密类型 -128、能触达 KDC，并有免预认证账号名或任一域账号密钥，仅在 Windows Server 2022 实验室验证；11 月更新已拒绝 -128 可挡此 PoC，12 月累积更新做真正的长度检查修复（Server 2025 KB5134635 / 2022 KB5133464 / 2019 KB5134640 / 2016 KB5134786）；无在野利用、未入 KEV。PoC 索引：<a href="https://sploitus.com/exploit?id=C3F99AA9-1F04-5419-A527-635E78286965">https://sploitus.com/exploit?id=C3F99AA9-1F04-5419-A527-635E78286965</a> 来源：<a href="https://blog.ostorlab.co/windows-kerberos-domain-controller-dos-cve-2026-132566.html">https://blog.ostorlab.co/windows-kerberos-domain-controller-dos-cve-2026-132566.html</a></p>]]></content:encoded>
+</item>
+<item>
+<title>简报组</title>
+<link>https://patchticker.com/en/i/CVE-2026-160639</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-28:4:4267f3b630</guid>
+<pubDate>Mon, 28 Dec 2026 12:28:56 +0800</pubDate>
+<category>CVE-2026-160639</category>
+<category>CVE-2026-160185</category>
+<category>CVE-2026-160184</category>
+<description>简报组：Skyhook Radar CVE-2026-160639（CVSS 4.0 9.4，CVE 记录 2026-12-27 23:15 UTC 公布）：Radar 1.4.4–&lt;1.21.5 在 Cluster API 连接时未校验 kubeconfig Secret 中的 exec 插件，能编辑 Secrets 者可让运维人员点击 Connect 时在其工作站执行命令、暴露 kubeconfig 与云凭证，修复 1.21.5；12-28 出现差分 lab PoC（googlesky/CVE-2026-160639，模型化复现、非真实集群利用），无在野利用、未入 KEV，来源：https://patchticker.com/en/i/CVE-2026-160639 ；HestiaCP CVE-2026-160185（CVSS 3.1 9.9 / 4.0 8.6）与 CVE-2026-160184（3.1 8.8 / 4.0 7.4，CVE 记录 12-27 公布，补报：厂商公告 11-08 已出）：1.10.0–1.10.5 低权已登录用户经 v-change-web-domain-ftp-path 的 ftp_path（须有 web 域名与 FTP 账号）以 root 执行命令、经 v-delete-user-ssh-key 的 keyid 注入命令，修复 1.10.6（现行建议直升更新版），公开 exploit 已有，无在野利用确认、未入 KEV，来源：https://patchticker.com/en/i/CVE-2026-160184</description>
+<content:encoded><![CDATA[<p>简报组：Skyhook Radar CVE-2026-160639（CVSS 4.0 9.4，CVE 记录 2026-12-27 23:15 UTC 公布）：Radar 1.4.4–&lt;1.21.5 在 Cluster API 连接时未校验 kubeconfig Secret 中的 exec 插件，能编辑 Secrets 者可让运维人员点击 Connect 时在其工作站执行命令、暴露 kubeconfig 与云凭证，修复 1.21.5；12-28 出现差分 lab PoC（googlesky/CVE-2026-160639，模型化复现、非真实集群利用），无在野利用、未入 KEV，来源：<a href="https://patchticker.com/en/i/CVE-2026-160639">https://patchticker.com/en/i/CVE-2026-160639</a> ；HestiaCP CVE-2026-160185（CVSS 3.1 9.9 / 4.0 8.6）与 CVE-2026-160184（3.1 8.8 / 4.0 7.4，CVE 记录 12-27 公布，补报：厂商公告 11-08 已出）：1.10.0–1.10.5 低权已登录用户经 v-change-web-domain-ftp-path 的 ftp_path（须有 web 域名与 FTP 账号）以 root 执行命令、经 v-delete-user-ssh-key 的 keyid 注入命令，修复 1.10.6（现行建议直升更新版），公开 exploit 已有，无在野利用确认、未入 KEV，来源：<a href="https://patchticker.com/en/i/CVE-2026-160184">https://patchticker.com/en/i/CVE-2026-160184</a></p>]]></content:encoded>
+</item>
 <item>
 <title>RSA Authentication Manager CVE-2026-103052</title>
 <link>https://forethreat.com/news/rsa-authentication-manager-ct-kip-rce-cve-2026-103052/</link>

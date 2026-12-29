@@ -6,9 +6,90 @@
 <atom:link href="https://raw.githubusercontent.com/heisukeji/x-rce-poc-feed/main/feed.xml" rel="self" type="application/rss+xml"/>
 <description>每天复查 X 上新出现的远程代码执行（RCE）漏洞和公开 PoC，只收新出现、有来源可核的条目；已报过的不重复，除非有野外利用、新 PoC 等重大进展。PoC 只给链接和适用条件，不含完整利用代码。</description>
 <language>zh-CN</language>
-<lastBuildDate>Mon, 28 Dec 2026 17:13:10 +0800</lastBuildDate>
+<lastBuildDate>Tue, 29 Dec 2026 12:31:31 +0800</lastBuildDate>
 <generator>Muse x-rce-poc-watch</generator>
 <ttl>1440</ttl>
+<item>
+<title>HaloPSA「Halo2Shell」已确认在野利用并获 CVE 编号</title>
+<link>https://www.huntress.com/blog/halo2shell-halopsa</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-29:1:b3db856787</guid>
+<pubDate>Tue, 29 Dec 2026 12:28:59 +0800</pubDate>
+<category>CVE-2026-160777</category>
+<category>CVE-2026-160778</category>
+<description>HaloPSA「Halo2Shell」已确认在野利用并获 CVE 编号（重大进展，12-28 报时无 CVE、未观测利用、修复版未公布）：CVE-2026-160777（CVSS 3.1 9.8 / 4.0 9.3，匿名工单端点绕鉴权执行 SQL、铸管理员 API 密钥链至代码执行）与 CVE-2026-160778（知识库投票端点缺授权，需特定反馈设置）于 2026-12-28 21:24/21:25 UTC 由 VulnCheck 公布；影响 stable &lt;2.250.115、beta 2.251.0–&lt;2.264.9，修复 2.250.115 / 2.264.9，托管实例 12-28 06:25 UTC 已全部打补丁恢复；Huntress 12-28 08:47 UTC 起观测到主动利用（至少 1 个组织受影响），Halo 15:58 UTC 确认未打补丁的自托管实例已被利用，并发布 IoC 自查指引；未入 CISA KEV。自托管须先下线打补丁并排查未知 HALOPSA-OP-* API 应用与 IIS 日志，升级不清除已入侵。来源：https://www.huntress.com/blog/halo2shell-halopsa</description>
+<content:encoded><![CDATA[<p>HaloPSA「Halo2Shell」已确认在野利用并获 CVE 编号（重大进展，12-28 报时无 CVE、未观测利用、修复版未公布）：CVE-2026-160777（CVSS 3.1 9.8 / 4.0 9.3，匿名工单端点绕鉴权执行 SQL、铸管理员 API 密钥链至代码执行）与 CVE-2026-160778（知识库投票端点缺授权，需特定反馈设置）于 2026-12-28 21:24/21:25 UTC 由 VulnCheck 公布；影响 stable &lt;2.250.115、beta 2.251.0–&lt;2.264.9，修复 2.250.115 / 2.264.9，托管实例 12-28 06:25 UTC 已全部打补丁恢复；Huntress 12-28 08:47 UTC 起观测到主动利用（至少 1 个组织受影响），Halo 15:58 UTC 确认未打补丁的自托管实例已被利用，并发布 IoC 自查指引；未入 CISA KEV。自托管须先下线打补丁并排查未知 HALOPSA-OP-* API 应用与 IIS 日志，升级不清除已入侵。来源：<a href="https://www.huntress.com/blog/halo2shell-halopsa">https://www.huntress.com/blog/halo2shell-halopsa</a></p>]]></content:encoded>
+</item>
+<item>
+<title>PaperCut NG/MF 修复与 7 个 CVE 公布</title>
+<link>http://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-29:2:0aea4de1f5</guid>
+<pubDate>Tue, 29 Dec 2026 12:28:58 +0800</pubDate>
+<category>CVE-2026-160619</category>
+<category>CVE-2026-160620</category>
+<category>CVE-2026-160621</category>
+<category>CVE-2026-160616</category>
+<category>CVE-2026-160617</category>
+<category>CVE-2026-150054</category>
+<category>CVE-2026-160618</category>
+<description>PaperCut NG/MF 修复与 7 个 CVE 公布（重大进展，12-25 报时无 CVE、修复定于 12-28 23:00 UTC）：26.0.8 / 25.0.15 已按时发布，攻击者串联至多 4 个漏洞在 Application Server 远程执行代码、已确认少量互联网可达服务器遭定向攻击；最高 CVE-2026-160619（CVSS 4.0 9.2，MF Java 反序列化 RCE，需能把特制文件写入敏感位置）与 CVE-2026-160620（9.2，Unicode 用户名归一化提管理员），其余 CVE-2026-160621（7.5）、CVE-2026-160616（7.1）、CVE-2026-160617（7.1）、CVE-2026-150054（6.3）、CVE-2026-160618（5.9）；全部 NG/MF 版本受影响，26.x ≤26.0.7 升 26.0.8、25.x ≤25.0.14 升 25.0.15 或 26.0.8（Linux/macOS 优先 26.0.8）、24.x 及更早无修复须升 26.0.8；无公开 PoC、未入 KEV。来源：http://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html</description>
+<content:encoded><![CDATA[<p>PaperCut NG/MF 修复与 7 个 CVE 公布（重大进展，12-25 报时无 CVE、修复定于 12-28 23:00 UTC）：26.0.8 / 25.0.15 已按时发布，攻击者串联至多 4 个漏洞在 Application Server 远程执行代码、已确认少量互联网可达服务器遭定向攻击；最高 CVE-2026-160619（CVSS 4.0 9.2，MF Java 反序列化 RCE，需能把特制文件写入敏感位置）与 CVE-2026-160620（9.2，Unicode 用户名归一化提管理员），其余 CVE-2026-160621（7.5）、CVE-2026-160616（7.1）、CVE-2026-160617（7.1）、CVE-2026-150054（6.3）、CVE-2026-160618（5.9）；全部 NG/MF 版本受影响，26.x ≤26.0.7 升 26.0.8、25.x ≤25.0.14 升 25.0.15 或 26.0.8（Linux/macOS 优先 26.0.8）、24.x 及更早无修复须升 26.0.8；无公开 PoC、未入 KEV。来源：<a href="http://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html">http://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html</a></p>]]></content:encoded>
+</item>
+<item>
+<title>CISA KEV 12-28 新增三项</title>
+<link>https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-29:3:b25afc3dba</guid>
+<pubDate>Tue, 29 Dec 2026 12:28:57 +0800</pubDate>
+<category>CVE-2026-139968</category>
+<category>CVE-2026-152654</category>
+<category>CVE-2026-155261</category>
+<description>CISA KEV 12-28 新增三项（目录 2026.12.28、1,870 条，联邦期限均为 12-31）：Movable Type CVE-2026-139968（9.8/9.3，未授权 Perl 代码执行，12-25 已报确认在野利用，现入 KEV 并需 forensic triage，修复 9.3.3/9.0.13/8.8.9）；SonicWall SMA 1000 CVE-2026-152654（9.8，管理 REST API 认证绕过，12-19 报时仅疑似利用尝试，现确认在野利用入 KEV、需 forensic triage，修复 12.4.3-04052）；Rocket Terminal Emulator Web Edition CVE-2026-155261（7.2，非 RCE 本体附注：未授权经 WebSocket 把服务器当 TCP 代理连内网，厂商 12-16 已报利用、12-22 修复 RTE Web 与 WDM 10.3.1.5，升级后仍须轮换会话中保存的主机凭证）。来源：https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog</description>
+<content:encoded><![CDATA[<p>CISA KEV 12-28 新增三项（目录 2026.12.28、1,870 条，联邦期限均为 12-31）：Movable Type CVE-2026-139968（9.8/9.3，未授权 Perl 代码执行，12-25 已报确认在野利用，现入 KEV 并需 forensic triage，修复 9.3.3/9.0.13/8.8.9）；SonicWall SMA 1000 CVE-2026-152654（9.8，管理 REST API 认证绕过，12-19 报时仅疑似利用尝试，现确认在野利用入 KEV、需 forensic triage，修复 12.4.3-04052）；Rocket Terminal Emulator Web Edition CVE-2026-155261（7.2，非 RCE 本体附注：未授权经 WebSocket 把服务器当 TCP 代理连内网，厂商 12-16 已报利用、12-22 修复 RTE Web 与 WDM 10.3.1.5，升级后仍须轮换会话中保存的主机凭证）。来源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog">https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Cacti 未授权创建管理员</title>
+<link>https://forethreat.com/news/cacti-ghsa-qpc4-4j9q-wc9g-unauthenticated-admin-bypass-dec-2026/</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-29:4:196090e916</guid>
+<pubDate>Tue, 29 Dec 2026 12:28:56 +0800</pubDate>
+<description>Cacti 未授权创建管理员（GHSA-qpc4-4j9q-wc9g，CVSS 3.1 9.8，暂无 CVE，补报：公告 2026-12-27 21:40 UTC、昨日轮次漏报）：Cacti 1.2.0–1.2.31 在 nginx 未校验 PHP 文件存在即转 PHP-FPM 时，访客可绕登录打开用户管理页创建永久管理员账号（公告未声称直接命令执行）；官方公告含 PoC，公开检测/利用仓库 Christbowel/GHSA-qpc4-4j9q-wc9g-POC 建于 12-28 07:33 UTC；暂无修复版，须给每个 nginx PHP location 加文件存在校验（try_files $uri =404 等）或设 cgi.fix_pathinfo=0，并排查未知管理员账号；无确认在野利用、未入 KEV。来源：https://forethreat.com/news/cacti-ghsa-qpc4-4j9q-wc9g-unauthenticated-admin-bypass-dec-2026/</description>
+<content:encoded><![CDATA[<p>Cacti 未授权创建管理员（GHSA-qpc4-4j9q-wc9g，CVSS 3.1 9.8，暂无 CVE，补报：公告 2026-12-27 21:40 UTC、昨日轮次漏报）：Cacti 1.2.0–1.2.31 在 nginx 未校验 PHP 文件存在即转 PHP-FPM 时，访客可绕登录打开用户管理页创建永久管理员账号（公告未声称直接命令执行）；官方公告含 PoC，公开检测/利用仓库 Christbowel/GHSA-qpc4-4j9q-wc9g-POC 建于 12-28 07:33 UTC；暂无修复版，须给每个 nginx PHP location 加文件存在校验（try_files $uri =404 等）或设 cgi.fix_pathinfo=0，并排查未知管理员账号；无确认在野利用、未入 KEV。来源：<a href="https://forethreat.com/news/cacti-ghsa-qpc4-4j9q-wc9g-unauthenticated-admin-bypass-dec-2026/">https://forethreat.com/news/cacti-ghsa-qpc4-4j9q-wc9g-unauthenticated-admin-bypass-dec-2026/</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Apache ActiveMQ Classic CVE-2026-149118 出现公开 PoC</title>
+<link>https://www.ryuslog.com/blog/activemq-cve-2026-149118-websocket-subprotocol-transport-factory-unauthenticated-rce-5-19-13-6-4-1</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-29:5:0602d6d587</guid>
+<pubDate>Tue, 29 Dec 2026 12:28:55 +0800</pubDate>
+<category>CVE-2026-149118</category>
+<description>Apache ActiveMQ Classic CVE-2026-149118 出现公开 PoC（进展更新，12-28 报时无公开 PoC）：Christbowel/CVE-2026-149118-POC 于 2026-12-28 07:58 UTC 发布，含检测探针与利用脚本，作者自述 lab 中 5.19.5 容器内拿到 root、5.19.13 返回 400，未独立验证；影响 5.14.0–&lt;5.19.13 与 6.0.0–&lt;6.4.1 且须启用可达 WS/WSS 连接器，修复 5.19.13 / 6.4.1；无在野利用报告、未入 KEV。来源：https://www.ryuslog.com/blog/activemq-cve-2026-149118-websocket-subprotocol-transport-factory-unauthenticated-rce-5-19-13-6-4-1</description>
+<content:encoded><![CDATA[<p>Apache ActiveMQ Classic CVE-2026-149118 出现公开 PoC（进展更新，12-28 报时无公开 PoC）：Christbowel/CVE-2026-149118-POC 于 2026-12-28 07:58 UTC 发布，含检测探针与利用脚本，作者自述 lab 中 5.19.5 容器内拿到 root、5.19.13 返回 400，未独立验证；影响 5.14.0–&lt;5.19.13 与 6.0.0–&lt;6.4.1 且须启用可达 WS/WSS 连接器，修复 5.19.13 / 6.4.1；无在野利用报告、未入 KEV。来源：<a href="https://www.ryuslog.com/blog/activemq-cve-2026-149118-websocket-subprotocol-transport-factory-unauthenticated-rce-5-19-13-6-4-1">https://www.ryuslog.com/blog/activemq-cve-2026-149118-websocket-subprotocol-transport-factory-unauthenticated-rce-5-19-13-6-4-1</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Nu Html Checker 获 CVE 编号并出现 PoC 仓库</title>
+<link>https://patchticker.com/en/i/CVE-2026-161211</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-29:6:161cabb3fa</guid>
+<pubDate>Tue, 29 Dec 2026 12:28:54 +0800</pubDate>
+<category>CVE-2026-161211</category>
+<description>Nu Html Checker 获 CVE 编号并出现 PoC 仓库（进展附注，12-23 报时无 CVE、无公开 PoC）：CVE-2026-161211（CVSS 3.1 9.8）于 2026-12-28 公布，&lt;26.12.22 的 Web 服务部署未授权经请求指定 schema 致命令执行/本地文件读，修复 26.12.22；PoC 仓库 googlesky/CVE-2026-161211 已被索引、未独立验证；W3C 12-19 入侵为已报事实，未入 KEV。来源：https://patchticker.com/en/i/CVE-2026-161211</description>
+<content:encoded><![CDATA[<p>Nu Html Checker 获 CVE 编号并出现 PoC 仓库（进展附注，12-23 报时无 CVE、无公开 PoC）：CVE-2026-161211（CVSS 3.1 9.8）于 2026-12-28 公布，&lt;26.12.22 的 Web 服务部署未授权经请求指定 schema 致命令执行/本地文件读，修复 26.12.22；PoC 仓库 googlesky/CVE-2026-161211 已被索引、未独立验证；W3C 12-19 入侵为已报事实，未入 KEV。来源：<a href="https://patchticker.com/en/i/CVE-2026-161211">https://patchticker.com/en/i/CVE-2026-161211</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Grafana CVE-2026-142621 出现公开崩溃 PoC</title>
+<link>https://github.com/Christbowel/CVE-2026-142621-POC</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-29:7:01066bf5f7</guid>
+<pubDate>Tue, 29 Dec 2026 12:28:53 +0800</pubDate>
+<category>CVE-2026-142621</category>
+<description>Grafana CVE-2026-142621 出现公开崩溃 PoC（补报：12-24 报时称无公开 PoC）：Christbowel/CVE-2026-142621-POC 建于 2026-12-24，Viewer（或开启匿名 Viewer 时未授权访客）借 SQL Expressions 竞态在 13.4.0 可靠崩服务，作者明确未达成代码执行链，RCE 仍为厂商评估；修复 12.4.18/13.0.16/13.1.13/13.2.9/13.3.4/13.4.1；无在野利用、未入 KEV。PoC：https://github.com/Christbowel/CVE-2026-142621-POC</description>
+<content:encoded><![CDATA[<p>Grafana CVE-2026-142621 出现公开崩溃 PoC（补报：12-24 报时称无公开 PoC）：Christbowel/CVE-2026-142621-POC 建于 2026-12-24，Viewer（或开启匿名 Viewer 时未授权访客）借 SQL Expressions 竞态在 13.4.0 可靠崩服务，作者明确未达成代码执行链，RCE 仍为厂商评估；修复 12.4.18/13.0.16/13.1.13/13.2.9/13.3.4/13.4.1；无在野利用、未入 KEV。PoC：<a href="https://github.com/Christbowel/CVE-2026-142621-POC">https://github.com/Christbowel/CVE-2026-142621-POC</a></p>]]></content:encoded>
+</item>
+<item>
+<title>简报组</title>
+<link>https://thecyberdef.com/critical-papercut-smtp-flaw-cve-2026-160657-allows-unauthenticated-rce-via-rules-api/</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-29:8:4267f3b630</guid>
+<pubDate>Tue, 29 Dec 2026 12:28:52 +0800</pubDate>
+<category>CVE-2026-160657</category>
+<category>CVE-2026-145930</category>
+<description>简报组：Papercut SMTP CVE-2026-160657（CVSS 4.0 9.3，CVE 记录 2026-12-28 公布）：开源邮件捕获开发工具 8.0.0–&lt;8.1.1 的 Rules API 缺鉴权，未授权写持久邮件处理规则致代码执行，修复 8.1.1，无在野利用、未入 KEV，来源：https://thecyberdef.com/critical-papercut-smtp-flaw-cve-2026-160657-allows-unauthenticated-rce-via-rules-api/ ；Linux kTLS「Dirty Wrap」CVE-2026-145930（7.8，本地提权非远程 RCE，补报：12-16 公开 exploit、此前轮次漏报）：普通本地用户/容器可改只读文件页缓存提 root，CERT Polska 12-23 警告已在野利用，修复 stable 6.1.195/6.6.165/6.12.122/6.18.68/7.3.9 及各发行版内核（Ubuntu 截至 12-27 仍在修），未入 KEV，来源：https://linuxupdates.org/article/dirty-wrap-linux-kernel-root-exploited-cve-2026-145930</description>
+<content:encoded><![CDATA[<p>简报组：Papercut SMTP CVE-2026-160657（CVSS 4.0 9.3，CVE 记录 2026-12-28 公布）：开源邮件捕获开发工具 8.0.0–&lt;8.1.1 的 Rules API 缺鉴权，未授权写持久邮件处理规则致代码执行，修复 8.1.1，无在野利用、未入 KEV，来源：<a href="https://thecyberdef.com/critical-papercut-smtp-flaw-cve-2026-160657-allows-unauthenticated-rce-via-rules-api/">https://thecyberdef.com/critical-papercut-smtp-flaw-cve-2026-160657-allows-unauthenticated-rce-via-rules-api/</a> ；Linux kTLS「Dirty Wrap」CVE-2026-145930（7.8，本地提权非远程 RCE，补报：12-16 公开 exploit、此前轮次漏报）：普通本地用户/容器可改只读文件页缓存提 root，CERT Polska 12-23 警告已在野利用，修复 stable 6.1.195/6.6.165/6.12.122/6.18.68/7.3.9 及各发行版内核（Ubuntu 截至 12-27 仍在修），未入 KEV，来源：<a href="https://linuxupdates.org/article/dirty-wrap-linux-kernel-root-exploited-cve-2026-145930">https://linuxupdates.org/article/dirty-wrap-linux-kernel-root-exploited-cve-2026-145930</a></p>]]></content:encoded>
+</item>
 <item>
 <title>HaloPSA「Halo2Shell」未授权 RCE 零日</title>
 <link>https://forethreat.com/news/halopsa-halo2shell-unauthenticated-rce-dec-2026/</link>

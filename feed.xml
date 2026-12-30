@@ -6,9 +6,67 @@
 <atom:link href="https://raw.githubusercontent.com/heisukeji/x-rce-poc-feed/main/feed.xml" rel="self" type="application/rss+xml"/>
 <description>每天复查 X 上新出现的远程代码执行（RCE）漏洞和公开 PoC，只收新出现、有来源可核的条目；已报过的不重复，除非有野外利用、新 PoC 等重大进展。PoC 只给链接和适用条件，不含完整利用代码。</description>
 <language>zh-CN</language>
-<lastBuildDate>Tue, 29 Dec 2026 12:31:31 +0800</lastBuildDate>
+<lastBuildDate>Wed, 30 Dec 2026 12:29:22 +0800</lastBuildDate>
 <generator>Muse x-rce-poc-watch</generator>
 <ttl>1440</ttl>
+<item>
+<title>ByteDance UI-TARS MCP CVE-2026-81735 已在野利用且 npm 无修复</title>
+<link>https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-30:1:f801e820d4</guid>
+<pubDate>Wed, 30 Dec 2026 12:28:59 +0800</pubDate>
+<category>CVE-2026-81735</category>
+<description>ByteDance UI-TARS MCP CVE-2026-81735 已在野利用且 npm 无修复（CVSS 10.0，补报：CVE 2026-08-27 公布、Pluto Security 12-28 公开警告、BleepingComputer 12-29 报道，此前轮次漏报）：UI-TARS-desktop 的 @agent-infra MCP 服务器 HTTP 模式默认绑全部接口且无鉴权，能触达者可经 run_command 以服务账号执行任意命令；影响 mcp-http-server 1.2.0–1.2.4、@agent-infra/mcp-server-commands 与 mcp-server-filesystem 1.2.0–1.2.29；ByteDance 7 月 1 日已在 GitHub 源码修复（默认改绑 127.0.0.1）但从未发布到 npm、11 月 9 日归档仓库，12-28 实测 npm latest 仍为受影响的 1.2.4 且版本号与已修源码相同、无从靠版本区分；VulnCheck 12-26 已入其 KEV（canary 网络观测到利用尝试），截至 12-29 未入 CISA KEV；另有 DNS rebinding GHSA-h392-jwjc-v348（9.6）未修复，恶意网页可打只绑 localhost 的 MCP 服务器；处置：改 stdio 模式（去掉 --port/--host）、移除或隔离，迫不得已用 HTTP 须绑 127.0.0.1（仍挡不住 DNS rebinding）。社交交叉验证：Threads 12-29/30 多帖转发 BleepingComputer 报道。来源：https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/</description>
+<content:encoded><![CDATA[<p>ByteDance UI-TARS MCP CVE-2026-81735 已在野利用且 npm 无修复（CVSS 10.0，补报：CVE 2026-08-27 公布、Pluto Security 12-28 公开警告、BleepingComputer 12-29 报道，此前轮次漏报）：UI-TARS-desktop 的 @agent-infra MCP 服务器 HTTP 模式默认绑全部接口且无鉴权，能触达者可经 run_command 以服务账号执行任意命令；影响 mcp-http-server 1.2.0–1.2.4、@agent-infra/mcp-server-commands 与 mcp-server-filesystem 1.2.0–1.2.29；ByteDance 7 月 1 日已在 GitHub 源码修复（默认改绑 127.0.0.1）但从未发布到 npm、11 月 9 日归档仓库，12-28 实测 npm latest 仍为受影响的 1.2.4 且版本号与已修源码相同、无从靠版本区分；VulnCheck 12-26 已入其 KEV（canary 网络观测到利用尝试），截至 12-29 未入 CISA KEV；另有 DNS rebinding GHSA-h392-jwjc-v348（9.6）未修复，恶意网页可打只绑 localhost 的 MCP 服务器；处置：改 stdio 模式（去掉 --port/--host）、移除或隔离，迫不得已用 HTTP 须绑 127.0.0.1（仍挡不住 DNS rebinding）。社交交叉验证：Threads 12-29/30 多帖转发 BleepingComputer 报道。来源：<a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/">https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Laravel Livewire 未授权 RCE GHSA-cj62-77f8-5j8p 并已出现公开 PoC</title>
+<link>https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-30:2:27c0635f5a</guid>
+<pubDate>Wed, 30 Dec 2026 12:28:58 +0800</pubDate>
+<description>Laravel Livewire 未授权 RCE GHSA-cj62-77f8-5j8p 并已出现公开 PoC（Critical，暂无 CVE，公告 2026-12-29 03:31 UTC、昨日轮次漏报）：livewire/livewire 4.3.2–4.4.13，攻击者只要能触达任一使用 WithPagination 的组件（含开放注册后面的组件），即可让服务器为特制数据签名、再在组件更新时把该数据当类型信息信任、实例化任意类，借 Laravel 自带类读 APP_KEY 与配置、读数据库并执行 PHP；修复 4.4.14（12-29 02:40 UTC 发布），无变通办法，3.x 与 4.0.0–4.3.1 不受此洞影响；第三方 Dannners 12-29 已发布公开 PoC（自述 lab 在 4.4.13 确认任意类实例化、未复现标准 Laravel 完整链，未独立验证）；无在野利用报告；曾暴露公网的除升级外须轮换 APP_KEY 与 .env 内全部凭证。社交交叉验证：Threads 12-29 晚紧急转发。来源：https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html PoC 进展：https://forethreat.com/news/laravel-livewire-ghsa-cj62-77f8-5j8p-unauthenticated-rce-dec-2026/</description>
+<content:encoded><![CDATA[<p>Laravel Livewire 未授权 RCE GHSA-cj62-77f8-5j8p 并已出现公开 PoC（Critical，暂无 CVE，公告 2026-12-29 03:31 UTC、昨日轮次漏报）：livewire/livewire 4.3.2–4.4.13，攻击者只要能触达任一使用 WithPagination 的组件（含开放注册后面的组件），即可让服务器为特制数据签名、再在组件更新时把该数据当类型信息信任、实例化任意类，借 Laravel 自带类读 APP_KEY 与配置、读数据库并执行 PHP；修复 4.4.14（12-29 02:40 UTC 发布），无变通办法，3.x 与 4.0.0–4.3.1 不受此洞影响；第三方 Dannners 12-29 已发布公开 PoC（自述 lab 在 4.4.13 确认任意类实例化、未复现标准 Laravel 完整链，未独立验证）；无在野利用报告；曾暴露公网的除升级外须轮换 APP_KEY 与 .env 内全部凭证。社交交叉验证：Threads 12-29 晚紧急转发。来源：<a href="https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html">https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html</a> PoC 进展：<a href="https://forethreat.com/news/laravel-livewire-ghsa-cj62-77f8-5j8p-unauthenticated-rce-dec-2026/">https://forethreat.com/news/laravel-livewire-ghsa-cj62-77f8-5j8p-unauthenticated-rce-dec-2026/</a></p>]]></content:encoded>
+</item>
+<item>
+<title>CISA KEV 12-29 新增四项</title>
+<link>https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-30:3:266985ba57</guid>
+<pubDate>Wed, 30 Dec 2026 12:28:57 +0800</pubDate>
+<category>CVE-2026-161211</category>
+<category>CVE-2026-52728</category>
+<category>CVE-2026-149358</category>
+<category>CVE-2020-15175</category>
+<description>CISA KEV 12-29 新增四项（目录 2026.12.29、1,874 条，联邦期限均为 2027-01-01、均需 forensic triage）：Nu Html Checker CVE-2026-161211（9.8，12-29 已报获 CVE 与 PoC 仓库、当时未入 KEV，现确认入 KEV，修复 26.12.22）；GLPI GenericObject 插件 CVE-2026-52728（CVSS 4.0 8.9，2.12.0–2.14.14 对象类型名 PHP 代码注入，本需可改对象类型的已认证用户，CISA 称已观测到与另一授权弱点串联达成未授权 RCE，名义修复 2.14.15 但该版另有两个无 CVE 的未授权洞、须直升 2.14.16 或卸载插件）；CAREL boss CVE-2026-149358（CVSS 4.0 9.3，非 RCE 本体附注：boss/boss one/boss micro/boss mini 内置特权服务账号可预测凭证，厂商称 11 月已观测利用，修复 Service Pack 1.15.0、boss mini 另需 hotfix 20260501，2.x 线不受影响）；GLPI 核心 CVE-2020-15175（7.4，2020 年旧洞，&lt;9.5.2 文件目录外部可达可窃会话，修复 9.5.2 起、现应升受支持版）。来源：https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog</description>
+<content:encoded><![CDATA[<p>CISA KEV 12-29 新增四项（目录 2026.12.29、1,874 条，联邦期限均为 2027-01-01、均需 forensic triage）：Nu Html Checker CVE-2026-161211（9.8，12-29 已报获 CVE 与 PoC 仓库、当时未入 KEV，现确认入 KEV，修复 26.12.22）；GLPI GenericObject 插件 CVE-2026-52728（CVSS 4.0 8.9，2.12.0–2.14.14 对象类型名 PHP 代码注入，本需可改对象类型的已认证用户，CISA 称已观测到与另一授权弱点串联达成未授权 RCE，名义修复 2.14.15 但该版另有两个无 CVE 的未授权洞、须直升 2.14.16 或卸载插件）；CAREL boss CVE-2026-149358（CVSS 4.0 9.3，非 RCE 本体附注：boss/boss one/boss micro/boss mini 内置特权服务账号可预测凭证，厂商称 11 月已观测利用，修复 Service Pack 1.15.0、boss mini 另需 hotfix 20260501，2.x 线不受影响）；GLPI 核心 CVE-2020-15175（7.4，2020 年旧洞，&lt;9.5.2 文件目录外部可达可窃会话，修复 9.5.2 起、现应升受支持版）。来源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog">https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Pulumi MCP Server CVE-2026-82515 未授权 RCE</title>
+<link>https://corgea.com/research/pulumi-mcp-server-http-transport-unauthenticated-rce-cve-2026-82515-december-2026</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-30:4:e4276fe586</guid>
+<pubDate>Wed, 30 Dec 2026 12:28:56 +0800</pubDate>
+<category>CVE-2026-82515</category>
+<category>CVE-2026-82516</category>
+<description>Pulumi MCP Server CVE-2026-82515 未授权 RCE（CVSS 3.1 9.8 / 4.0 9.3，CVE 2026-12-29 13:24 UTC 由 VulnCheck 公布）：@pulumi/mcp-server 0.1.6–&lt;0.3.0 的 HTTP 传输默认绑全部接口、无鉴权建 MCP 会话，registry 工具把调用方 provider 值直传 pulumi package get-schema、会下载并运行攻击者指定的 provider，以服务进程权限执行代码并可触及操作者 Pulumi token 与云凭证；同批 CVE-2026-82516（6.5/6.9，&lt;0.3.0 参数注入）；修复 0.3.0（12-22 已发，HTTP 改默认绑 127.0.0.1 且强制 bearer 鉴权），npm 包现已弃用、厂商建议迁托管 MCP 服务器；仅 stdio 本地用法不受 82515 影响；无在野利用报告、未入 KEV。来源：https://corgea.com/research/pulumi-mcp-server-http-transport-unauthenticated-rce-cve-2026-82515-december-2026</description>
+<content:encoded><![CDATA[<p>Pulumi MCP Server CVE-2026-82515 未授权 RCE（CVSS 3.1 9.8 / 4.0 9.3，CVE 2026-12-29 13:24 UTC 由 VulnCheck 公布）：@pulumi/mcp-server 0.1.6–&lt;0.3.0 的 HTTP 传输默认绑全部接口、无鉴权建 MCP 会话，registry 工具把调用方 provider 值直传 pulumi package get-schema、会下载并运行攻击者指定的 provider，以服务进程权限执行代码并可触及操作者 Pulumi token 与云凭证；同批 CVE-2026-82516（6.5/6.9，&lt;0.3.0 参数注入）；修复 0.3.0（12-22 已发，HTTP 改默认绑 127.0.0.1 且强制 bearer 鉴权），npm 包现已弃用、厂商建议迁托管 MCP 服务器；仅 stdio 本地用法不受 82515 影响；无在野利用报告、未入 KEV。来源：<a href="https://corgea.com/research/pulumi-mcp-server-http-transport-unauthenticated-rce-cve-2026-82515-december-2026">https://corgea.com/research/pulumi-mcp-server-http-transport-unauthenticated-rce-cve-2026-82515-december-2026</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Linux 内核 ConfusedTCP CVE-2026-157840</title>
+<link>https://www.openwall.com/lists/oss-security/2026/12/29/9</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-30:5:6218d2fd12</guid>
+<pubDate>Wed, 30 Dec 2026 12:28:55 +0800</pubDate>
+<category>CVE-2026-157840</category>
+<description>Linux 内核 ConfusedTCP CVE-2026-157840（研究员评 CVSS 3.1 8.1，2026-12-29 oss-security 公布）：TCP/IP 栈类型混淆，IPv4 ICMP 错误处理未查 socket 是否走 IPv6，双栈（IPv4+IPv6）且有开放 TCP 端口的服务器可被未授权远程触发内核内存破坏；生产条件已演示远程 panic（默认 Ubuntu 24.04 + nginx 约 48 分钟），RCE 仅实验室条件（关 KASLR、预给哈希碰撞）达成、非现成攻击；影响自 v3.6（2012）起至 v7.4 前，修复 v7.4 / 7.3.11 / 6.18.71，6.12、6.6、6.1 LTS 分支截至 12-29 尚无补丁、研究员因此暂扣 PoC；无在野利用、未入 KEV；无修复版时按研究员页加 iptables 规则挡伪造 ICMP 错误（规则以其页面为准、勿抄邮件存档的乱码版）。来源：https://www.openwall.com/lists/oss-security/2026/12/29/9 研究员页：https://agus.red/ConfusedTCP</description>
+<content:encoded><![CDATA[<p>Linux 内核 ConfusedTCP CVE-2026-157840（研究员评 CVSS 3.1 8.1，2026-12-29 oss-security 公布）：TCP/IP 栈类型混淆，IPv4 ICMP 错误处理未查 socket 是否走 IPv6，双栈（IPv4+IPv6）且有开放 TCP 端口的服务器可被未授权远程触发内核内存破坏；生产条件已演示远程 panic（默认 Ubuntu 24.04 + nginx 约 48 分钟），RCE 仅实验室条件（关 KASLR、预给哈希碰撞）达成、非现成攻击；影响自 v3.6（2012）起至 v7.4 前，修复 v7.4 / 7.3.11 / 6.18.71，6.12、6.6、6.1 LTS 分支截至 12-29 尚无补丁、研究员因此暂扣 PoC；无在野利用、未入 KEV；无修复版时按研究员页加 iptables 规则挡伪造 ICMP 错误（规则以其页面为准、勿抄邮件存档的乱码版）。来源：<a href="https://www.openwall.com/lists/oss-security/2026/12/29/9">https://www.openwall.com/lists/oss-security/2026/12/29/9</a> 研究员页：<a href="https://agus.red/ConfusedTCP">https://agus.red/ConfusedTCP</a></p>]]></content:encoded>
+</item>
+<item>
+<title>简报组</title>
+<link>https://radar.trulysovereign.com/items/26aa380b-4b3f-4181-9657-0cdc3d5267cb</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-30:6:4267f3b630</guid>
+<pubDate>Wed, 30 Dec 2026 12:28:54 +0800</pubDate>
+<category>CVE-2026-111497</category>
+<category>CVE-2026-161960</category>
+<description>简报组：code-server CVE-2026-111497 新公告 GHSA-gcvg-jpfh-4xm8（2026-12-29 23:22 UTC 公布）：code-server ≤4.141.0 内置 Node.js Brotli 解码器，未登录网络攻击者发特制 Brotli 流可破坏解码器内存、可能代码执行（在官方 Node 构建上曾演示但不稳定、未在 code-server 上复现），修复 4.141.1，默认只绑 127.0.0.1:8080 且仅本地/经鉴权隧道可达者不暴露，来源：https://radar.trulysovereign.com/items/26aa380b-4b3f-4181-9657-0cdc3d5267cb ；XWiki Feedback Form CVE-2026-161960（CVSS 4.0 8.7，2026-12-29 公布）：非 Standard 自带、须手动安装的 Feedback Form Application 2.0，任一注册用户可借特制 feedback type 让服务器以表单权限执行 Groovy，修复 2.1.0，无在野利用、未入 KEV，公告：https://github.com/xwiki-contrib/application-feedback-form/security/advisories/GHSA-r39q-cmjp-fjvj</description>
+<content:encoded><![CDATA[<p>简报组：code-server CVE-2026-111497 新公告 GHSA-gcvg-jpfh-4xm8（2026-12-29 23:22 UTC 公布）：code-server ≤4.141.0 内置 Node.js Brotli 解码器，未登录网络攻击者发特制 Brotli 流可破坏解码器内存、可能代码执行（在官方 Node 构建上曾演示但不稳定、未在 code-server 上复现），修复 4.141.1，默认只绑 127.0.0.1:8080 且仅本地/经鉴权隧道可达者不暴露，来源：<a href="https://radar.trulysovereign.com/items/26aa380b-4b3f-4181-9657-0cdc3d5267cb">https://radar.trulysovereign.com/items/26aa380b-4b3f-4181-9657-0cdc3d5267cb</a> ；XWiki Feedback Form CVE-2026-161960（CVSS 4.0 8.7，2026-12-29 公布）：非 Standard 自带、须手动安装的 Feedback Form Application 2.0，任一注册用户可借特制 feedback type 让服务器以表单权限执行 Groovy，修复 2.1.0，无在野利用、未入 KEV，公告：<a href="https://github.com/xwiki-contrib/application-feedback-form/security/advisories/GHSA-r39q-cmjp-fjvj">https://github.com/xwiki-contrib/application-feedback-form/security/advisories/GHSA-r39q-cmjp-fjvj</a></p>]]></content:encoded>
+</item>
 <item>
 <title>HaloPSA「Halo2Shell」已确认在野利用并获 CVE 编号</title>
 <link>https://www.huntress.com/blog/halo2shell-halopsa</link>

@@ -6,9 +6,93 @@
 <atom:link href="https://raw.githubusercontent.com/heisukeji/x-rce-poc-feed/main/feed.xml" rel="self" type="application/rss+xml"/>
 <description>每天复查 X 上新出现的远程代码执行（RCE）漏洞和公开 PoC，只收新出现、有来源可核的条目；已报过的不重复，除非有野外利用、新 PoC 等重大进展。PoC 只给链接和适用条件，不含完整利用代码。</description>
 <language>zh-CN</language>
-<lastBuildDate>Wed, 30 Dec 2026 12:29:22 +0800</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 12:29:52 +0800</lastBuildDate>
 <generator>Muse x-rce-poc-watch</generator>
 <ttl>1440</ttl>
+<item>
+<title>CISA KEV 12-30 新增八项</title>
+<link>https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-31:1:8e8b708d2f</guid>
+<pubDate>Thu, 31 Dec 2026 12:28:59 +0800</pubDate>
+<category>CVE-2026-13403</category>
+<category>CVE-2026-107101</category>
+<category>CVE-2026-107105</category>
+<category>CVE-2026-160619</category>
+<category>CVE-2026-94182</category>
+<category>CVE-2026-160616</category>
+<category>CVE-2026-160618</category>
+<category>CVE-2026-149566</category>
+<description>CISA KEV 12-30 新增八项（目录 2026.12.30、1,882 条，六项联邦期限 2027-01-02、两项 01-13，四项需 forensic triage）：Trellix HX Console 三项 CVE-2026-13403（CVSS 4.0 10.0，≤10.0.5 未授权 SSRF 致命令执行，12-15/12-23 已报零日在野利用，现正式入 KEV）、CVE-2026-107101、CVE-2026-107105（均 9.2 认证绕过）；PaperCut NG/MF 四项 CVE-2026-160619（9.2，MF 反序列化 RCE，12-29 已报攻击链）、CVE-2026-94182（CVSS 4.0 9.3，Release Station XML-RPC 弱认证，未授权可取有效 token，12-10 公告、此前未单独上报，升级外还须限制 Release Station 允许地址并禁用旧认证）、CVE-2026-160616、CVE-2026-160618（后两项期限 01-13）；VMware vCenter CVE-2026-149566（7.2，管理员 sendmail 命令注入，12-18 已报时无在野利用，现确认在野利用入 KEV，修复 9.1.2.0100 / 9.0.2.0400 / 8.0 U3n）。PaperCut 修复 26.0.8 / 25.0.15，Trellix 修复见 12-23 已报 Security Content/Hotfix 口径。来源：https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog</description>
+<content:encoded><![CDATA[<p>CISA KEV 12-30 新增八项（目录 2026.12.30、1,882 条，六项联邦期限 2027-01-02、两项 01-13，四项需 forensic triage）：Trellix HX Console 三项 CVE-2026-13403（CVSS 4.0 10.0，≤10.0.5 未授权 SSRF 致命令执行，12-15/12-23 已报零日在野利用，现正式入 KEV）、CVE-2026-107101、CVE-2026-107105（均 9.2 认证绕过）；PaperCut NG/MF 四项 CVE-2026-160619（9.2，MF 反序列化 RCE，12-29 已报攻击链）、CVE-2026-94182（CVSS 4.0 9.3，Release Station XML-RPC 弱认证，未授权可取有效 token，12-10 公告、此前未单独上报，升级外还须限制 Release Station 允许地址并禁用旧认证）、CVE-2026-160616、CVE-2026-160618（后两项期限 01-13）；VMware vCenter CVE-2026-149566（7.2，管理员 sendmail 命令注入，12-18 已报时无在野利用，现确认在野利用入 KEV，修复 9.1.2.0100 / 9.0.2.0400 / 8.0 U3n）。PaperCut 修复 26.0.8 / 25.0.15，Trellix 修复见 12-23 已报 Security Content/Hotfix 口径。来源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog">https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog</a></p>]]></content:encoded>
+</item>
+<item>
+<title>DrayTek VigorAP 未授权 root 命令注入 CVE-2026-89014</title>
+<link>https://threataft.com/articles/draytek-vigorap-cve-2026-89014-root-command-injection</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-31:2:e5955acd2e</guid>
+<pubDate>Thu, 31 Dec 2026 12:28:58 +0800</pubDate>
+<category>CVE-2026-89014</category>
+<category>CVE-2026-89015</category>
+<category>CVE-2026-89016</category>
+<description>DrayTek VigorAP 未授权 root 命令注入 CVE-2026-89014（CVSS 3.1 9.8 / 4.0 9.3，补报：CVE 2026-12-29 公布、昨日轮次漏报）：VigorAP 805/905/962C DrayOS5 5.1.0–&lt;5.1.2，web 管理库 json_proc 把 pid 参数未过滤拼入 cp 命令经 popen 执行，单请求无需登录以 root 执行；同批 CVE-2026-89015（9.8，未授权管理员登录绕过）、CVE-2026-89016（需管理员的命令注入）；修复 DrayOS5 5.1.2（11 月已发布，发布说明措辞低调、易被当普通更新拖延），升级后核查配置与管理员账号，升级前勿把管理界面暴露公网；无在野利用报告、未入 KEV、无公开 PoC 索引。来源：https://threataft.com/articles/draytek-vigorap-cve-2026-89014-root-command-injection</description>
+<content:encoded><![CDATA[<p>DrayTek VigorAP 未授权 root 命令注入 CVE-2026-89014（CVSS 3.1 9.8 / 4.0 9.3，补报：CVE 2026-12-29 公布、昨日轮次漏报）：VigorAP 805/905/962C DrayOS5 5.1.0–&lt;5.1.2，web 管理库 json_proc 把 pid 参数未过滤拼入 cp 命令经 popen 执行，单请求无需登录以 root 执行；同批 CVE-2026-89015（9.8，未授权管理员登录绕过）、CVE-2026-89016（需管理员的命令注入）；修复 DrayOS5 5.1.2（11 月已发布，发布说明措辞低调、易被当普通更新拖延），升级后核查配置与管理员账号，升级前勿把管理界面暴露公网；无在野利用报告、未入 KEV、无公开 PoC 索引。来源：<a href="https://threataft.com/articles/draytek-vigorap-cve-2026-89014-root-command-injection">https://threataft.com/articles/draytek-vigorap-cve-2026-89014-root-command-injection</a></p>]]></content:encoded>
+</item>
+<item>
+<title>TP-Link Omada Controller 未授权 RCE CVE-2026-126502</title>
+<link>https://forethreat.com/news/tp-link-omada-controller-six-vulnerabilities-cve-2026-126501-dec-2026/</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-31:3:b356af6c19</guid>
+<pubDate>Thu, 31 Dec 2026 12:28:57 +0800</pubDate>
+<category>CVE-2026-126502</category>
+<category>CVE-2026-126501</category>
+<category>CVE-2026-126504</category>
+<description>TP-Link Omada Controller 未授权 RCE CVE-2026-126502（CVSS 4.0 9.3，补报：厂商公告 2026-12-29、昨日轮次漏报）：内部集群协调服务反射调用未充分校验类名/方法名，能触达该服务的未授权攻击者可执行任意代码；同批共 6 个 CVE-2026-126501~126506（含 CVE-2026-126504 8.8 未授权集群操作）；修复须分平台核对：Software Controller 升 6.4.0.53 才覆盖全部六项（Linux 上 6.3.0.111 仍暴露本洞），硬件 OC220 V1 1.8.12 Build 20261212、OC220 V2 2.7.12 Build 20261212、OC300 1.37.12 Build 20261212、OC400 1.15.12 Build 20261212，集群内全部控制器一并升级；研究员 Ron Bowes（Censys）；无在野利用、无公开 PoC、未入 KEV。来源：https://forethreat.com/news/tp-link-omada-controller-six-vulnerabilities-cve-2026-126501-dec-2026/</description>
+<content:encoded><![CDATA[<p>TP-Link Omada Controller 未授权 RCE CVE-2026-126502（CVSS 4.0 9.3，补报：厂商公告 2026-12-29、昨日轮次漏报）：内部集群协调服务反射调用未充分校验类名/方法名，能触达该服务的未授权攻击者可执行任意代码；同批共 6 个 CVE-2026-126501~126506（含 CVE-2026-126504 8.8 未授权集群操作）；修复须分平台核对：Software Controller 升 6.4.0.53 才覆盖全部六项（Linux 上 6.3.0.111 仍暴露本洞），硬件 OC220 V1 1.8.12 Build 20261212、OC220 V2 2.7.12 Build 20261212、OC300 1.37.12 Build 20261212、OC400 1.15.12 Build 20261212，集群内全部控制器一并升级；研究员 Ron Bowes（Censys）；无在野利用、无公开 PoC、未入 KEV。来源：<a href="https://forethreat.com/news/tp-link-omada-controller-six-vulnerabilities-cve-2026-126501-dec-2026/">https://forethreat.com/news/tp-link-omada-controller-six-vulnerabilities-cve-2026-126501-dec-2026/</a></p>]]></content:encoded>
+</item>
+<item>
+<title>UVdesk 未授权路径遍历至 RCE CVE-2026-162078</title>
+<link>https://contrastcyber.com/security/cve/CVE-2026-162078</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-31:4:1fbcf59aee</guid>
+<pubDate>Thu, 31 Dec 2026 12:28:56 +0800</pubDate>
+<category>CVE-2026-162078</category>
+<description>UVdesk 未授权路径遍历至 RCE CVE-2026-162078（CVSS 3.1 9.8 / 4.0 9.3，补报：CVE 2026-12-29 公布、昨日轮次漏报）：core-framework ≤1.1.7 保存 Microsoft 365 邮件附件时未净化附件名，未授权攻击者向客服邮箱发带 ../ 文件名的附件即可把 PHP 文件写入 web 根目录执行；暂无带修复的正式版本号，修复 commit 37ecb624 已入仓库，须自取该提交或等新版，期间限制附件落盘目录执行权限；无公开 PoC、无在野利用、未入 KEV。来源：https://contrastcyber.com/security/cve/CVE-2026-162078</description>
+<content:encoded><![CDATA[<p>UVdesk 未授权路径遍历至 RCE CVE-2026-162078（CVSS 3.1 9.8 / 4.0 9.3，补报：CVE 2026-12-29 公布、昨日轮次漏报）：core-framework ≤1.1.7 保存 Microsoft 365 邮件附件时未净化附件名，未授权攻击者向客服邮箱发带 ../ 文件名的附件即可把 PHP 文件写入 web 根目录执行；暂无带修复的正式版本号，修复 commit 37ecb624 已入仓库，须自取该提交或等新版，期间限制附件落盘目录执行权限；无公开 PoC、无在野利用、未入 KEV。来源：<a href="https://contrastcyber.com/security/cve/CVE-2026-162078">https://contrastcyber.com/security/cve/CVE-2026-162078</a></p>]]></content:encoded>
+</item>
+<item>
+<title>UPC Ravada 未授权 RCE CVE-2026-162564</title>
+<link>https://cve.bz/cve/CVE-2026-162564</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-31:5:ada797162d</guid>
+<pubDate>Thu, 31 Dec 2026 12:28:55 +0800</pubDate>
+<category>CVE-2026-162564</category>
+<description>UPC Ravada 未授权 RCE CVE-2026-162564（CVSS 3.1 9.8 / 4.0 8.9，CVE 2026-12-30 公布）：2.3.1–2.4.7 的 rvd_front /login_openid 直接信任客户端伪造的 OIDC_CLAIM 头、无需校验 token 即可冒充任意用户（默认自动建号开启时更易），再经 language 参数 eval 注入执行 Perl/OS 命令；修复 2.4.8；CISA SSVC 标 exploitation 为 PoC（公开利用/PoC 已存在），无在野利用确认、未入 KEV。来源：https://cve.bz/cve/CVE-2026-162564</description>
+<content:encoded><![CDATA[<p>UPC Ravada 未授权 RCE CVE-2026-162564（CVSS 3.1 9.8 / 4.0 8.9，CVE 2026-12-30 公布）：2.3.1–2.4.7 的 rvd_front /login_openid 直接信任客户端伪造的 OIDC_CLAIM 头、无需校验 token 即可冒充任意用户（默认自动建号开启时更易），再经 language 参数 eval 注入执行 Perl/OS 命令；修复 2.4.8；CISA SSVC 标 exploitation 为 PoC（公开利用/PoC 已存在），无在野利用确认、未入 KEV。来源：<a href="https://cve.bz/cve/CVE-2026-162564">https://cve.bz/cve/CVE-2026-162564</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Pacemaker resource-agents Redis 代理 root 命令执行 CVE-2026-162399</title>
+<link>https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-162399/</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-31:6:e380fd7e46</guid>
+<pubDate>Thu, 31 Dec 2026 12:28:54 +0800</pubDate>
+<category>CVE-2026-162399</category>
+<description>Pacemaker resource-agents Redis 代理 root 命令执行 CVE-2026-162399（CVSS 3.1 9.8，Red Hat 2026-12-30 公布）：redis/valkey 资源代理不安全处理被管服务器 INFO 响应，能对被管 Redis/Valkey 执行少量数据库命令的客户端可在集群节点以 root 执行任意命令，服务器无认证时任何能触达端口者可利用，SELinux enforcing 不挡；影响 RHEL 9/10 resource-agents（独立 Redis/Valkey 部署不受影响）；暂无修复包，RHEL 9/10 均标 Fix deferred，先给 Redis 设 requirepass/masterauth 或 ACL 并把 6379 限于集群节点与授权客户端；无公开 PoC、无在野利用、未入 KEV。来源：https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-162399/</description>
+<content:encoded><![CDATA[<p>Pacemaker resource-agents Redis 代理 root 命令执行 CVE-2026-162399（CVSS 3.1 9.8，Red Hat 2026-12-30 公布）：redis/valkey 资源代理不安全处理被管服务器 INFO 响应，能对被管 Redis/Valkey 执行少量数据库命令的客户端可在集群节点以 root 执行任意命令，服务器无认证时任何能触达端口者可利用，SELinux enforcing 不挡；影响 RHEL 9/10 resource-agents（独立 Redis/Valkey 部署不受影响）；暂无修复包，RHEL 9/10 均标 Fix deferred，先给 Redis 设 requirepass/masterauth 或 ACL 并把 6379 限于集群节点与授权客户端；无公开 PoC、无在野利用、未入 KEV。来源：<a href="https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-162399/">https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-162399/</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Apache Syncope CVE-2026-149407 已被用于入侵 Apache 基金会</title>
+<link>https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-31:7:0b87dc0141</guid>
+<pubDate>Thu, 31 Dec 2026 12:28:53 +0800</pubDate>
+<category>CVE-2026-149407</category>
+<category>CVE-2026-152231</category>
+<description>Apache Syncope CVE-2026-149407 已被用于入侵 Apache 基金会（进展补报：12-22 已报同批 CVE-2026-152231，本项当时漏报，12-30 报道确认利用）：CVSS 3.1 7.2，默认随附的 ConnId CMD 连接器让管理员执行 OS 命令，ASF 公开 demo 发放管理员凭证，攻击者借此进入内部系统、备份与其中凭证，ASF 12-08 发现、12-21 公告，称未见项目源码/发布受影响，已下线 demo 并轮换凭证；影响 3.0.0-M0–3.0.16、4.0.0-M0–4.0.9、4.1.0-M0–4.1.4，修复 4.1.5 / 4.2.0（12-18 发布，不再随附 CMD 连接器），升级后仍须确认 bundles 目录无 CMD 连接器 JAR 并重启 Core；未入 KEV。来源：https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html</description>
+<content:encoded><![CDATA[<p>Apache Syncope CVE-2026-149407 已被用于入侵 Apache 基金会（进展补报：12-22 已报同批 CVE-2026-152231，本项当时漏报，12-30 报道确认利用）：CVSS 3.1 7.2，默认随附的 ConnId CMD 连接器让管理员执行 OS 命令，ASF 公开 demo 发放管理员凭证，攻击者借此进入内部系统、备份与其中凭证，ASF 12-08 发现、12-21 公告，称未见项目源码/发布受影响，已下线 demo 并轮换凭证；影响 3.0.0-M0–3.0.16、4.0.0-M0–4.0.9、4.1.0-M0–4.1.4，修复 4.1.5 / 4.2.0（12-18 发布，不再随附 CMD 连接器），升级后仍须确认 bundles 目录无 CMD 连接器 JAR 并重启 Core；未入 KEV。来源：<a href="https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html">https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html</a></p>]]></content:encoded>
+</item>
+<item>
+<title>简报组</title>
+<link>https://corgea.com/research/webmin-pam-conversation-login-bypass-cve-2026-156569-december-2026</link>
+<guid isPermaLink="false">urn:x-rce-poc:2026-12-31:8:4267f3b630</guid>
+<pubDate>Thu, 31 Dec 2026 12:28:52 +0800</pubDate>
+<category>CVE-2026-156569</category>
+<description>简报组：Webmin CVE-2026-156569（CVSS 3.1 9.8 / 4.0 9.3，补报：2026-12-21 公布、此前轮次漏报）：≤2.680 在同时开启非默认的 pam_conv=1 与 pamany 时，未授权借用户名/Host 头空格注入把失败 PAM 登录读成 root 会话，修复 2.690（12-26 发布），公开 exploit 与 Nuclei 模板 12-22 起已有，无在野利用、未入 KEV，来源：https://corgea.com/research/webmin-pam-conversation-login-bypass-cve-2026-156569-december-2026</description>
+<content:encoded><![CDATA[<p>简报组：Webmin CVE-2026-156569（CVSS 3.1 9.8 / 4.0 9.3，补报：2026-12-21 公布、此前轮次漏报）：≤2.680 在同时开启非默认的 pam_conv=1 与 pamany 时，未授权借用户名/Host 头空格注入把失败 PAM 登录读成 root 会话，修复 2.690（12-26 发布），公开 exploit 与 Nuclei 模板 12-22 起已有，无在野利用、未入 KEV，来源：<a href="https://corgea.com/research/webmin-pam-conversation-login-bypass-cve-2026-156569-december-2026">https://corgea.com/research/webmin-pam-conversation-login-bypass-cve-2026-156569-december-2026</a></p>]]></content:encoded>
+</item>
 <item>
 <title>ByteDance UI-TARS MCP CVE-2026-81735 已在野利用且 npm 无修复</title>
 <link>https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/</link>

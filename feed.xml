@@ -6,9 +6,68 @@
 <atom:link href="https://raw.githubusercontent.com/heisukeji/x-rce-poc-feed/main/feed.xml" rel="self" type="application/rss+xml"/>
 <description>每天复查 X 上新出现的远程代码执行（RCE）漏洞和公开 PoC，只收新出现、有来源可核的条目；已报过的不重复，除非有野外利用、新 PoC 等重大进展。PoC 只给链接和适用条件，不含完整利用代码。</description>
 <language>zh-CN</language>
-<lastBuildDate>Thu, 31 Dec 2026 12:29:52 +0800</lastBuildDate>
+<lastBuildDate>Fri, 01 Jan 2027 12:29:53 +0800</lastBuildDate>
 <generator>Muse x-rce-poc-watch</generator>
 <ttl>1440</ttl>
+<item>
+<title>HaloPSA「Halo2Shell」CVE-2026-160777 入 CISA KEV</title>
+<link>https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog</link>
+<guid isPermaLink="false">urn:x-rce-poc:2027-01-01:1:a032313410</guid>
+<pubDate>Fri, 01 Jan 2027 12:28:59 +0800</pubDate>
+<category>CVE-2026-160777</category>
+<category>CVE-2026-160778</category>
+<description>HaloPSA「Halo2Shell」CVE-2026-160777 入 CISA KEV（重大进展，12-29 报时确认在野利用、12-31 报时仍未入 KEV）：CISA 2026-12-31 目录 2026.12.31 版（1,883 条）当日唯一新增，联邦期限 2027-01-03、需 forensic triage；CVSS 3.1 9.8 / 4.0 9.3，影响 stable &lt;2.250.115、beta 2.251.0–&lt;2.264.9，修复 2.250.115 / 2.264.9，升级不清除已入侵、须排查未知 HALOPSA-OP-* API 应用与 IIS 日志。Lupovis 另报告自称 p2s 的团伙借 HaloPSA、PaperCut 与 Apache ActiveMQ 部署 XMRig 矿工（HaloPSA 侧矿工配置最早 12-28 15:13 UTC 被取用，只证明 stager 运行、未证明矿工持续运行）；CVE-2026-160778 未入 KEV。来源：https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog</description>
+<content:encoded><![CDATA[<p>HaloPSA「Halo2Shell」CVE-2026-160777 入 CISA KEV（重大进展，12-29 报时确认在野利用、12-31 报时仍未入 KEV）：CISA 2026-12-31 目录 2026.12.31 版（1,883 条）当日唯一新增，联邦期限 2027-01-03、需 forensic triage；CVSS 3.1 9.8 / 4.0 9.3，影响 stable &lt;2.250.115、beta 2.251.0–&lt;2.264.9，修复 2.250.115 / 2.264.9，升级不清除已入侵、须排查未知 HALOPSA-OP-* API 应用与 IIS 日志。Lupovis 另报告自称 p2s 的团伙借 HaloPSA、PaperCut 与 Apache ActiveMQ 部署 XMRig 矿工（HaloPSA 侧矿工配置最早 12-28 15:13 UTC 被取用，只证明 stager 运行、未证明矿工持续运行）；CVE-2026-160778 未入 KEV。来源：<a href="https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog">https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Ansible Galaxy 入侵根因获 CVE 编号 CVE-2026-146619</title>
+<link>https://severitydaily.com/red-hat-automation-hub-cve-2026-146619-december-31-2026-run-ansible-doc-run-ansible-lint-both-off-sync-galaxy-importer-reported-december-7/</link>
+<guid isPermaLink="false">urn:x-rce-poc:2027-01-01:2:97ce283565</guid>
+<pubDate>Fri, 01 Jan 2027 12:28:58 +0800</pubDate>
+<category>CVE-2026-146619</category>
+<description>Ansible Galaxy 入侵根因获 CVE 编号 CVE-2026-146619（CVSS 3.1 8.8，Red Hat 2026-12-31 公布）：Automation Hub / galaxy-importer 在 collection 导入的文档生成（及 lint）步骤把上传的插件文件当 Python 模块加载，低权已登录上传者在内容审查前即在导入 worker 执行任意代码；Lava Security 称公共 Galaxy 于 12-07 09:02–09:18 UTC 遭此攻击、凭证与 OAuth token 暴露，Galaxy 12-26 下线、12-30 部分恢复（下载可用、上传仍关，官方称生产数据库未见篡改迹象）。自托管 Automation Hub 2.4/2.5/2.6/2.7 首轮更新（installer 2.4-17.1 / 2.5-24.1 / 2.6-10.1 及新 Operator 镜像，RHSA-2026:123222 起）只是默认关掉 run_ansible_doc 与 run_ansible_lint 两步、代码修复仍未到，须确认两项均为 False 并限制上传权限；未入 CISA KEV。来源：https://severitydaily.com/red-hat-automation-hub-cve-2026-146619-december-31-2026-run-ansible-doc-run-ansible-lint-both-off-sync-galaxy-importer-reported-december-7/</description>
+<content:encoded><![CDATA[<p>Ansible Galaxy 入侵根因获 CVE 编号 CVE-2026-146619（CVSS 3.1 8.8，Red Hat 2026-12-31 公布）：Automation Hub / galaxy-importer 在 collection 导入的文档生成（及 lint）步骤把上传的插件文件当 Python 模块加载，低权已登录上传者在内容审查前即在导入 worker 执行任意代码；Lava Security 称公共 Galaxy 于 12-07 09:02–09:18 UTC 遭此攻击、凭证与 OAuth token 暴露，Galaxy 12-26 下线、12-30 部分恢复（下载可用、上传仍关，官方称生产数据库未见篡改迹象）。自托管 Automation Hub 2.4/2.5/2.6/2.7 首轮更新（installer 2.4-17.1 / 2.5-24.1 / 2.6-10.1 及新 Operator 镜像，RHSA-2026:123222 起）只是默认关掉 run_ansible_doc 与 run_ansible_lint 两步、代码修复仍未到，须确认两项均为 False 并限制上传权限；未入 CISA KEV。来源：<a href="https://severitydaily.com/red-hat-automation-hub-cve-2026-146619-december-31-2026-run-ansible-doc-run-ansible-lint-both-off-sync-galaxy-importer-reported-december-7/">https://severitydaily.com/red-hat-automation-hub-cve-2026-146619-december-31-2026-run-ansible-doc-run-ansible-lint-both-off-sync-galaxy-importer-reported-december-7/</a></p>]]></content:encoded>
+</item>
+<item>
+<title>MikoPBX 未授权 root RCE CVE-2026-162911</title>
+<link>https://patchticker.com/en/i/CVE-2026-162910</link>
+<guid isPermaLink="false">urn:x-rce-poc:2027-01-01:3:1aba413cf6</guid>
+<pubDate>Fri, 01 Jan 2027 12:28:57 +0800</pubDate>
+<category>CVE-2026-162911</category>
+<category>CVE-2026-162910</category>
+<category>CVE-2026-160790</category>
+<description>MikoPBX 未授权 root RCE CVE-2026-162911（CVSS 3.1 9.8，公告 2026-12-31）与存储 XSS 至 root CVE-2026-162910（CVSS 4.0 9.4）：162911 影响 2021.1.54–&lt;2026.12.32，经中继打入的特制主叫号码被未过滤拼入 Asterisk dialplan 表达式、无需密码与接听即以 root 执行命令（厂商未实测真实运营商是否放行此类号码，默认拒绝未知来源呼叫）；162910 影响 2026.1.223–&lt;2026.12.32，SIP 设备 User-Agent 未转义显示在管理员员工页，管理员打开即以其会话执行 root 命令（仅需有效分机号并能触达 SIP 端口亦可植入）；两项均修复于 2026.12.32（12-30 发布，公告曾误写无修复版），公开 exploit 已有、无确认在野利用、未入 KEV。同版另修复已被利用的文件读取 CVE-2026-160790（7.5，VulnCheck 称 12-19 起被尝试利用，可读含电话密码的文件）。来源：https://patchticker.com/en/i/CVE-2026-162910</description>
+<content:encoded><![CDATA[<p>MikoPBX 未授权 root RCE CVE-2026-162911（CVSS 3.1 9.8，公告 2026-12-31）与存储 XSS 至 root CVE-2026-162910（CVSS 4.0 9.4）：162911 影响 2021.1.54–&lt;2026.12.32，经中继打入的特制主叫号码被未过滤拼入 Asterisk dialplan 表达式、无需密码与接听即以 root 执行命令（厂商未实测真实运营商是否放行此类号码，默认拒绝未知来源呼叫）；162910 影响 2026.1.223–&lt;2026.12.32，SIP 设备 User-Agent 未转义显示在管理员员工页，管理员打开即以其会话执行 root 命令（仅需有效分机号并能触达 SIP 端口亦可植入）；两项均修复于 2026.12.32（12-30 发布，公告曾误写无修复版），公开 exploit 已有、无确认在野利用、未入 KEV。同版另修复已被利用的文件读取 CVE-2026-160790（7.5，VulnCheck 称 12-19 起被尝试利用，可读含电话密码的文件）。来源：<a href="https://patchticker.com/en/i/CVE-2026-162910">https://patchticker.com/en/i/CVE-2026-162910</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Kroki 未授权 RCE CVE-2026-162920</title>
+<link>https://severitydaily.com/kroki-cve-2026-162920-december-31-2026-tikz-fix-0-37-1-bypassed-ghsa-8584-8g4g-wj58-upgrade-0-39-0/</link>
+<guid isPermaLink="false">urn:x-rce-poc:2027-01-01:4:dd81dc0567</guid>
+<pubDate>Fri, 01 Jan 2027 12:28:56 +0800</pubDate>
+<category>CVE-2026-162920</category>
+<description>Kroki 未授权 RCE CVE-2026-162920（CVSS 3.1 9.8，CVE 记录 2026-12-31 公布）：Kroki Server &lt;0.37.1 的 TikZ 渲染端点 POST /tikz/svg 无需登录、默认 secure mode 下即可借虚拟字体文件绕过 PostScript 清理、以 kroki 容器用户执行命令；关键陷阱是 CVE 记录写的修复版 0.37.1 本身已被 12-26 公布的绕过 GHSA-8584-8g4g-wj58（9.8，影响 0.37.0–0.38.0）打穿，须直升 0.39.0、不要停在 0.37.1/0.38.0；无在野利用报告、未入 KEV，Kroki 本无登录、勿暴露公网。来源：https://severitydaily.com/kroki-cve-2026-162920-december-31-2026-tikz-fix-0-37-1-bypassed-ghsa-8584-8g4g-wj58-upgrade-0-39-0/</description>
+<content:encoded><![CDATA[<p>Kroki 未授权 RCE CVE-2026-162920（CVSS 3.1 9.8，CVE 记录 2026-12-31 公布）：Kroki Server &lt;0.37.1 的 TikZ 渲染端点 POST /tikz/svg 无需登录、默认 secure mode 下即可借虚拟字体文件绕过 PostScript 清理、以 kroki 容器用户执行命令；关键陷阱是 CVE 记录写的修复版 0.37.1 本身已被 12-26 公布的绕过 GHSA-8584-8g4g-wj58（9.8，影响 0.37.0–0.38.0）打穿，须直升 0.39.0、不要停在 0.37.1/0.38.0；无在野利用报告、未入 KEV，Kroki 本无登录、勿暴露公网。来源：<a href="https://severitydaily.com/kroki-cve-2026-162920-december-31-2026-tikz-fix-0-37-1-bypassed-ghsa-8584-8g4g-wj58-upgrade-0-39-0/">https://severitydaily.com/kroki-cve-2026-162920-december-31-2026-tikz-fix-0-37-1-bypassed-ghsa-8584-8g4g-wj58-upgrade-0-39-0/</a></p>]]></content:encoded>
+</item>
+<item>
+<title>简报组</title>
+<link>https://illuminaterisk.com/briefing/2026-12-31</link>
+<guid isPermaLink="false">urn:x-rce-poc:2027-01-01:5:4267f3b630</guid>
+<pubDate>Fri, 01 Jan 2027 12:28:55 +0800</pubDate>
+<category>CVE-2026-19295</category>
+<category>CVE-2026-19490</category>
+<category>CVE-2026-136270</category>
+<category>CVE-2026-160591</category>
+<description>简报组：Langflow CVE-2026-19295（CVSS 9.9，补报：VulnCheck 2026-12-29 记为已利用、此前轮次漏报）：IBM Langflow OSS 1.0.0–1.11.1 已登录用户保存特制 type 字段的 flow 触发 eval 以服务进程执行 OS 命令、绕过 LANGFLOW_ALLOW_CUSTOM_COMPONENTS=false，默认 AUTO_LOGIN 下实际近未授权，修复 1.11.2（建议直升更新版），未入 CISA KEV，来源：https://illuminaterisk.com/briefing/2026-12-31 ；Citrix NetScaler CVE-2026-19490 大规模利用报告（CVSS 4.0 9.3，SOCRadar 12-29 发布、此前轮次漏报）：12-24 单一操作者扫描 69 国 9,337 台端点、94 台在 8 秒内发回有效会话（认证绕过、非 RCE 本体，其 root payload 尝试未成功），修复至少 14.1-73.64 / 13.1-64.43 且升级后须终止全部既有会话，9 月已入 KEV，来源：https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html ；glibc「glib*hit」CVE-2026-136270（7.8，本地提权非远程 RCE，补报）：glibc 2.2–2.44 普通本地用户借 OUTPUT_CHARSET 格式串在默认安装上提 root，Wakefield 12-29 公开细节、12-30 起有公开 exploit 仓库，修复为各发行版 12-08 起的 glibc 更新包（上游 2.45 未发），无在野利用报告、未入 KEV，来源：https://www.dugganusa.com/post/glibc-cve-2026-136270-output-charset-setuid-root-ubuntu-debian-fixed-versions ；Vim CVE-2026-160591（CVSS 4.0 8.5，补报：12-27 公布、12-28 起公开 PoC）：终端 Vim &lt;9.2.1608 打开特制文本文件即借 modeline 终端键码执行命令、modelinestrict 不挡，修复 9.2.1608（升 9.2.1611 连同同批五项一并修），无在野利用报告，来源：https://searchandshield.com/cve/cve-2026-160591-vim</description>
+<content:encoded><![CDATA[<p>简报组：Langflow CVE-2026-19295（CVSS 9.9，补报：VulnCheck 2026-12-29 记为已利用、此前轮次漏报）：IBM Langflow OSS 1.0.0–1.11.1 已登录用户保存特制 type 字段的 flow 触发 eval 以服务进程执行 OS 命令、绕过 LANGFLOW_ALLOW_CUSTOM_COMPONENTS=false，默认 AUTO_LOGIN 下实际近未授权，修复 1.11.2（建议直升更新版），未入 CISA KEV，来源：<a href="https://illuminaterisk.com/briefing/2026-12-31">https://illuminaterisk.com/briefing/2026-12-31</a> ；Citrix NetScaler CVE-2026-19490 大规模利用报告（CVSS 4.0 9.3，SOCRadar 12-29 发布、此前轮次漏报）：12-24 单一操作者扫描 69 国 9,337 台端点、94 台在 8 秒内发回有效会话（认证绕过、非 RCE 本体，其 root payload 尝试未成功），修复至少 14.1-73.64 / 13.1-64.43 且升级后须终止全部既有会话，9 月已入 KEV，来源：<a href="https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html">https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html</a> ；glibc「glib*hit」CVE-2026-136270（7.8，本地提权非远程 RCE，补报）：glibc 2.2–2.44 普通本地用户借 OUTPUT_CHARSET 格式串在默认安装上提 root，Wakefield 12-29 公开细节、12-30 起有公开 exploit 仓库，修复为各发行版 12-08 起的 glibc 更新包（上游 2.45 未发），无在野利用报告、未入 KEV，来源：<a href="https://www.dugganusa.com/post/glibc-cve-2026-136270-output-charset-setuid-root-ubuntu-debian-fixed-versions">https://www.dugganusa.com/post/glibc-cve-2026-136270-output-charset-setuid-root-ubuntu-debian-fixed-versions</a> ；Vim CVE-2026-160591（CVSS 4.0 8.5，补报：12-27 公布、12-28 起公开 PoC）：终端 Vim &lt;9.2.1608 打开特制文本文件即借 modeline 终端键码执行命令、modelinestrict 不挡，修复 9.2.1608（升 9.2.1611 连同同批五项一并修），无在野利用报告，来源：<a href="https://searchandshield.com/cve/cve-2026-160591-vim">https://searchandshield.com/cve/cve-2026-160591-vim</a></p>]]></content:encoded>
+</item>
+<item>
+<title>平台事件附注组</title>
+<link>https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html</link>
+<guid isPermaLink="false">urn:x-rce-poc:2027-01-01:6:662b2a72bf</guid>
+<pubDate>Fri, 01 Jan 2027 12:28:54 +0800</pubDate>
+<description>平台事件附注组：ZeroTier 疑似零日入侵（2026-12-31 披露，无 CVE）：12-18 至 12-22 攻击者借 Legacy Central 疑似零日进入内部网络、数据库与有限账单数据，托管 controller 密钥可能被触及（厂商称无证据确认），已修补并轮换凭证，用户须重建 ZeroTier 网络、迁移设备并重置 MFA，自托管 controller 与 ZeroTier One 不受影响，来源：https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html ；GitHub Actions 控制面漏洞（CTO 12-30 在 X 披露，无 CVE）：可致某些 Actions workflow 被攻陷，GitHub 已全量修复、用户无需操作，称影响极有限并已通知受影响客户，是否被利用与技术细节待事后报告，来源：https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html</description>
+<content:encoded><![CDATA[<p>平台事件附注组：ZeroTier 疑似零日入侵（2026-12-31 披露，无 CVE）：12-18 至 12-22 攻击者借 Legacy Central 疑似零日进入内部网络、数据库与有限账单数据，托管 controller 密钥可能被触及（厂商称无证据确认），已修补并轮换凭证，用户须重建 ZeroTier 网络、迁移设备并重置 MFA，自托管 controller 与 ZeroTier One 不受影响，来源：<a href="https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html">https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html</a> ；GitHub Actions 控制面漏洞（CTO 12-30 在 X 披露，无 CVE）：可致某些 Actions workflow 被攻陷，GitHub 已全量修复、用户无需操作，称影响极有限并已通知受影响客户，是否被利用与技术细节待事后报告，来源：<a href="https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html">https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html</a></p>]]></content:encoded>
+</item>
 <item>
 <title>CISA KEV 12-30 新增八项</title>
 <link>https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog</link>

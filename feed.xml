@@ -6,9 +6,48 @@
 <atom:link href="https://raw.githubusercontent.com/heisukeji/x-rce-poc-feed/main/feed.xml" rel="self" type="application/rss+xml"/>
 <description>每天复查 X 上新出现的远程代码执行（RCE）漏洞和公开 PoC，只收新出现、有来源可核的条目；已报过的不重复，除非有野外利用、新 PoC 等重大进展。PoC 只给链接和适用条件，不含完整利用代码。</description>
 <language>zh-CN</language>
-<lastBuildDate>Fri, 01 Jan 2027 12:29:53 +0800</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 12:29:35 +0800</lastBuildDate>
 <generator>Muse x-rce-poc-watch</generator>
 <ttl>1440</ttl>
+<item>
+<title>Craft CMS CVE-2026-163604 未授权 GraphQL RCE 出现公开 exploit 与批量扫描器</title>
+<link>https://corgea.com/research/craft-cms-graphql-relatedto-unauthenticated-rce-cve-2026-163604-december-2026</link>
+<guid isPermaLink="false">urn:x-rce-poc:2027-01-02:1:05bda9470b</guid>
+<pubDate>Sat, 02 Jan 2027 12:28:59 +0800</pubDate>
+<category>CVE-2026-163604</category>
+<description>Craft CMS CVE-2026-163604 未授权 GraphQL RCE 出现公开 exploit 与批量扫描器（CVSS 3.1 9.8 / 4.0 9.3，补报：Hackrate 2026-12-31 披露、昨日轮次漏报，公开 PoC 2027-01-01 07:26 UTC 出现）：仅影响 Craft CMS 5.12.8 与 6.0.0-beta.6（12-22 发布的加固引入，CVE 记录结构化版本范围误写为 &lt;5.12.8、勿靠扫描器版本范围判断）；前提是 GraphQL 可达、所用 schema（公开 schema 或攻击者持有的 token）能读至少一个含条目的 section、且 Dev Mode 关闭（生产默认）；匿名请求经 relatedTo* 参数让服务器调用 andWhere() 执行原始 SQL、或 attachBehaviors() 实例化任意对象配置，读改数据库并以 web 服务器账号执行代码；修复 5.12.9 / 6.0.0-beta.7（12-30 已发，建议直升 5.12.10+），不能升级先关公开 schema 或撤其 section 读权限；公开仓库 0xNanzaa25/CVE_2026_163604 含单目标 RCE 脚本与多线程批量扫描器，未独立验证；无在野利用报告、未入 CISA KEV。来源：https://corgea.com/research/craft-cms-graphql-relatedto-unauthenticated-rce-cve-2026-163604-december-2026</description>
+<content:encoded><![CDATA[<p>Craft CMS CVE-2026-163604 未授权 GraphQL RCE 出现公开 exploit 与批量扫描器（CVSS 3.1 9.8 / 4.0 9.3，补报：Hackrate 2026-12-31 披露、昨日轮次漏报，公开 PoC 2027-01-01 07:26 UTC 出现）：仅影响 Craft CMS 5.12.8 与 6.0.0-beta.6（12-22 发布的加固引入，CVE 记录结构化版本范围误写为 &lt;5.12.8、勿靠扫描器版本范围判断）；前提是 GraphQL 可达、所用 schema（公开 schema 或攻击者持有的 token）能读至少一个含条目的 section、且 Dev Mode 关闭（生产默认）；匿名请求经 relatedTo* 参数让服务器调用 andWhere() 执行原始 SQL、或 attachBehaviors() 实例化任意对象配置，读改数据库并以 web 服务器账号执行代码；修复 5.12.9 / 6.0.0-beta.7（12-30 已发，建议直升 5.12.10+），不能升级先关公开 schema 或撤其 section 读权限；公开仓库 0xNanzaa25/CVE_2026_163604 含单目标 RCE 脚本与多线程批量扫描器，未独立验证；无在野利用报告、未入 CISA KEV。来源：<a href="https://corgea.com/research/craft-cms-graphql-relatedto-unauthenticated-rce-cve-2026-163604-december-2026">https://corgea.com/research/craft-cms-graphql-relatedto-unauthenticated-rce-cve-2026-163604-december-2026</a></p>]]></content:encoded>
+</item>
+<item>
+<title>Pexip Infinity CVE-2026-156884 未授权 RCE</title>
+<link>https://docs.pexip.com/v41/admin/security_bulletins.htm</link>
+<guid isPermaLink="false">urn:x-rce-poc:2027-01-02:2:97a755ff8b</guid>
+<pubDate>Sat, 02 Jan 2027 12:28:58 +0800</pubDate>
+<category>CVE-2026-156884</category>
+<description>Pexip Infinity CVE-2026-156884 未授权 RCE（CVSS 3.1 9.8，CVE 记录 2027-01-01 公布，厂商公告落款 2026 年 12 月）：Conferencing Node 输入校验不当（CWE-787 越界写），能触达节点的未授权远程攻击者可致进程中止（DoS）、潜在以非特权用户执行代码，节点承载会议音视频；影响 41.3 之前全部版本及 42.0、42.1，修复 41.3 / 42.2，无变通办法；无公开 PoC、无在野利用报告、未入 KEV。来源：https://docs.pexip.com/v41/admin/security_bulletins.htm</description>
+<content:encoded><![CDATA[<p>Pexip Infinity CVE-2026-156884 未授权 RCE（CVSS 3.1 9.8，CVE 记录 2027-01-01 公布，厂商公告落款 2026 年 12 月）：Conferencing Node 输入校验不当（CWE-787 越界写），能触达节点的未授权远程攻击者可致进程中止（DoS）、潜在以非特权用户执行代码，节点承载会议音视频；影响 41.3 之前全部版本及 42.0、42.1，修复 41.3 / 42.2，无变通办法；无公开 PoC、无在野利用报告、未入 KEV。来源：<a href="https://docs.pexip.com/v41/admin/security_bulletins.htm">https://docs.pexip.com/v41/admin/security_bulletins.htm</a></p>]]></content:encoded>
+</item>
+<item>
+<title>简报组</title>
+<link>https://securityonline.info/cve-watchtower/cve-2026-163973/</link>
+<guid isPermaLink="false">urn:x-rce-poc:2027-01-02:3:4267f3b630</guid>
+<pubDate>Sat, 02 Jan 2027 12:28:57 +0800</pubDate>
+<category>CVE-2026-163973</category>
+<category>CVE-2026-160013</category>
+<category>CVE-2026-163888</category>
+<description>简报组：Data-Analysis-Agent CVE-2026-163973（CVSS 4.0 9.3 / 3.1 9.8，2027-01-01 公布）：&lt;1.7.2 的 POST /api/mcp/servers 无鉴权，未授权攻击者注册 stdio MCP 服务器、借白名单解释器与恶意 BROWSER 环境变量以应用账号执行 shell 命令，修复 1.7.2，无确认在野利用、未入 KEV，来源：https://securityonline.info/cve-watchtower/cve-2026-163973/ ；WordPress Contest Gallery CVE-2026-160013（CVSS 3.1 9.9，2027-01-01 公布）：插件 &lt;35.0.3 低权限账号远程代码包含，修复 35.0.3，有 2 个公开 PoC 仓库索引、无确认在野利用，来源：https://cve.socradar.io/cve/CVE-2026-160013 ；calibre CVE-2026-163888（CVSS 8.7，2027-01-01 公布）：&lt;9.22.0 Content Server recipe 过滤绕过致代码执行，修复 9.22.0，来源：https://www.bimdefense.com/cve/2027/01/01/</description>
+<content:encoded><![CDATA[<p>简报组：Data-Analysis-Agent CVE-2026-163973（CVSS 4.0 9.3 / 3.1 9.8，2027-01-01 公布）：&lt;1.7.2 的 POST /api/mcp/servers 无鉴权，未授权攻击者注册 stdio MCP 服务器、借白名单解释器与恶意 BROWSER 环境变量以应用账号执行 shell 命令，修复 1.7.2，无确认在野利用、未入 KEV，来源：<a href="https://securityonline.info/cve-watchtower/cve-2026-163973/">https://securityonline.info/cve-watchtower/cve-2026-163973/</a> ；WordPress Contest Gallery CVE-2026-160013（CVSS 3.1 9.9，2027-01-01 公布）：插件 &lt;35.0.3 低权限账号远程代码包含，修复 35.0.3，有 2 个公开 PoC 仓库索引、无确认在野利用，来源：<a href="https://cve.socradar.io/cve/CVE-2026-160013">https://cve.socradar.io/cve/CVE-2026-160013</a> ；calibre CVE-2026-163888（CVSS 8.7，2027-01-01 公布）：&lt;9.22.0 Content Server recipe 过滤绕过致代码执行，修复 9.22.0，来源：<a href="https://www.bimdefense.com/cve/2027/01/01/">https://www.bimdefense.com/cve/2027/01/01/</a></p>]]></content:encoded>
+</item>
+<item>
+<title>进展/附注组</title>
+<link>https://forethreat.com/news/tp-link-omada-controller-six-vulnerabilities-cve-2026-126501-dec-2026/</link>
+<guid isPermaLink="false">urn:x-rce-poc:2027-01-02:4:2a31e5c042</guid>
+<pubDate>Sat, 02 Jan 2027 12:28:56 +0800</pubDate>
+<category>CVE-2026-126502</category>
+<category>CVE-2026-160795</category>
+<description>进展/附注组：TP-Link Omada CVE-2026-126502 影响面扩大（12-31 已报本体）：厂商 12-31 更新公告新增 OC200 v1/v2/v3 为受影响型号，修复分别为 1.43.12 Build 20261212、2.28.12 Build 20261212（2.27.25 Build 20261013 已修本洞）、3.5.12 Build 20261212（3.4.25 Build 20261013 已修本洞），仍无公开 PoC、无在野利用、未入 KEV，来源：https://forethreat.com/news/tp-link-omada-controller-six-vulnerabilities-cve-2026-126501-dec-2026/ ；SOGo/mailcow CVE-2026-160795 未授权文件读取已在野利用（非 RCE 本体附注，补报：12-29 公布、此前轮次漏报）：SOPE ≤5.12.14 静态资源处理未拒反斜杠，前置 web 服务器透传原始反斜杠时（nginx plain proxy_pass、Apache nocanon，mailcow 默认受影响）未登录可读 sogo.conf 等含数据库/LDAP/Dovecot master 凭证的文件、进而打开全部邮箱，CVSS 4.0 8.7（厂商 9.0）；mailcow 12-28 已报攻击、Alinto 确认 actively exploited；修复 SOGo/SOPE 5.12.15（12-30）或 mailcow 2026-12b/2026-12c，升级后须轮换 sogo.conf 内全部密钥并查日志，未入 KEV，来源：https://patronum.si/blog/sogo-mailcow-path-traversal-exploited</description>
+<content:encoded><![CDATA[<p>进展/附注组：TP-Link Omada CVE-2026-126502 影响面扩大（12-31 已报本体）：厂商 12-31 更新公告新增 OC200 v1/v2/v3 为受影响型号，修复分别为 1.43.12 Build 20261212、2.28.12 Build 20261212（2.27.25 Build 20261013 已修本洞）、3.5.12 Build 20261212（3.4.25 Build 20261013 已修本洞），仍无公开 PoC、无在野利用、未入 KEV，来源：<a href="https://forethreat.com/news/tp-link-omada-controller-six-vulnerabilities-cve-2026-126501-dec-2026/">https://forethreat.com/news/tp-link-omada-controller-six-vulnerabilities-cve-2026-126501-dec-2026/</a> ；SOGo/mailcow CVE-2026-160795 未授权文件读取已在野利用（非 RCE 本体附注，补报：12-29 公布、此前轮次漏报）：SOPE ≤5.12.14 静态资源处理未拒反斜杠，前置 web 服务器透传原始反斜杠时（nginx plain proxy_pass、Apache nocanon，mailcow 默认受影响）未登录可读 sogo.conf 等含数据库/LDAP/Dovecot master 凭证的文件、进而打开全部邮箱，CVSS 4.0 8.7（厂商 9.0）；mailcow 12-28 已报攻击、Alinto 确认 actively exploited；修复 SOGo/SOPE 5.12.15（12-30）或 mailcow 2026-12b/2026-12c，升级后须轮换 sogo.conf 内全部密钥并查日志，未入 KEV，来源：<a href="https://patronum.si/blog/sogo-mailcow-path-traversal-exploited">https://patronum.si/blog/sogo-mailcow-path-traversal-exploited</a></p>]]></content:encoded>
+</item>
 <item>
 <title>HaloPSA「Halo2Shell」CVE-2026-160777 入 CISA KEV</title>
 <link>https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog</link>
